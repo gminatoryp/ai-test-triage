@@ -1,7 +1,5 @@
 # Rules only, development set
 
-**61 of 61 labels are proposed and not yet reviewed.**
-
 ## Product bugs given another label
 
 This is the most costly mistake, because a real bug could ship.
