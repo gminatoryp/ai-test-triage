@@ -1,0 +1,890 @@
+[
+  {
+    "case": "case-001",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 13.9,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected pattern: /Order 1001 confirmed/"
+    ],
+    "reason": "The test expected the order confirmation message to be 'Order 1001 confirmed', but the actual message was 'Order 1003 confirmed. Total: $12.50'. This suggests the test is using outdated or incorrect expected values.",
+    "next_step": "Check the test data and expected values to ensure they match the current application behavior.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-003",
+    "fault": "reads_page_too_early",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 9.31,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: \"1\"",
+      "Received: \"0\""
+    ],
+    "reason": "The test expected the cart count to be '1' after adding a product, but it received '0'. The page content shows the status 'Added to cart', indicating the product was successfully added, but the cart count is not updating as expected.",
+    "next_step": "Check if the `cartCount` locator is correctly identifying the cart count element and ensure the test is waiting for the UI to update after adding the product.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-005",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 11.76,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: navigating to \"http://127.0.0.1:4313/\", waiting until \"load\"\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-007",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 2 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-009",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 9.99,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "Expected: visible Timeout: 3000ms Error: element(s) not found"
+    ],
+    "reason": "The test is expecting a link for 'Trail Mug' to be visible, but the page content shows that no products were found. This suggests the test is looking for an element that does not exist on the page.",
+    "next_step": "Check if the product 'Trail Mug' is actually present in the database and if the page is correctly rendering it. Also, verify if the test data or locator is outdated.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-010",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 11.49,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: waiting for getByRole('button', { name: 'Add to basket' })\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-012",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 19.35,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Array [ - /Camp Lantern/, + \"Trail Mug$12.50\", + \"Camp Lantern$34.00\", + \"Wool Blanket$59.00\", + \"Pocket Knife$28.00\", + \"Water Bottle$22.50\", + \"Trail Stove$46.00 (out of stock)\", ]",
+      "13 | await page.getByLabel('Search products').fill([REMOVED]);"
+    ],
+    "reason": "The test expected only the product 'Camp Lantern' to appear in the search results, but the page returned multiple products, including 'Camp Lantern$34.00' and others. This suggests the test is looking for a specific text pattern that does not match the actual content on the page.",
+    "next_step": "Check the test's expected value and ensure it matches the actual product display format on the page. Consider using a more flexible matcher, such as a regex, to account for price formatting.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-013",
+    "fault": "checkout_accepts_missing_email",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 9.92,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality Expected: 400 Received: 201",
+      "POST /api/checkout returned 201: {\"orderNumber\":1002,\"email\":\"\",\"totalCents\":1250}"
+    ],
+    "reason": "The test expected a 400 status code when an email was missing, but the API returned a 201 status code. This suggests the API is not correctly rejecting the request for a missing email.",
+    "next_step": "Check the API's validation logic for the checkout endpoint to confirm if it is correctly rejecting requests with missing email fields.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-015",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 10.94,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 3450",
+      "Received: 3750"
+    ],
+    "reason": "The test expected the totalCents to be 3450, but the API returned 3750. This suggests that the test is expecting a value that does not match the actual calculation from the API.",
+    "next_step": "Check the test data and the calculation logic in the test to ensure the expected value is correct. Verify if the product priceCents is 1250 and the quantity is 3, which would result in 3750, not 3450.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-017",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-018",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4313/api/checkout returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-020",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 13.14,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: navigating to \"http://127.0.0.1:4313/product/trail-mug\", waiting until \"load\"\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-021",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 2 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-023",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 10.93,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveCount(expected) failed"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Expected: 6, Received: 0\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-024",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 10.85,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: waiting for getByRole('button', { name: 'Add to basket' })\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-025",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-027",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 12.22,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: apiRequestContext.fetch: Timeout 4000ms exceeded.",
+      "Call log: - → POST http://127.0.0.1:4313/api/cart/items",
+      "- user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24"
+    ],
+    "reason": "The test failed due to a timeout when attempting to send a POST request to the cart API endpoint. This suggests that the server might not be responding or the request is not being processed correctly.",
+    "next_step": "Check if the server is running and accessible at http://127.0.0.1:4313, and verify the API endpoint is correct and functional.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-028",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-031",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/index.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-032",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 9.94,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(received).toHaveLength(expected) Expected length: 6 Received length: 0 Received array: []",
+      "GET /api/products returned 200: []"
+    ],
+    "reason": "The test expects the API to return 6 products, but the actual response is an empty array. This suggests that the API endpoint is not returning any data, which could be due to a product bug or an environment issue.",
+    "next_step": "Check if the API endpoint is functioning correctly and if there are any issues with the data being returned. Also, verify if the test is using the correct endpoint or if there are any environmental issues affecting the API.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-034",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/common.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-035",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 7.9,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByTestId('price')",
+      "Expected: \"$11.50\""
+    ],
+    "reason": "The test expected the price to be \"$11.50\", but the application displayed \"$12.50\". This suggests the test is using outdated or incorrect expected values.",
+    "next_step": "Check the test data and ensure the expected value matches the current product price in the application.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-036",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-037",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 3 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-039",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-040",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-041",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-042",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: getaddrinfo ENOTFOUND demo-store.test"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-043",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 11.38,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: waiting for getByRole('button', { name: 'Add to basket' })\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-044",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 9.14,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 3",
+      "+ Received + 1"
+    ],
+    "reason": "The test expected the API to return a product named 'mug', but the API returned an empty array. This suggests the API is not filtering products correctly based on the search text 'mug'.",
+    "next_step": "Check the API endpoint logic for filtering products by search text and verify if the query 'mug' is being processed correctly.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-045",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-046",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-047",
+    "fault": "checkout_accepts_missing_email",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 8.03,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected: \"Enter a valid email address\""
+    ],
+    "reason": "The test expected an error message for missing email, but the application displayed a confirmation message instead, indicating the test is looking for the wrong text.",
+    "next_step": "Check the test logic to ensure it is waiting for the correct error message and verify the application's behavior when email is missing.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-051",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-052",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 10.78,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)",
+      "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}"
+    ],
+    "reason": "The test expected the totalCents to be 1150, but the API returned 1250. This suggests that the test is using outdated or incorrect expected values, or the product's pricing logic has changed.",
+    "next_step": "Check the test data and expected values for the 'totalCents' field to ensure they match the current product pricing logic.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-054",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/product.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-056",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 16.43,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toContainEqual(expected) // deep equality"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Received array: [{\"email\": \"[REMOVED]\", \"orderNumber\": 1001, \"totalCents\": 2500}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1002, \"totalCents\": 1250}, ...]\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-057",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4311/api/cart/items returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-058",
+    "fault": "reads_page_too_early",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 9.46,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: \"$0.00\"",
+      "Received: \"$12.50\""
+    ],
+    "reason": "The test expected the cart total to be $0.00 after removing the only item, but the actual value was $12.50. This suggests that the cart was not properly emptied after the item was removed.",
+    "next_step": "Check the logic for removing items from the cart in the application to ensure it correctly updates the total and empties the cart.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-061",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4313/api/checkout returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-062",
+    "fault": "out_of_stock_can_be_added",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 12.28,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality Expected: 409 Received: 201",
+      "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-stove\",\"name\":\"Trail Stove\",\"quantity\":1,\"lineTotalCents\":4600}],\"itemCount\":1,\"totalCents\":4600}"
+    ],
+    "reason": "The test expected a 409 status code when attempting to add an out-of-stock product to the cart, but the API returned a 201 status code, indicating the product was successfully added. This suggests the API is not correctly rejecting out-of-stock items.",
+    "next_step": "Verify the product's stock status and the logic in the API for handling out-of-stock items to confirm if the API is functioning as intended.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-063",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-064",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4311/api/cart/items returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-066",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: socket hang up"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-068",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 10.37,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected substring: \"Order 1001 confirmed\""
+    ],
+    "reason": "The test expected the message to contain 'Order 1001 confirmed', but the actual message was 'Order 1006 confirmed. Total: $12.50'. This suggests the test is looking for an order ID that does not match the actual order ID generated by the system.",
+    "next_step": "Check the test logic to ensure it is using the correct order ID or verify if the order ID is being generated dynamically and the test is not updating the expected value accordingly.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-069",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 8.67,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected: \"No products found.\" Received: \"6 products\""
+    ],
+    "reason": "The test expects the status message to say 'No products found.' but the actual message is '6 products'. This indicates that the test is expecting a result that does not match the application's behavior.",
+    "next_step": "Check the test logic to ensure it correctly simulates a search with no match and verify the expected message is accurate.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-071",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 9.45,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected: \"Your cart is empty.\" Received: \"\""
+    ],
+    "reason": "The test expects the status message to say 'Your cart is empty.' after removing the only item, but the actual message is empty. This suggests the application did not update the status message correctly after the item was removed.",
+    "next_step": "Check the application's logic for updating the cart status message when items are removed, and verify if the message is being set correctly.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-072",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 11.83,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Array [\"Trail Mug\",\"Camp Lantern\",\"Wool Blanket\",\"Pocket Knife\",\"Water Bottle\",\"Trail Stove\"]\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-074",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-075",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 9.75,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Locator: getByRole('status')",
+      "Expected substring: \"Order 1001 confirmed\""
+    ],
+    "reason": "The test expected the message to contain 'Order 1001 confirmed', but the actual message was 'Order 1005 confirmed. Total: $12.50'. This suggests the test is looking for an incorrect order number, possibly due to outdated test data or a mismatch in the expected value.",
+    "next_step": "Check the test data and expected values to ensure they match the actual order number generated by the application.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-076",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-078",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-079",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-081",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-084",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-085",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 8.23,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 8"
+    ],
+    "reason": "The test expected the cart items to be empty after deletion, but the API response shows the item is still present. This suggests the DELETE request did not remove the item from the cart.",
+    "next_step": "Check if the DELETE request is correctly targeting the item ID and verify the API's behavior for item removal.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-086",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 9.48,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: navigating to \"http://127.0.0.1:4313/product/trail-mug\", waiting until \"load\"\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-087",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:4313"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-088",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-089",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 10.14,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Call log: waiting for getByRole('button', { name: 'Add to basket' })\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-090",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 11.6,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveCount(expected) failed"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Expected: 1, Received: 2\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  }
+]
