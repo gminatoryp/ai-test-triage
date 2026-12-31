@@ -1,0 +1,458 @@
+[
+  {
+    "case": "case-002",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 2.31,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed",
+      "GET /api/v2/products returned 404: {\"error\":\"Not found\"}",
+      "{\"error\":\"Not found\"}"
+    ],
+    "reason": "The test expected a successful response (status 2xx) but the API returned a 404 Not Found error, indicating an issue with the endpoint or the expected data.",
+    "next_step": "Verify the actual endpoint path and the expected response structure in the API documentation.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-004",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.84,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 502"
+    ],
+    "reason": "The test expected a 201 status code for the cart addition, but the API returned a 502 Bad Gateway, indicating a server-side issue.",
+    "next_step": "Check the server logs or the service status to see why the gateway returned a 502 error.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-006",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.73,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Received string: \"Order 1005 confirmed. Total: $34.00\"",
+      "- status: \"Order 1005 confirmed. Total: $34.00\""
+    ],
+    "reason": "The test expected a total of $68.00, but the page actually displayed a total of $34.00, indicating a discrepancy between the expected value and the actual result.",
+    "next_step": "Verify the correct total amount for Order 1005 in the application's logic.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-008",
+    "fault": "forgets_admin_token",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 2.22,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed",
+      "GET http://127.0.0.1:4315/api/orders",
+      "{\"error\":\"A valid admin token is required\""
+    ],
+    "reason": "The test failed because the API call returned a 401 Unauthorized error, indicating that the required admin token is missing or invalid.",
+    "next_step": "Check the setup for providing the necessary admin authentication token for the API call.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-011",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.59,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 400"
+    ],
+    "reason": "The test expected a 201 status code for the checkout API call, but it received a 400 status code instead. The API logs indicate the 400 error is due to missing or invalid ZIP code information.",
+    "next_step": "Check the test setup to ensure valid customer data, specifically the ZIP code, is provided for the checkout test.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-014",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 2.32,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"Object { \"email\": \"[REMOVED]\", \"totalCents\": 1250 }\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-016",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.71,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed",
+      "GET /api/v2/products/trail-mug returned 404: {\"error\":\"Not found\"}",
+      "{\"error\":\"Not found\""
+    ],
+    "reason": "The API returned a 404 error with a message 'Not found', indicating that the requested product ID does not exist in the database.",
+    "next_step": "Verify if the test data (mug.id) corresponds to an existing product in the system.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-019",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.31,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 10"
+    ],
+    "reason": "The test expected zero accessibility violations, but the page returned 10 violations related to color contrast, indicating a potential issue with the page's accessibility implementation.",
+    "next_step": "Check the actual cart page for accessibility issues related to color contrast.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-022",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.59,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "GET http://127.0.0.1:4311/product/trail-mug returned 502"
+    ],
+    "reason": "The test failed because the click action timed out, and the network logs show a 502 Bad Gateway error from the server.",
+    "next_step": "Check the status of the backend service running at http://127.0.0.1:4311 before re-running the test.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-026",
+    "fault": "admin_token_not_configured",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.96,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed",
+      "GET /api/orders returned 401: {\"error\":\"A valid admin token is required\"}",
+      "{\"error\":\"A valid admin token is required\"}"
+    ],
+    "reason": "The test failed because it expected a successful response (2xx status) but received a 401 Unauthorized error, indicating an issue with the authorization token being used.",
+    "next_step": "Verify that the necessary admin token is being correctly set or provided for the API call.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-029",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.78,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 11"
+    ],
+    "reason": "The test expected zero accessibility violations, but it received 11, indicating an issue with how the accessibility check is implemented or the page structure.",
+    "next_step": "Check the accessibility testing logic or the page structure to see why 11 violations were found.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-030",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.57,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Received string: \"Enter a 5-digit ZIP code\"",
+      "- status: Enter a 5-digit ZIP code"
+    ],
+    "reason": "The test expected to see the order total, but the page displayed a message asking the user to enter a ZIP code instead.",
+    "next_step": "Verify the checkout flow logic to ensure the total is displayed after a successful order placement.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-033",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.26,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 9"
+    ],
+    "reason": "The test expected zero accessibility violations, but the page rendered 9 violations, indicating a potential issue with how accessibility checks are implemented or how the page structure is being interpreted.",
+    "next_step": "Review the accessibility testing logic to ensure it correctly handles the current page structure.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-038",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.83,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 9"
+    ],
+    "reason": "The test expected zero accessibility violations, but it received 9, indicating a potential issue with the accessibility checks or the test's expectation regarding the page's accessibility state.",
+    "next_step": "Check the accessibility implementation on the checkout page to see why it is flagging these elements.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-048",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 2.17,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"- generic [active] [ref=f2e2]: - navigation \"Main\" [ref=f2e4]: - link \"Products\" [ref=f2e5] [cursor=pointer]: - /url: /\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-049",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.29,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 9"
+    ],
+    "reason": "The test expected zero accessibility violations, but the page rendered 9 violations related to color contrast, indicating a potential product bug where the page fails accessibility checks.",
+    "next_step": "Verify the actual product page rendering for accessibility issues.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-050",
+    "fault": "product_page_shows_wrong_price",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.51,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"$13.50\"",
+      "- paragraph: $13.50"
+    ],
+    "reason": "The test expected the price to be \"$12.50\" but the application displayed \"$13.50\", indicating a potential product price discrepancy.",
+    "next_step": "Verify the actual price displayed for the product in the application's database or UI.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-053",
+    "fault": "product_page_shows_wrong_price",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.38,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)",
+      "- Expected - 1",
+      "+ Received + 1"
+    ],
+    "reason": "The test failed because the received product object had a different priceCents value than expected by the test assertion.",
+    "next_step": "Check the expected value for 'priceCents' in the test definition against the actual data returned by the API.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-055",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 2.16,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"- generic [active] [ref=f1e2]: - textbox [ref=f1e11] - generic [ref=f1e10]: Name\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "case": "case-059",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.65,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/checkout returned 400: {\"error\":\"Check the form\",\"errors\":{\"zip\":\"Enter a 5-digit ZIP code\"}}",
+      "GET /api/orders returned 200: []"
+    ],
+    "reason": "The test expected an order to appear in the order list after a checkout, but the API logs show that the checkout failed with a validation error regarding the ZIP code, and the order list was empty.",
+    "next_step": "Verify the checkout logic or the expected behavior for handling validation errors.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-060",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.6,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received string: \"Enter a 5-digit ZIP code\"",
+      "- status: Enter a 5-digit ZIP code"
+    ],
+    "reason": "The test expected a confirmation message but received a prompt asking for a ZIP code, indicating the application flow did not complete successfully.",
+    "next_step": "Check the actual checkout flow in the application to see why it is asking for a ZIP code instead of confirming the order.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-065",
+    "fault": "admin_token_not_configured",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.8,
+    "category": "environment",
+    "evidence": [
+      "GET /api/orders returned 401: {\"error\":\"A valid admin token is required\"}",
+      "Error: expect(response).toBeOK() failed",
+      "{\"error\":\"A valid admin token is required\"}"
+    ],
+    "reason": "The test failed because it received a 401 Unauthorized error, indicating that the necessary admin token for fetching orders is missing or invalid.",
+    "next_step": "Check the setup for the admin token required for the GET /api/orders request.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-067",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.52,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"$12.50\"",
+      "- text: $12.50"
+    ],
+    "reason": "The test expected a total of \"$25.00\" but the application displayed a total of \"$12.50\", suggesting a product calculation error.",
+    "next_step": "Verify the logic for calculating the cart total for the specific products being added.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-070",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.63,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 1",
+      "+ Received + 9"
+    ],
+    "reason": "The test expected zero accessibility violations, but it received 9, indicating a potential issue with how accessibility checks are implemented or the page content itself.",
+    "next_step": "Check the accessibility testing logic or the page rendering to see why 9 violations were found.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-073",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.25,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 3750",
+      "Received: 1250"
+    ],
+    "reason": "The test expected the total to be 3750 based on the product price and quantity, but the API returned a total of 1250.",
+    "next_step": "Verify the actual price of the product or the calculation logic in the API response.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-077",
+    "fault": "forgets_admin_token",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.84,
+    "category": "environment",
+    "evidence": [
+      "GET /api/orders returned 401: {\"error\":\"A valid admin token is required\"}",
+      "Error: expect(response).toBeOK() failed",
+      "Response text: {\"error\":\"A valid admin token is required\"}"
+    ],
+    "reason": "The test failed because the API call to fetch orders returned a 401 Unauthorized error, indicating an issue with authentication rather than a product bug or a test logic error.",
+    "next_step": "Check the setup or environment configuration to ensure a valid admin token is being provided for the API calls.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-080",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.47,
+    "category": "product_bug",
+    "evidence": [
+      "TypeError: (intermediate value).map is not a function",
+      "GET /api/v2/products?q=mug returned 404: {\"error\":\"Not found\"}"
+    ],
+    "reason": "The test is likely failing because the API returned a 404 error instead of a successful product list, which causes the subsequent code expecting a `.map` function to fail.",
+    "next_step": "Check the actual API response structure and the expected behavior for a query that returns 404.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-082",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.42,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByRole('heading', { level: 1 })",
+      "GET http://127.0.0.1:4311/product/trail-mug returned 502"
+    ],
+    "reason": "The test failed because the expected heading text 'Trail Mug' was not found, and the network logs indicate a server error (502 Bad Gateway) occurred during the page load.",
+    "next_step": "Check the server status or the API endpoint that serves the product page.",
+    "decided_by": "llm"
+  },
+  {
+    "case": "case-083",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 1.44,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "element(s) not found"
+    ],
+    "reason": "The test failed because the expected element was not visible, which could be due to a product issue or an environment problem preventing the page from loading correctly.",
+    "next_step": "Check the application's actual state or server status for the 502 error.",
+    "decided_by": "llm"
+  }
+]
