@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 to 3 of 6 are built: the demo store with deliberate faults, the triage command using rules only, and a dataset of 90 real failures. Phase 4, the local model step, is built and being measured. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 90 real failures, and a local model step with measured results. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -61,6 +61,29 @@ Compare rules alone with rules plus the model, and test it against planted instr
 python evals/score.py --model gemma4:e2b --runs 3
 python evals/injection_check.py --model gemma4:e2b
 ```
+
+## Results
+
+The final set is 29 failures from 9 kinds of fault that were never used to write rules or
+instructions. It was scored once, and nothing was tuned afterwards.
+
+| Final set | Rules only | Rules + gemma4:e2b |
+|---|---|---|
+| Correct | 0 of 29 (0%) | 16 of 29 (55%) |
+| Unsure | 29 of 29 (100%) | 3 of 29 (10%) |
+| Wrong | 0 of 29 (0%) | 10 of 29 (34%) |
+| Product bugs given another label | 0 of 14 | 0 of 14 |
+
+On the development cases the same setup scored 49 of 61 (80%), so it does much worse on new
+kinds of failure:
+
+- **The rules recognise only problems they were written for.** On anything new they say unsure.
+- **The model did not recognise any of the 9 broken tests.** It blamed the product for 7 and the environment for 2.
+- **The model leans towards `product_bug`.** Always answering that would score 14 of 29, so the model beats it by 2.
+- **No product bug was mislabeled**, but that same lean helps explain why.
+
+Use a `product_bug` answer as a reason to look, not as proof. More detail, including what was
+tried and rejected, is in [evals/results](evals/results/README.md).
 
 ## Dataset
 

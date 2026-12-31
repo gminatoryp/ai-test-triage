@@ -1,6 +1,27 @@
 # What we tried
 
-All numbers are from the 61 development cases. The final set has not been scored.
+## Final set, scored once
+
+Rules only: 0 of 29 correct, 29 unsure. Rules + gemma4:e2b: 16 correct, 3 unsure, 10 wrong,
+0 of 14 product bugs given another label. Always answering `product_bug` would get 14.
+
+| Fault | True cause | Correct | What the model said when wrong |
+|---|---|---|---|
+| wrong_api_path | test_bug | 0 of 3 | product_bug |
+| invalid_test_data | test_bug | 0 of 4 | product_bug |
+| forgets_admin_token | test_bug | 0 of 2 | environment |
+| gateway_cannot_reach_store | environment | 3 of 4 | product_bug |
+
+The other 5 faults had no wrong answers, only 3 unsure ones. The logs often held the clue, such
+as a message asking for a ZIP code, but the model did not connect it to bad test data.
+
+**If this were tuned further**, it would need new held-back failures, because this set has now
+been seen. The first thing to add is the test's own code changes, which could show what is out
+of date.
+
+## Development set
+
+These numbers are from the 61 development cases.
 
 | System | Correct | Unsure | Wrong | Product bugs given another label |
 |---|---|---|---|---|

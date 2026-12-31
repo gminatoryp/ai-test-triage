@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phases 1 to 3 are built. Phase 4 is built, and `gemma4:e2b` was chosen on the development cases (see `evals/results/README.md`). The final set has not been scored. The author reviewed and approved all 90 labels on 2026-12-31.
+Status: approved. Phases 1 to 4 are built. `gemma4:e2b` was chosen on the development cases, then the final set was scored once: 16 of 29 correct (see `evals/results/README.md`). The author reviewed and approved all 90 labels on 2026-12-31.
 
 ## 1. Purpose
 
