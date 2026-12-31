@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: waiting for approval. Nothing is built yet.
+Status: approved. Phase 1 is built. The LLM provider is still to be chosen, before phase 4.
 
 ## 1. Purpose
 
@@ -68,12 +68,12 @@ The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py
 | `test_bug` | Apply a small patch to a temporary copy of the tests, such as an outdated selector. A store switch cannot create a test bug. |
 | `environment` | Break the setup, such as stopping the server or slowing the network |
 
-The target is about 24 faults (roughly 10 product, 8 test, 6 environment), each breaking about 3 or 4 tests, for 60 to 100 failures. Every failure comes from a real run. These are real failures from deliberate faults, not failures found in a production system, and the README will say so.
+There are 27 faults (12 product, 8 test, 7 environment). Taking at most 4 failures from each keeps one fault from dominating and gives 60 to 100 failures. Every failure comes from a real run. These are real failures from deliberate faults, not failures found in a production system, and the README will say so.
 
 ### Keeping it fair
 
-1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. About 8 faults, spread across the three causes, are locked at the end of phase 1. The 20 failures used in phase 2 come only from the other 16.
-2. **All failures from one fault stay on the same side** of the split.
+1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, are locked in `evals/split.json`. The 20 failures used in phase 2 come only from the other 18.
+2. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
 3. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
 4. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
 5. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
@@ -84,10 +84,11 @@ Rules alone against rules plus LLM: accuracy per category, confusion matrix, uns
 
 ### Limits to state openly
 
-- The final set is small: about 25 to 30 failures from about 8 faults. Counts are shown beside percentages.
+- The final set is small: about 25 to 30 failures from 9 faults. Counts are shown beside percentages.
 - The same author wrote the faults and the rules, which may flatter the rules even with a locked split.
 - Code diffs are supported but not scored. The faults are switches, so a diff would give away the answer.
 - An intended product change and an outdated test can look identical in the logs. `unsure` is often the right answer there.
+- A test that forgets its token and an environment that never supplied one both return 401. The logs may not separate them.
 - LLM answers vary between runs. We repeat development runs to measure how much.
 
 ## 5. GitHub Actions

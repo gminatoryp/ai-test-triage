@@ -1,0 +1,26 @@
+{
+  "name": "ai-test-triage",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "store": "node demo-store/src/server.ts",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "typescript": "~6.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

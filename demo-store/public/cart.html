@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cart | Fieldnote Supply</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/common.js" defer></script>
+    <script src="/cart.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Fieldnote Supply</a>
+      <nav aria-label="Main">
+        <a href="/">Products</a>
+        <a href="/cart">Cart (<span data-testid="cart-count">0</span>)</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Your cart</h1>
+      <p id="message" role="status"></p>
+      <ul id="cart-items" class="lines" aria-label="Cart items"></ul>
+      <p class="price">Total: <span data-testid="cart-total">$0.00</span></p>
+      <a id="checkout-link" class="button" href="/checkout" hidden>Go to checkout</a>
+    </main>
+  </body>
+</html>

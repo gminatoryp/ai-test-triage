@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout | Fieldnote Supply</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/common.js" defer></script>
+    <script src="/checkout.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Fieldnote Supply</a>
+      <nav aria-label="Main">
+        <a href="/">Products</a>
+        <a href="/cart">Cart (<span data-testid="cart-count">0</span>)</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Checkout</h1>
+      <form id="checkout-form" class="stack" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="off" />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="off" />
+        <label for="zip">ZIP code</label>
+        <input id="zip" name="zip" inputmode="numeric" autocomplete="off" />
+        <button type="submit">Place order</button>
+      </form>
+      <div id="message" role="status"></div>
+    </main>
+  </body>
+</html>

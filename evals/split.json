@@ -1,0 +1,33 @@
+{
+  "development": [
+    "assumes_first_order",
+    "browser_not_installed",
+    "cart_add_fails_sometimes",
+    "checkout_accepts_missing_email",
+    "checkout_returns_server_error",
+    "checkout_script_crashes",
+    "dropped_connections",
+    "locator_matches_two_elements",
+    "out_of_stock_can_be_added",
+    "outdated_button_text",
+    "outdated_expected_price",
+    "product_list_is_empty",
+    "reads_page_too_early",
+    "remove_item_does_nothing",
+    "search_ignores_query",
+    "slow_network",
+    "store_not_running",
+    "unknown_hostname"
+  ],
+  "final": [
+    "admin_token_not_configured",
+    "button_contrast_too_low",
+    "cart_total_ignores_quantity",
+    "forgets_admin_token",
+    "form_labels_missing",
+    "gateway_cannot_reach_store",
+    "invalid_test_data",
+    "product_page_shows_wrong_price",
+    "wrong_api_path"
+  ]
+}

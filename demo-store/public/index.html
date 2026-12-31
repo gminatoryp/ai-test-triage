@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products | Fieldnote Supply</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/common.js" defer></script>
+    <script src="/index.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Fieldnote Supply</a>
+      <nav aria-label="Main">
+        <a href="/">Products</a>
+        <a href="/cart">Cart (<span data-testid="cart-count">0</span>)</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Products</h1>
+      <form id="search-form" role="search">
+        <label for="search">Search products</label>
+        <input id="search" name="q" type="search" />
+        <button type="submit">Search</button>
+      </form>
+      <p id="message" role="status"></p>
+      <ul id="product-list" class="grid" aria-label="Product list"></ul>
+    </main>
+  </body>
+</html>
