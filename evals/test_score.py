@@ -1,33 +1,58 @@
+import pytest
 from dataset import Case
-from score import Prediction, score_report
+from score import Prediction, answers_json, score_report, stability
 
-from triage.models import Failure
-
-
-def prediction(label, category, reviewed=True):
-    failure = Failure("t", "a.ts", 1, "", ["failed"])
-    return Prediction(Case("case-001", "development", "some_fault", label, reviewed, failure), category, "rule:x", 0.002)
+from triage.models import Failure, Result
 
 
-def test_counts_correct_unsure_and_wrong_separately():
-    report = score_report("Test", [
-        prediction("product_bug", "product_bug"),
-        prediction("product_bug", "test_bug"),
-        prediction("product_bug", "unsure"),
-        prediction("environment", "environment"),
-    ])
-    assert "Called a test bug or environment problem: **1 of 3 (33%)**" in report
-    assert "Left as unsure: 1 of 3 (33%)" in report
-    assert "case-001 (some_fault) was called test_bug" in report
-    assert "| Correct | 2 of 4 (50%) |" in report
-    assert "| Unsure | 1 of 4 (25%) |" in report
-    assert "| Wrong | 1 of 4 (25%) |" in report
-    assert "| Correct when it gave an answer | 2 of 3 (67%) |" in report
-    assert "| **product_bug** | 1 | 1 | 0 | 1 |" in report
-    assert "| test_bug | none |" in report
-    assert "2.00 ms" in report
-    assert "not yet reviewed" not in report
+def prediction(label, category, decided_by="rule:x", reviewed=True, seconds=0.002):
+    case = Case("case-001", "development", "some_fault", label, reviewed, Failure("t", "a.ts", 1, "", ["failed"]))
+    return Prediction(case, Result(category, [], "why", "next", decided_by), seconds)
+
+
+RULES = [
+    prediction("product_bug", "product_bug"),
+    prediction("product_bug", "unsure", "fallback:no_rule_matched"),
+    prediction("product_bug", "unsure", "fallback:no_rule_matched"),
+    prediction("environment", "environment"),
+]
+MODEL = [
+    RULES[0],
+    prediction("product_bug", "test_bug", "llm", seconds=2),
+    prediction("product_bug", "unsure", "fallback:quote_not_found", seconds=4),
+    RULES[3],
+]
+
+
+@pytest.mark.parametrize("line", [
+    "| Called a test bug or environment problem | 0 of 3 (0%) | 1 of 3 (33%) |",
+    "| Left as unsure | 2 of 3 (67%) | 1 of 3 (33%) |",
+    "- Rules + model: case-001 (some_fault) was called test_bug by llm",
+    "| Correct | 2 of 4 (50%) | 2 of 4 (50%) |",
+    "| Unsure | 2 of 4 (50%) | 1 of 4 (25%) |",
+    "| Wrong | 0 of 4 (0%) | 1 of 4 (25%) |",
+    "| Correct when it gave an answer | 2 of 2 (100%) | 2 of 3 (67%) |",
+    "| Failures sent to the model | 0 | 2 |",
+    "| Average time per failure | 2.00 ms | 1.5 s |",
+    "| Average time when the model was asked | none | 3.0 s |",
+    "| product_bug | 1 of 3 (33%) | 1 of 3 (33%) |",
+    "| test_bug | none | none |",
+    "| **product_bug** | 1 | 1 | 0 | 1 |",
+])
+def test_compares_both_systems(line):
+    assert line in score_report("Test", {"Rules only": RULES, "Rules + model": MODEL}).splitlines()
 
 
 def test_says_when_labels_are_not_reviewed():
-    assert "1 of 1 labels are proposed" in score_report("Test", [prediction("test_bug", "unsure", reviewed=False)])
+    unreviewed = {"Rules only": [prediction("test_bug", "unsure", reviewed=False)]}
+    assert "1 of 1 labels are proposed" in score_report("Test", unreviewed)
+    assert "not yet reviewed" not in score_report("Test", {"Rules only": RULES})
+
+
+def test_stability_counts_model_answers_only():
+    other = [*MODEL[:1], prediction("product_bug", "product_bug", "llm"), *MODEL[2:]]
+    assert "Same category in all 2 runs: 1 of 2 (50%)" in stability([MODEL, other])
+
+
+def test_answers_can_be_saved():
+    assert '"outcome": "wrong"' in answers_json(MODEL)

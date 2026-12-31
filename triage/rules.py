@@ -8,7 +8,7 @@ for example, can stop a script from loading and make the page look broken.
 import re
 from dataclasses import dataclass
 
-from .models import ENVIRONMENT, PRODUCT_BUG, TEST_BUG, UNSURE, Failure, Result
+from .models import ENVIRONMENT, PRODUCT_BUG, TEST_BUG, Failure, Result, unsure
 
 
 @dataclass(frozen=True)
@@ -68,14 +68,7 @@ def apply_rules(failure: Failure) -> Result:
             if quote:
                 return Result(rule.category, [quote], rule.reason, rule.next_step, f"rule:{rule.name}")
 
-    error_lines = failure.logs.get("error", "").strip().splitlines()
-    return Result(
-        category=UNSURE,
-        evidence=error_lines[:1],
-        reason="No rule recognised this failure.",
-        next_step="Read the evidence and decide whether the test's expectation is still correct.",
-        decided_by="fallback:no_rule_matched",
-    )
+    return unsure(failure, "no_rule_matched", "No rule recognised this failure.")
 
 
 def first_matching_line(pattern: str, text: str) -> str:

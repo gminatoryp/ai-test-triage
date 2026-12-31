@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 to 3 of 6 are built: the demo store with deliberate faults, the triage command using rules only, and a dataset of 90 real failures. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 3 of 6 are built: the demo store with deliberate faults, the triage command using rules only, and a dataset of 90 real failures. Phase 4, the local model step, is built and being measured. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -42,6 +42,24 @@ Score the rules on the development cases:
 
 ```bash
 python evals/score.py
+```
+
+## Add a free local model (optional)
+
+Install [Ollama](https://ollama.com/download), then:
+
+```bash
+ollama pull gemma4:e2b
+triage results.json --model gemma4:e2b
+```
+
+The model sees only the failures the rules leave unsure. It runs on your computer, so there is no API cost and your logs stay there.
+
+Compare rules alone with rules plus the model, and test it against planted instructions:
+
+```bash
+python evals/score.py --model gemma4:e2b --runs 3
+python evals/injection_check.py --model gemma4:e2b
 ```
 
 ## Dataset

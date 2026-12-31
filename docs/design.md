@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phases 1 to 3 are built. The author reviewed and approved all 90 labels on 2026-12-31.
+Status: approved. Phases 1 to 3 are built. The phase 4 code is built and its results are not in yet. The author reviewed and approved all 90 labels on 2026-12-31.
 
 ## 1. Purpose
 
@@ -28,10 +28,10 @@ flowchart LR
 |---|---|
 | `demo-store/` | Express + TypeScript, plain HTML pages, in-memory data. Products, cart (session cookie), checkout. |
 | `tests/` | Playwright UI, API and accessibility (axe) tests. |
-| `triage/` | Python package and command. No runtime dependencies in phase 2. |
+| `triage/` | Python package and command. No runtime dependencies: Ollama is called with the standard library. |
 | `evals/` | Fault catalog, captured failures, labels, scoring script, results. |
 
-The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py`, `llm.py`, `verify.py`, `report.py`, `cli.py`.
+The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py`, `classify.py`, `llm.py`, `report.py`, `cli.py`.
 
 ### Result for each failure
 
@@ -121,7 +121,7 @@ The alternative, a second `workflow_run` workflow, could comment on fork pull re
 The project must be free to build and run.
 
 - **Default:** rules only. No API key, no account, no cost.
-- **Phase 4:** a free open model running locally through Ollama on a Mac mini (M4, 16 GB memory). The exact model is chosen in phase 4.
+- **Phase 4:** a free open model running locally through Ollama on a Mac mini (M4, 16 GB memory). The first model to measure is `gemma4:e2b`. Cloud models are refused so logs stay on the computer.
 - **GitHub Actions:** rules only.
 
 Only `llm.py` knows how the model is called, so a paid provider could be added later by changing one file.

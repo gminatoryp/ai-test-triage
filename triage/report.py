@@ -1,4 +1,4 @@
-"""Step 4: turn results into a terminal summary, a JSON file and an optional fix brief."""
+"""Step 5: turn results into a terminal summary, a JSON file and an optional fix brief."""
 
 import json
 import re

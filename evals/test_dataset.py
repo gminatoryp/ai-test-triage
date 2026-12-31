@@ -5,6 +5,7 @@ from dataset import CASES, load_cases, read_labels
 from faults import FAULTS
 from split import SPLIT_FILE
 
+from triage.classify import build_data
 from triage.models import CATEGORIES
 
 CASE_TEXT = {path.stem: path.read_text() for path in CASES.glob("*.json")}
@@ -42,3 +43,10 @@ def test_no_case_contains_a_secret():
 
 def test_cases_load():
     assert all(case.failure.logs["error"] for case in load_cases("development"))
+
+
+def test_no_prompt_gives_away_its_answer():
+    """Checks the exact text the model receives, for both sets."""
+    for case in load_cases("development") + load_cases("final"):
+        data = build_data(case.failure)
+        assert [answer for answer in [*FAULTS, *CATEGORIES[:3], case.id] if answer in data] == []

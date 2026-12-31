@@ -35,4 +35,15 @@ class Result:
     evidence: list[str]  # exact quotes from the cleaned logs
     reason: str
     next_step: str
-    decided_by: str  # "rule:<name>" or "fallback:<why>"
+    decided_by: str  # "rule:<name>", "llm" or "fallback:<why>"
+
+
+def unsure(failure: Failure, why: str, reason: str) -> Result:
+    """The safe answer whenever there is no better one."""
+    return Result(
+        category=UNSURE,
+        evidence=failure.logs.get("error", "").strip().splitlines()[:1],
+        reason=reason,
+        next_step="Read the evidence and decide whether the test's expectation is still correct.",
+        decided_by=f"fallback:{why}",
+    )
