@@ -14,6 +14,10 @@ def failure(**logs):
     ({"error": "getaddrinfo ENOTFOUND demo"}, "environment", "site_unreachable"),
     ({"error": "apiRequestContext.fetch: socket hang up"}, "environment", "connection_dropped"),
     ({"error": "Error: strict mode violation: resolved to 2 elements"}, "test_bug", "ambiguous_locator"),
+    ({"error": "x", "api": "GET /api returned 502: Bad Gateway"}, "environment", "bad_gateway"),
+    ({"error": "x", "api": "GET /api returned 401: {}\n  (no sign-in header was sent)"}, "test_bug", "missing_sign_in"),
+    ({"error": "x", "run": "GET /v2/a was not found, but the similar address GET /a worked in other tests."}, "test_bug", "wrong_address"),
+    ({"error": "x", "run": 'The test expected the fixed text "Order 1", but its number changes on every attempt.'}, "test_bug", "expects_fixed_number"),
     ({"error": "x", "network": "POST /api returned 500"}, "product_bug", "server_error"),
     ({"error": "x", "console": "Uncaught TypeError: null"}, "product_bug", "page_script_error"),
 ])
@@ -36,6 +40,8 @@ def test_a_dropped_connection_wins_over_the_script_error_it_causes():
     {"error": 'Expected: "$25.00"\nReceived: "$12.50"'},
     {"error": "TimeoutError: locator.click: Timeout 4000ms exceeded."},
     {"error": "x", "api": "GET /api/items/5000 returned 200"},
+    {"error": "x", "api": "GET /api returned 401: {}\n  (a sign-in header was sent)"},
+    {"error": "x", "network": "GET /api returned 401\n  (no sign-in header was sent)"},  # sent by the page, not the test
     {"error": ""},
     {},
 ])

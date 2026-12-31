@@ -13,7 +13,7 @@ from .report import fix_brief, summary, to_json
 from .rules import apply_rules
 
 
-def triage(failure: Failure, ask_model: AskModel | None = None, method: str = "judge") -> Result:
+def triage(failure: Failure, ask_model: AskModel | None = None, method: str = "both") -> Result:
     """Rules first. The model, if there is one, sees only what the rules left unsure."""
     result = apply_rules(failure)
     if result.category == UNSURE and ask_model:

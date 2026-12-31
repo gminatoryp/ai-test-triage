@@ -4,7 +4,7 @@ import sys
 import pytest
 import score
 from dataset import Case
-from score import APPROACHES, Prediction, answers_json, predict, score_report, stability, without_added_evidence
+from score import Prediction, answers_json, score_report, stability
 
 from triage.models import Failure, Result
 
@@ -62,25 +62,6 @@ def test_answers_can_be_saved():
     rows = json.loads(answers_json({"Rules only": RULES, "Rules + model": MODEL}))
     assert len(rows) == 8
     assert (rows[5]["approach"], rows[5]["outcome"]) == ("Rules + model", "wrong")
-
-
-def test_round_one_method_does_not_see_the_added_evidence():
-    api = "GET /a returned 401: {}\n  (no sign-in header was sent)\nGET /b returned 200: (fine)"
-    failure = Failure("t", "a.ts", 1, "", ["failed"], {"error": "broke", "api": api, "run": "1 of 2 passed"})
-    assert without_added_evidence(failure).logs == {
-        "error": "broke",
-        "api": "GET /a returned 401: {}\nGET /b returned 200: (fine)",
-    }
-
-
-def test_each_approach_asks_the_model_in_its_own_way():
-    failure = Failure("t", "a.ts", 1, "", ["failed"], {"error": "broke", "run": "1 of 2 tests passed"})
-    case = Case("case-001", "development", "some_fault", "test_bug", True, failure)
-    asked = []
-    for method, added_evidence in APPROACHES.values():
-        predict([case], lambda instructions, data, schema: asked.append((data, schema)) or "{}", method, added_evidence)
-    assert ["1 of 2 tests passed" in data for data, _ in asked] == [False, True, True]
-    assert ["category" in schema["properties"] for _, schema in asked] == [True, True, False]
 
 
 def test_final_set_waits_for_reviewed_labels(monkeypatch, tmp_path):

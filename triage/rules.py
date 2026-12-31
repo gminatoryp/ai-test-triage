@@ -53,6 +53,24 @@ RULES = [
         "Make the locator more specific, for example with a role and name or a test ID.",
     ),
     Rule(
+        "wrong_address", TEST_BUG, ("run",),
+        r"was not found, but the similar address .+ worked",
+        "The test used an address that does not exist, while a nearly identical address worked in other tests.",
+        "Correct the address in the test. If the address was meant to exist, treat this as a product bug.",
+    ),
+    Rule(
+        "expects_fixed_number", TEST_BUG, ("run",),
+        r"its number changes on every attempt",
+        "The test expects one exact number, such as an order number, but the application gives a new one each time.",
+        "Check the pattern of the text instead of one exact number.",
+    ),
+    Rule(
+        "missing_sign_in", TEST_BUG, ("api",),
+        r"^\s+\(.*no sign-in header was sent\)$",
+        "The test called a protected address without sending a sign-in header.",
+        "Add the sign-in header to this request in the test.",
+    ),
+    Rule(
         "server_error", PRODUCT_BUG, ("network", "api"),
         r"returned 500\b",
         "The server answered a request with an internal error (500).",

@@ -62,7 +62,7 @@ The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py
 
 **Log text is untrusted.** It goes in a marked data section, the LLM has no tools, and its output can only fill the fields above. An injected instruction could still mislead a classification, so we test for that and document the remaining risk. Text in the pull request comment is escaped.
 
-**The model can answer small questions instead of choosing the category.** Round 2 adds this. Five yes-or-no questions are easier for a small model than one judgement, and plain code in `questions.py` turns the answers into a category. Conflicting answers give `unsure`. Both ways are measured, and the better one is kept.
+**The model is asked twice, in two different ways.** Round 2 adds this. First it chooses a category from the failure alone. Then it answers five yes-or-no questions with facts about the whole run, and plain code in `questions.py` turns those answers into a category. If the two contradict, the result is `unsure`. The questions alone were less accurate, so they can only add doubt.
 
 **The rest of the run is evidence too.** `facts.py` works out what one failure cannot show, such as whether the same request worked in other tests. This is plain code, so these facts are never guesses.
 

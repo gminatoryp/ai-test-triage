@@ -1,8 +1,10 @@
 """Step 4: ask the model about failures the rules could not settle, then check its answer.
 
-There are two ways to ask:
-- "judge":     the model chooses the category itself
-- "questions": the model answers small questions and plain code chooses the category
+There are two ways to ask, and "both" combines them:
+- "judge":     the model sees only the failure and chooses the category itself
+- "questions": the model also sees facts about the whole run and answers small questions.
+               Plain code turns the answers into a category
+- "both":      judge first, then the questions as a second opinion. If they contradict, "unsure"
 
 Either way, the answer is only used if it has the right shape and every quote is really in
 the logs. Anything else becomes "unsure".
@@ -11,14 +13,14 @@ the logs. Anything else becomes "unsure".
 import json
 import re
 from collections.abc import Callable
+from dataclasses import replace
 
-from .models import CATEGORIES, Failure, Result, unsure
+from .models import CATEGORIES, UNSURE, Failure, Result, unsure
 from .questions import QUESTIONS, decide
 
 # Takes instructions, data and a JSON schema. Returns the model's raw text. Tests pass in a fake.
 AskModel = Callable[[str, str, dict], str]
 
-METHODS = ["judge", "questions"]
 MIN_QUOTE_LENGTH = 8  # a shorter quote, such as "Error", would match almost any log
 MAX_QUOTES = 3
 MAX_TEXT_LENGTH = 400
@@ -82,7 +84,28 @@ def build_data(failure: Failure) -> str:
     return "\n\n".join(parts)
 
 
-def classify(failure: Failure, ask_model: AskModel, method: str = "judge") -> Result:
+def classify(failure: Failure, ask_model: AskModel, method: str = "both") -> Result:
+    if method != "both":
+        return ask(failure, ask_model, method)
+    first = ask(failure, ask_model, "judge")
+    if first.category == UNSURE:
+        return first
+    second = ask(failure, ask_model, "questions")
+    if second.category in (first.category, UNSURE):
+        return first
+    reason = f"The model gave two different answers: {first.category} ({first.reason}) and {second.category} ({second.reason})"
+    return unsure(failure, "answers_disagree", reason)
+
+
+def without_run_evidence(failure: Failure) -> Failure:
+    """Leave out facts about the run and notes on what a request sent. The first answer is better without them."""
+    logs = {name: re.sub(r"\n  \(.*\)$", "", text, flags=re.MULTILINE) for name, text in failure.logs.items() if name != "run"}
+    return replace(failure, logs=logs)
+
+
+def ask(failure: Failure, ask_model: AskModel, method: str) -> Result:
+    if method == "judge":
+        failure = without_run_evidence(failure)
     try:
         answer = parse_answer(ask_model(instructions_for(method), build_data(failure), SCHEMAS[method]), method)
     except ValueError:

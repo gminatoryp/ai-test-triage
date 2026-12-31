@@ -14,7 +14,7 @@ import json
 import re
 import time
 from collections import Counter
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 from dataset import Case, load_cases
@@ -22,23 +22,13 @@ from dataset import Case, load_cases
 from triage.classify import AskModel
 from triage.cli import triage
 from triage.llm import OllamaModel
-from triage.models import CATEGORIES, PRODUCT_BUG, UNSURE, Failure, Result
+from triage.models import CATEGORIES, PRODUCT_BUG, UNSURE, Result
 
 CAUSES = [category for category in CATEGORIES if category != UNSURE]
 RESULTS_FOLDER = Path(__file__).with_name("results")
 
-# Each way of asking the model: (method, whether it sees the evidence added in round 2)
-APPROACHES = {
-    "Round 1 method": ("judge", False),
-    "Same prompt, more evidence": ("judge", True),
-    "Small questions, more evidence": ("questions", True),
-}
-
-
-def without_added_evidence(failure: Failure) -> Failure:
-    """What round 1 saw: no facts about the run, and no notes on what a request sent."""
-    logs = {name: re.sub(r"\n  \(.*\)$", "", text, flags=re.MULTILINE) for name, text in failure.logs.items() if name != "run"}
-    return replace(failure, logs=logs)
+# Each way of asking the model that is compared. See triage/classify.py.
+APPROACHES = {"Round 1 method": "judge", "Second opinion": "both"}
 
 
 @dataclass
@@ -60,14 +50,11 @@ class Prediction:
         )
 
 
-def predict(
-    cases: list[Case], ask_model: AskModel | None = None, method: str = "judge", added_evidence: bool = True
-) -> list[Prediction]:
+def predict(cases: list[Case], ask_model: AskModel | None = None, method: str = "both") -> list[Prediction]:
     predictions = []
     for number, case in enumerate(cases, start=1):
         started = time.perf_counter()
-        failure = case.failure if added_evidence else without_added_evidence(case.failure)
-        result = triage(failure, ask_model, method)
+        result = triage(case.failure, ask_model, method)
         predictions.append(Prediction(case, result, time.perf_counter() - started))
         if ask_model:
             print(f"\r{number} of {len(cases)} cases", end="", flush=True)
@@ -206,9 +193,9 @@ def main() -> None:
     extra = ""
     if args.model:
         model = OllamaModel(args.model)
-        for approach, (method, added_evidence) in APPROACHES.items():
+        for approach, method in APPROACHES.items():
             print(approach)
-            runs = [predict(cases, model, method, added_evidence) for _ in range(args.runs)]
+            runs = [predict(cases, model, method) for _ in range(args.runs)]
             if all(p.result.decided_by == "fallback:model_failed" for p in runs[0] if p.asked_model):
                 raise SystemExit(next(p.result.reason for p in runs[0] if p.asked_model))
             systems[approach] = runs[0]

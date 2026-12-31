@@ -1,3 +1,4 @@
+import pytest
 from helpers import attachment, attempt, write_report
 
 from triage.collect import read_report
@@ -35,6 +36,25 @@ def test_a_value_that_changes_between_attempts_is_reported():
     assert 'different on each attempt: "Order 7 confirmed", then "Order 9 confirmed"' in run_facts(this, [this])
     same = ran(passed=False, errors=errors[:1] * 2)
     assert "different" not in run_facts(same, [same])
+
+
+def test_a_nearly_identical_address_is_pointed_out():
+    this = ran(("GET", "/api/v2/items/7", 404), passed=False)
+    assert "similar address GET /api/items/7 worked" in run_facts(this, [this, ran(("GET", "/api/items/7", 200))])
+    assert "similar address" not in run_facts(this, [this, ran(("GET", "/api/orders", 200))])
+
+
+@pytest.mark.parametrize(("expected", "received", "points_at_test"), [
+    ("Order 1 confirmed", ["Order 7 confirmed", "Order 9 confirmed"], True),
+    ("Order 1 confirmed", ["Order 7 confirmed", "Your cart is empty"], False),
+    ("Order 1 confirmed", ["Something 7", "Something 9"], False),
+    ("Total: $68", ["Order 5. Total: $34", "Order 8. Total: $34"], False),  # the total is wrong, not the test
+    ("1", ["2", "3"], False),  # a bare count could be a real product bug
+])
+def test_a_fixed_number_that_keeps_changing(expected, received, points_at_test):
+    errors = [f'Expected: "{expected}"\nReceived: "{value}"' for value in received]
+    this = ran(passed=False, errors=errors)
+    assert ("its number changes" in run_facts(this, [this])) == points_at_test
 
 
 def test_facts_come_from_the_report(tmp_path):

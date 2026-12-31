@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .facts import TestRun, parse_requests, run_facts
 from .models import Failure
+from .redact import CONTROL_CHARACTERS
 
 # Attachments we read, and the log each one becomes. The first three come from tests/support/fixtures.ts.
 TEXT_ATTACHMENTS = {
@@ -86,11 +87,11 @@ def build_failure(names: list[str], spec: dict, test: dict, root: str, report_pa
 def read_run(test: dict, report_path: Path) -> TestRun:
     """What this test requested, and the error from each attempt."""
     attachments = [a for result in test["results"] for a in result.get("attachments", []) if a["name"] == "requests"]
-    errors = [result["errors"][0].get("message", "") for result in test["results"] if result.get("errors")]
+    messages = [result["errors"][0].get("message", "") for result in test["results"] if result.get("errors")]
     return TestRun(
         passed=test["status"] == "expected",
         requests=[request for a in attachments for request in parse_requests(attachment_text(a, report_path))],
-        errors=errors,
+        errors=[CONTROL_CHARACTERS.sub("", message) for message in messages],  # removes color codes
     )
 
 
