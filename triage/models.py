@@ -1,0 +1,38 @@
+"""The two records passed between the steps: a failure going in, a result coming out."""
+
+from dataclasses import dataclass, field
+
+PRODUCT_BUG = "product_bug"
+TEST_BUG = "test_bug"
+ENVIRONMENT = "environment"
+UNSURE = "unsure"
+CATEGORIES = [PRODUCT_BUG, TEST_BUG, ENVIRONMENT, UNSURE]
+
+
+@dataclass
+class Failure:
+    test: str  # full test name
+    file: str  # test file, relative to the test folder
+    line: int
+    failed_at: str  # where the error was thrown, as "file:line"
+    attempts: list[str]  # status of each attempt, such as ["failed", "passed"]
+    # Log text by source: error, console, network, api, page, diff
+    logs: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def flaky(self) -> bool:
+        """An attempt failed and a later retry passed. The LLM is never asked about this."""
+        return len(self.attempts) > 1 and self.attempts[-1] == "passed"
+
+    @property
+    def retries_run(self) -> int:
+        return max(len(self.attempts) - 1, 0)
+
+
+@dataclass
+class Result:
+    category: str
+    evidence: list[str]  # exact quotes from the cleaned logs
+    reason: str
+    next_step: str
+    decided_by: str  # "rule:<name>" or "fallback:<why>"

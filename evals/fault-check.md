@@ -20,7 +20,7 @@ Written by `python evals/run_fault.py --check-all`. Counts come from real runs.
 | outdated_button_text | test_bug | 11 | 0 | yes |
 | locator_matches_two_elements | test_bug | 3 | 0 | yes |
 | outdated_expected_price | test_bug | 6 | 0 | yes |
-| reads_page_too_early | test_bug | 2 | 1 | yes |
+| reads_page_too_early | test_bug | 1 | 1 | yes |
 | wrong_api_path | test_bug | 3 | 0 | yes |
 | assumes_first_order | test_bug | 3 | 0 | yes |
 | invalid_test_data | test_bug | 7 | 0 | yes |
@@ -30,5 +30,5 @@ Written by `python evals/run_fault.py --check-all`. Counts come from real runs.
 | browser_not_installed | environment | 20 | 0 | yes |
 | gateway_cannot_reach_store | environment | 34 | 0 | yes |
 | slow_network | environment | 34 | 0 | yes |
-| dropped_connections | environment | 4 | 15 | yes |
+| dropped_connections | environment | 4 | 13 | yes |
 | admin_token_not_configured | environment | 2 | 0 | yes |

@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phase 1 is built. The LLM provider is still to be chosen, before phase 4.
+Status: approved. Phases 1 and 2 are built.
 
 ## 1. Purpose
 
@@ -28,7 +28,7 @@ flowchart LR
 |---|---|
 | `demo-store/` | Express + TypeScript, plain HTML pages, in-memory data. Products, cart (session cookie), checkout. |
 | `tests/` | Playwright UI, API and accessibility (axe) tests. |
-| `triage/` | Python package and command. `pydantic` checks the schema; the only other runtime dependency is the LLM provider's SDK. |
+| `triage/` | Python package and command. No runtime dependencies in phase 2. |
 | `evals/` | Fault catalog, captured failures, labels, scoring script, results. |
 
 The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py`, `llm.py`, `verify.py`, `report.py`, `cli.py`.
@@ -52,6 +52,10 @@ The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py
 
 **Quotes are checked against the redacted text the LLM saw.** The match is exact apart from collapsed whitespace, and very short quotes are rejected because they would match anything. This proves a quote is real. It does not prove the quote supports the conclusion.
 
+**A report cannot make the tool read other files.** Reports can name attachment files by path. Only known text attachments are read, and only from inside the project or the report's own folder.
+
+**Triage advises. Fixing is a separate step.** `--fix-brief` writes the likely cause, evidence, reproduce command and places to look, plus rules such as "do not skip or loosen a test". A person or a coding assistant makes the fix. An automatic fixer is left for a later version, after triage accuracy is known.
+
 **Rules come first and may decline.** Each rule is a small named function. For example, "connection refused" on the store's address means `environment`. If no rule matches, rules-only mode reports `unsure`.
 
 **Every LLM problem ends in `unsure`.** That covers timeouts, refusals, invalid JSON, a missing key and unverified quotes. The triage command does not change the test job's pass or fail status.
@@ -73,10 +77,11 @@ There are 27 faults (12 product, 8 test, 7 environment). Taking at most 4 failur
 ### Keeping it fair
 
 1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, are locked in `evals/split.json`. The 20 failures used in phase 2 come only from the other 18.
-2. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
-3. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
-4. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
-5. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
+2. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set.
+3. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
+4. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
+5. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
+6. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
 
 ### What gets reported
 
@@ -110,9 +115,15 @@ The alternative, a second `workflow_run` workflow, could comment on fork pull re
 | LLM for everything | Simpler, but costs more and hides whether the LLM was needed. |
 | Rules only | Free and predictable, but weak on ambiguous failures. Kept as the baseline. |
 
-## 7. LLM provider
+## 7. LLM
 
-Only `llm.py` knows the provider, so changing it later affects one file. **Decision needed.** Options and cost estimates are in the approval message.
+The project must be free to build and run.
+
+- **Default:** rules only. No API key, no account, no cost.
+- **Phase 4:** a free open model running locally through Ollama on a Mac mini (M4, 16 GB memory). The exact model is chosen in phase 4.
+- **GitHub Actions:** rules only.
+
+Only `llm.py` knows how the model is called, so a paid provider could be added later by changing one file.
 
 ## 8. Build plan
 
@@ -121,9 +132,9 @@ Each phase ends with test results, a plain-English explanation and a stop for ap
 | Phase | Build | Done when |
 |---|---|---|
 | 1. Store and tests | Store, faults, Playwright tests, evidence fixture, fault catalog, locked split | All tests pass with no faults. Each fault makes at least one test fail. |
-| 2. Rules-only triage | Collect, redact, rules, report, command, unit tests | 20 real failures from development faults are processed without a crash. Planted secrets do not appear in the output. |
+| 2. Rules-only triage | Collect, redact, rules, report, fix brief, command, unit tests | 20 real failures from development faults are processed without a crash. Planted secrets do not appear in the output. |
 | 3. Dataset and baseline | Capture script, 60 to 100 cases, label review, scoring script | You have approved the labels. The rules-only score can be reproduced with one command. |
-| 4. LLM and comparison | LLM step, quote check, fake LLM tests, injection test, comparison | Cost approved before each run. All prompt changes use development cases, then the final set is scored. |
+| 4. LLM and comparison | LLM step, quote check, fake LLM tests, injection test, comparison | All prompt changes use development cases, then the final set is scored. |
 | 5. GitHub Actions | Workflow and updating comment | A test pull request shows one comment that updates. A failing test still fails the build. The fork path has no secrets. |
 | 6. README | Problem, demo, diagram, results, tradeoffs, limits, setup | A new clone works by following only the README. |
 

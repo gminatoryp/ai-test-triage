@@ -6,6 +6,7 @@
 """
 
 import argparse
+import base64
 import json
 import os
 import secrets
@@ -14,6 +15,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from queue import Queue
@@ -82,9 +84,9 @@ def run(name: str, slot: int = 0) -> dict:
     env = {key: value for key, value in env.items() if key.lower() not in ("http_proxy", "https_proxy", "all_proxy")}
 
     if name == "unknown_hostname":
-        env["BASE_URL"] = f"http://store.invalid:{gateway_port}"
+        env["BASE_URL"] = f"http://demo-store.test:{gateway_port}"
     if name == "browser_not_installed":
-        env["PLAYWRIGHT_BROWSERS_PATH"] = str(WORK / "no-browsers")
+        env["PLAYWRIGHT_BROWSERS_PATH"] = str(WORK / "browsers")
     if name == "admin_token_not_configured":
         del env["STORE_ADMIN_TOKEN"]
 
@@ -112,25 +114,40 @@ def run(name: str, slot: int = 0) -> dict:
 
     if not results_file.exists():
         raise RuntimeError(f"{name}: Playwright did not write a report")
-    return json.loads(results_file.read_text())
+    report = json.loads(results_file.read_text())
+    keep_page_snapshots(report)
+    results_file.write_text(json.dumps(report))
+    return report
 
 
-def failed_tests(report: dict) -> dict[str, str]:
-    """Return {test name: "failed" or "flaky"} for every test that failed at least once."""
-    found = {}
+def all_tests(report: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ("file > title", test) for every test in a Playwright report."""
 
     def visit(suite: dict, file: str):
         for spec in suite.get("specs", []):
             for test in spec["tests"]:
-                if test["status"] in ("unexpected", "flaky"):
-                    status = "flaky" if test["status"] == "flaky" else "failed"
-                    found[f"{file} > {spec['title']}"] = status
+                yield f"{file} > {spec['title']}", test
         for child in suite.get("suites", []):
-            visit(child, file)
+            yield from visit(child, file)
 
     for suite in report["suites"]:
-        visit(suite, suite["title"])
-    return found
+        yield from visit(suite, suite["title"])
+
+
+def keep_page_snapshots(report: dict) -> None:
+    """Store Playwright's page snapshots inside the report. The next run deletes the files."""
+    for _, test in all_tests(report):
+        for result in test["results"]:
+            for attachment in result["attachments"]:
+                if attachment["name"] == "error-context" and "path" in attachment:
+                    content = Path(attachment.pop("path")).read_bytes()
+                    attachment["body"] = base64.b64encode(content).decode()
+
+
+def failed_tests(report: dict) -> dict[str, str]:
+    """Return {test name: "failed" or "flaky"} for every test that failed at least once."""
+    names = {"unexpected": "failed", "flaky": "flaky"}
+    return {name: names[test["status"]] for name, test in all_tests(report) if test["status"] in names}
 
 
 def check_all() -> bool:

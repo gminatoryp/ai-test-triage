@@ -6,3 +6,7 @@ __pycache__/
 test-results/
 playwright-report/
 evals/.work/
+*.egg-info/
+build/
+triage.json
+fix-brief.md
