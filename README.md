@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, and a local model step with measured results. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 5 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, a local model step with measured results, and a GitHub Actions workflow. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -97,6 +97,15 @@ What was tried, including what failed, is in [evals/results](evals/results/READM
 - [Fault catalog](evals/faults.py) and [how many tests each fault breaks](evals/fault-check.md)
 - [Label review sheet](evals/review.md)
 - [Rules-only score on the development set](evals/results/rules-development.md)
+
+## On pull requests
+
+[The workflow](.github/workflows/tests.yml) runs the tests, then writes one comment with the
+evidence for each failure and the likely cause if a rule recognises it. New commits update the
+same comment. It uses rules only, so it needs no API key.
+
+- A failing test still fails the build. The triage job only advises.
+- Forks get no secrets and a read-only token. Their results go to the job summary instead.
 
 ## Use it on another project
 

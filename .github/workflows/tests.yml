@@ -1,0 +1,95 @@
+# Runs the tests, then explains any failures. Rules only: no model, no API key, no cost.
+#
+# This uses pull_request, never pull_request_target. A pull request from a fork therefore
+# gets no secrets and a read-only token.
+name: Tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Unit tests for the triage tool
+        run: pip install -e ".[dev]" && pytest
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright tests
+        run: npm test
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: test-results/results.json
+          if-no-files-found: ignore
+
+  # Only advises. The test job above decides whether the build passes.
+  triage:
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # to comment. GitHub makes this read-only for forks.
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        continue-on-error: true # there is no report if the tests never started
+        with:
+          name: playwright-report
+      - name: Triage
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! python -m triage.cli results.json --comment comment.md; then
+            printf '<!-- ai-test-triage -->\n## Test triage\n\nThere is no test report to read. The run stopped before or during the tests.\n' > comment.md
+          fi
+          printf '\nCommit %s, [test run](%s)\n' "${COMMIT:0:7}" "$RUN_URL" >> comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: triage
+          path: triage.json
+          if-no-files-found: ignore
+      - name: Create or update the comment
+        # Forks and Dependabot get a read-only token, so they only get the job summary.
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        continue-on-error: true # a comment problem must not change the build result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq \
+            '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ai-test-triage -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@comment.md --silent
+          elif ! grep -q 'No failed tests to triage' comment.md; then
+            gh api "repos/$REPO/issues/$PR/comments" -F body=@comment.md --silent
+          fi

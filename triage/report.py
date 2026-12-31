@@ -1,4 +1,4 @@
-"""Step 5: turn results into a terminal summary, a JSON file and an optional fix brief."""
+"""Step 5: turn results into a terminal summary, a JSON file, an optional fix brief and an optional comment."""
 
 import json
 import re
@@ -49,6 +49,45 @@ def to_json(triaged: Triaged) -> str:
         for failure, result in triaged
     ]
     return json.dumps({"results": results}, indent=2) + "\n"
+
+
+# ---------- Pull request comment ----------
+
+COMMENT_MARKER = "<!-- ai-test-triage -->"  # the workflow finds its own comment by this
+MAX_IN_COMMENT = 20  # GitHub rejects comments over 65,536 characters
+MAX_LINE = 160
+MAX_ERROR_LINES = 10
+
+
+def comment(triaged: Triaged) -> str:
+    """Markdown for a pull request. Log text only appears inside code marks, so it cannot
+    add links, mention people or change the layout."""
+    lines = [COMMENT_MARKER, "## Test triage", ""]
+    if not triaged:
+        return "\n".join([*lines, "No failed tests to triage."]) + "\n"
+    counts = Counter(result.category for _, result in triaged)
+    totals = ", ".join(f"{counts[name]} {TITLES[name].lower()}" for name in CATEGORIES if counts[name])
+    lines += [f"**{len(triaged)} failed or flaky:** {totals}", ""]
+    for failure, result in triaged[:MAX_IN_COMMENT]:
+        flaky = ", flaky: passed on a retry" if failure.flaky else ""
+        error = [line[:MAX_LINE] for line in failure.logs.get("error", "").strip().splitlines()[:MAX_ERROR_LINES]]
+        lines += [
+            f"### {TITLES[result.category]}{flaky}",
+            f"`{one_line(failure.test)[:MAX_LINE]}`",
+            "",
+            fenced("\n".join(quote[:MAX_LINE] for quote in result.evidence)),
+            f"{result.reason} **Next:** {result.next_step}",
+            "",
+            "<details><summary>Error</summary>",
+            "",
+            fenced("\n".join(error)),
+            "</details>",
+            "",
+        ]
+    if len(triaged) > MAX_IN_COMMENT:
+        lines += [f"{len(triaged) - MAX_IN_COMMENT} more are in the job's `triage.json`.", ""]
+    lines.append("These are suggestions. Check the evidence before acting on them. This does not change the test result.")
+    return "\n".join(lines) + "\n"
 
 
 # ---------- Fix brief ----------
