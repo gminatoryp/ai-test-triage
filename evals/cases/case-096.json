@@ -1,0 +1,17 @@
+{
+  "test": "ui/checkout.spec.ts > Checkout page > completes an order",
+  "file": "ui/checkout.spec.ts",
+  "line": 6,
+  "failed_at": "ui/checkout.spec.ts:9",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('status')\nExpected pattern: /Order \\d+ confirmed/\nReceived string:  \"Your cart is empty\"\nTimeout: 3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <div id=\"message\" role=\"status\">Your cart is empty</div>\n       - unexpected value \"Your cart is empty\"\n\n\n   7 |     const store = new StorePage(page);\n   8 |     await store.placeOrder();\n>  9 |     await expect(store.message).toHaveText(/Order \\d+ confirmed/);\n     |                                 ^\n  10 |   });\n  11 |\n  12 |   test('confirmation shows the total', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/checkout.spec.ts:9:33",
+    "console": "Failed to load resource: the server responded with a status of 400 (Bad Request)\nPOST /api/checkout failed with status 400: Your cart is empty",
+    "network": "POST http://127.0.0.1:4315/api/checkout returned 400\n  (fields sent: name: 12 characters, email: an email address, zip: 5 digits)",
+    "page": "- status: Your cart is empty",
+    "run": "31 of 34 tests passed in this run.\nPOST /api/checkout returned 400 in this test. The same address succeeded in 4 other tests."
+  }
+}

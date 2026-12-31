@@ -16,6 +16,11 @@ export const faultNames = [
   'checkout_script_crashes',
   'form_labels_missing',
   'button_contrast_too_low',
+  'product_links_open_wrong_item',
+  'order_list_needs_no_token',
+  'shopper_session_is_forgotten',
+  'message_box_covers_page',
+  'cart_count_never_updates',
 ] as const;
 
 export type FaultName = (typeof faultNames)[number];

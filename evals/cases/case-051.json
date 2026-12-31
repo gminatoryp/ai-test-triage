@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 400\nReceived: 500\n\n  12 |   test('rejects an empty cart', async ({ api }) => {\n  13 |     const response = await api.post('/api/checkout', customer);\n> 14 |     expect(response.status()).toBe(400);\n     |                               ^\n  15 |     expect((await response.json()).error).toBe('Your cart is empty');\n  16 |   });\n  17 |\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/checkout.spec.ts:14:31",
-    "api": "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+    "api": "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}\n  (fields sent: name: 12 characters, email: an email address, zip: 5 digits)",
+    "run": "25 of 34 tests passed in this run.\nPOST /api/checkout returned 500 in this test. The same address did not succeed in any other test."
   }
 }

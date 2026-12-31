@@ -2,15 +2,14 @@
   "test": "a11y/pages.spec.ts > Accessibility > products page",
   "file": "a11y/pages.spec.ts",
   "line": 15,
-  "failed_at": "a11y/pages.spec.ts:17",
+  "failed_at": "a11y/pages.spec.ts:16",
   "attempts": [
     "failed",
     "passed"
   ],
   "logs": {
-    "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('link', { name: 'Trail Mug' })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('link', { name: 'Trail Mug' }) with timeout 3000ms\n  - waiting for getByRole('link', { name: 'Trail Mug' })\n\n\n  15 |   test('products page', async ({ page }) => {\n  16 |     await page.goto('/');\n> 17 |     await expect(page.getByRole('link', { name: mug.name })).toBeVisible();\n     |                                                              ^\n  18 |     await expectNoViolations(page);\n  19 |   });\n  20 |\n    at /home/user/ai-test-triage/evals/.work/run2/tests/a11y/pages.spec.ts:17:62",
-    "console": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
-    "network": "GET http://127.0.0.1:4315/index.js failed: net::ERR_EMPTY_RESPONSE",
-    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (0)\":\n      - /url: /cart\n- main:\n  - heading \"Products\" [level=1]\n  - search:\n    - text: Search products\n    - searchbox \"Search products\"\n    - button \"Search\"\n  - status\n  - list \"Product list\""
+    "error": "Error: page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:4313/\nCall log:\n  - navigating to \"http://127.0.0.1:4313/\", waiting until \"load\"\n\n\n  14 | test.describe('Accessibility', () => {\n  15 |   test('products page', async ({ page }) => {\n> 16 |     await page.goto('/');\n     |                ^\n  17 |     await expect(page.getByRole('link', { name: mug.name })).toBeVisible();\n  18 |     await expectNoViolations(page);\n  19 |   });\n    at /home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:16:16",
+    "network": "GET http://127.0.0.1:4313/ failed: net::ERR_EMPTY_RESPONSE",
+    "run": "23 of 34 tests passed in this run."
   }
 }

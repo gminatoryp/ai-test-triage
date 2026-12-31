@@ -1,6 +1,10 @@
+import json
+import sys
+
 import pytest
+import score
 from dataset import Case
-from score import Prediction, answers_json, score_report, stability
+from score import APPROACHES, Prediction, answers_json, predict, score_report, stability, without_added_evidence
 
 from triage.models import Failure, Result
 
@@ -51,8 +55,39 @@ def test_says_when_labels_are_not_reviewed():
 
 def test_stability_counts_model_answers_only():
     other = [*MODEL[:1], prediction("product_bug", "product_bug", "llm"), *MODEL[2:]]
-    assert "Same category in all 2 runs: 1 of 2 (50%)" in stability([MODEL, other])
+    assert stability([MODEL, other]) == "1 of 2 (50%)"
 
 
 def test_answers_can_be_saved():
-    assert '"outcome": "wrong"' in answers_json(MODEL)
+    rows = json.loads(answers_json({"Rules only": RULES, "Rules + model": MODEL}))
+    assert len(rows) == 8
+    assert (rows[5]["approach"], rows[5]["outcome"]) == ("Rules + model", "wrong")
+
+
+def test_round_one_method_does_not_see_the_added_evidence():
+    api = "GET /a returned 401: {}\n  (no sign-in header was sent)\nGET /b returned 200: (fine)"
+    failure = Failure("t", "a.ts", 1, "", ["failed"], {"error": "broke", "api": api, "run": "1 of 2 passed"})
+    assert without_added_evidence(failure).logs == {
+        "error": "broke",
+        "api": "GET /a returned 401: {}\nGET /b returned 200: (fine)",
+    }
+
+
+def test_each_approach_asks_the_model_in_its_own_way():
+    failure = Failure("t", "a.ts", 1, "", ["failed"], {"error": "broke", "run": "1 of 2 tests passed"})
+    case = Case("case-001", "development", "some_fault", "test_bug", True, failure)
+    asked = []
+    for method, added_evidence in APPROACHES.values():
+        predict([case], lambda instructions, data, schema: asked.append((data, schema)) or "{}", method, added_evidence)
+    assert ["1 of 2 tests passed" in data for data, _ in asked] == [False, True, True]
+    assert ["category" in schema["properties"] for _, schema in asked] == [True, True, False]
+
+
+def test_final_set_waits_for_reviewed_labels(monkeypatch, tmp_path):
+    unreviewed = prediction("test_bug", "unsure", reviewed=False).case
+    monkeypatch.setattr(score, "load_cases", lambda which_set: [unreviewed])
+    monkeypatch.setattr(score, "RESULTS_FOLDER", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["score.py", "--final"])
+    with pytest.raises(SystemExit, match="Review the labels"):
+        score.main()
+    assert list(tmp_path.iterdir()) == []

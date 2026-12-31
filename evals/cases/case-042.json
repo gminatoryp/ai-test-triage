@@ -2,12 +2,13 @@
   "test": "api/cart.spec.ts > Cart API > adds an item",
   "file": "api/cart.spec.ts",
   "line": 5,
-  "failed_at": "support/fixtures.ts:47",
+  "failed_at": "support/fixtures.ts:87",
   "attempts": [
     "failed",
     "failed"
   ],
   "logs": {
-    "error": "Error: apiRequestContext.fetch: getaddrinfo ENOTFOUND demo-store.test\nCall log:\n  - → POST http://demo-store.test:4315/api/cart/items\n    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n    - content-type: application/json\n    - content-length: 38\n\n\n   at support/fixtures.ts:47\n\n  45 |\n  46 |     async function send(method: string, path: string, options: { data?: unknown; headers?: Record<string, string> } = {}) {\n> 47 |       const response = await request.fetch(path, { method, ...options });\n     |                                      ^\n  48 |       calls.push(`${method} ${path} returned ${response.status()}: ${(await response.text()).slice(0, 500)}`);\n  49 |       return response;\n  50 |     }\n    at send (/home/user/ai-test-triage/evals/.work/run2/tests/support/fixtures.ts:47:38)\n    at Object.post (/home/user/ai-test-triage/evals/.work/run2/tests/support/fixtures.ts:54:29)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/cart.spec.ts:6:32"
+    "error": "Error: apiRequestContext.fetch: getaddrinfo ENOTFOUND demo-store.test\nCall log:\n  - → POST http://demo-store.test:4313/api/cart/items\n    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n    - content-type: application/json\n    - content-length: 38\n\n\n   at support/fixtures.ts:87\n\n  85 |\n  86 |     async function send(method: string, path: string, options: { data?: unknown; headers?: Record<string, string> } = {}) {\n> 87 |       const response = await request.fetch(path, { method, ...options });\n     |                                      ^\n  88 |       const status = response.status();\n  89 |       const details = describeRequest(status, options.data, options.headers);\n  90 |       calls.push(`${method} ${path} returned ${status}: ${(await response.text()).slice(0, 500)}${details}`);\n    at send (/home/user/ai-test-triage/evals/.work/run1/tests/support/fixtures.ts:87:38)\n    at Object.post (/home/user/ai-test-triage/evals/.work/run1/tests/support/fixtures.ts:97:29)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/cart.spec.ts:6:32",
+    "run": "0 of 34 tests passed in this run."
   }
 }

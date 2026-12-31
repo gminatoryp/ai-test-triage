@@ -1,0 +1,17 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > two of the same product doubles the total",
+  "file": "ui/cart.spec.ts",
+  "line": 12,
+  "failed_at": "support/store-page.ts:28",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('status')\nExpected: \"Added to cart\"\nReceived: \"\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <p id=\"message\" role=\"status\"></p>\n       - unexpected value \"\"\n\n\n   at support/store-page.ts:28\n\n  26 |     await this.page.goto(`/product/${productId}`);\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n> 28 |     await expect(this.message).toHaveText('Added to cart');\n     |                                ^\n  29 |   }\n  30 |\n  31 |   async placeOrder(details = customer) {\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run1/tests/support/store-page.ts:28:32)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/cart.spec.ts:14:5",
+    "console": "Failed to load resource: the server responded with a status of 403 (Forbidden)\nFailed to load resource: the server responded with a status of 403 (Forbidden)",
+    "network": "GET http://127.0.0.1:4313/common.js returned 403\n  (no sign-in header was sent)\nGET http://127.0.0.1:4313/common.js failed: net::ERR_ABORTED\nGET http://127.0.0.1:4313/product.js returned 403\n  (no sign-in header was sent)\nGET http://127.0.0.1:4313/product.js failed: net::ERR_ABORTED",
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (0)\":\n      - /url: /cart\n- main:\n  - heading \"Product\" [level=1]\n  - paragraph\n  - paragraph\n  - button \"Add to cart\"\n  - status",
+    "run": "15 of 34 tests passed in this run.\nGET /common.js returned 403 in this test. The same address did not succeed in any other test.\nGET /product.js returned 403 in this test. The same address did not succeed in any other test."
+  }
+}

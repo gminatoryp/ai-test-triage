@@ -1,9 +1,8 @@
 import json
 import re
 
-from dataset import CASES, load_cases, read_labels
+from dataset import CASES, SPLIT_FILE, load_cases, read_labels
 from faults import FAULTS
-from split import SPLIT_FILE
 
 from triage.classify import build_data
 from triage.models import CATEGORIES
@@ -15,7 +14,7 @@ def test_every_case_has_one_label():
     ids = [row["case"] for row in read_labels()]
     assert len(ids) == len(set(ids))
     assert set(ids) == set(CASE_TEXT)
-    assert 60 <= len(ids) <= 100
+    assert 60 <= len(ids) <= 150
 
 
 def test_labels_match_the_fault_catalog_and_the_locked_split():

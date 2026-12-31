@@ -1,24 +1,22 @@
-"""Create the dataset from real test runs. Takes a few minutes.
+"""Capture real failures for the dataset. Takes a few minutes.
 
-    python evals/capture.py             # refuses to overwrite an existing dataset
-    python evals/capture.py --replace   # starts again and loses reviewed labels
+    python evals/capture.py
 
-It writes the cases, the proposed labels, evals/fault-check.md and evals/review.md.
+It refreshes the logs of existing cases and adds cases for faults that have none. Labels
+already in evals/labels.csv are never changed. It also writes evals/fault-check.md and
+evals/review.md.
 """
 
-import argparse
 import json
 import random
-import shutil
 from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
-from dataset import CASES, LABELS, write_labels
+from dataset import CASES, LABELS, SPLIT_FILE, read_labels, write_labels
 from faults import FAULTS
 from review import write_review_sheet
 from run_fault import RESULTS, failed_tests, run, run_many
-from split import SPLIT_FILE
 
 from triage.collect import read_report
 from triage.models import Failure
@@ -58,6 +56,10 @@ def fault_check(reports: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def to_text(failure: Failure) -> str:
+    return json.dumps(asdict(failure), indent=2, ensure_ascii=False) + "\n"
+
+
 def capture() -> None:
     problems = failed_tests(run("none"))
     if problems:
@@ -69,32 +71,40 @@ def capture() -> None:
         print(f"{name}: {len(failed_tests(report))} failures", flush=True)
         if not failed_tests(report):
             raise SystemExit(f"{name} broke no tests")
+    failures = {name: [clean(failure) for failure in read_report(RESULTS / f"{name}.json")] for name in FAULTS}
 
-    found = [(name, clean(failure)) for name in FAULTS for failure in pick(read_report(RESULTS / f"{name}.json"))]
+    CASES.mkdir(exist_ok=True)
+    labels = read_labels() if LABELS.exists() else []
+    kept = 0
+    for row in labels:
+        # The fault and the test stay the same, so the reviewed label still holds.
+        path = CASES / f"{row['case']}.json"
+        test = json.loads(path.read_text())["test"]
+        same_test = next((failure for failure in failures[row["fault"]] if failure.test == test), None)
+        if same_test:
+            path.write_text(to_text(same_test))
+        else:
+            kept += 1  # a random fault broke other tests this time
+
+    split = json.loads(SPLIT_FILE.read_text())
+    captured = {row["fault"] for row in labels}
+    found = [(name, failure) for name in FAULTS if name not in captured for failure in pick(failures[name])]
     random.Random(SEED).shuffle(found)  # so a case number says nothing about its fault
-
-    development = json.loads(SPLIT_FILE.read_text())["development"]
-    shutil.rmtree(CASES, ignore_errors=True)
-    CASES.mkdir()
-    labels = []
-    for number, (name, failure) in enumerate(found, start=1):
+    for number, (name, failure) in enumerate(found, start=len(labels) + 1):
         case_id = f"case-{number:03}"
-        (CASES / f"{case_id}.json").write_text(json.dumps(asdict(failure), indent=2, ensure_ascii=False) + "\n")
+        (CASES / f"{case_id}.json").write_text(to_text(failure))
         labels.append({
             "case": case_id,
-            "set": "development" if name in development else "final",
             "fault": name,
             "proposed_label": FAULTS[name].cause,
         })
+    for row in labels:
+        row["set"] = "development" if row["fault"] in split["development"] else "final"
     write_labels(labels)
     (FOLDER / "fault-check.md").write_text(fault_check(reports))
     write_review_sheet()
-    print(f"Saved {len(found)} cases")
+    print(f"Added {len(found)} cases. Kept the old logs of {kept} cases whose test did not fail this time.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Create the dataset from real test runs")
-    parser.add_argument("--replace", action="store_true", help="overwrite the dataset and its reviewed labels")
-    if LABELS.exists() and not parser.parse_args().replace:
-        raise SystemExit("evals/labels.csv already exists. Use --replace to start again and lose reviewed labels.")
     capture()

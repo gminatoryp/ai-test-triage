@@ -1,0 +1,856 @@
+[
+  {
+    "case": "case-001",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-003",
+    "fault": "reads_page_too_early",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-005",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-007",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 2 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-009",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-010",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-012",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-013",
+    "fault": "checkout_accepts_missing_email",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-015",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-017",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-018",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4313/api/checkout returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-020",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-021",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 2 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-023",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveCount(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-024",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-025",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-027",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: apiRequestContext.fetch: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-028",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-031",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/index.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-032",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toHaveLength(expected)"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-034",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/common.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-035",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-036",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-037",
+    "fault": "locator_matches_two_elements",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "test_bug",
+    "evidence": [
+      "Error: strict mode violation: getByText(/\\$\\d+/) resolved to 3 elements:"
+    ],
+    "reason": "The test's locator matches more than one element, so Playwright does not know which one to use.",
+    "next_step": "Make the locator more specific, for example with a role and name or a test ID.",
+    "decided_by": "rule:ambiguous_locator"
+  },
+  {
+    "case": "case-039",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-040",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-041",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-042",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: getaddrinfo ENOTFOUND demo-store.test"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-043",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-044",
+    "fault": "product_list_is_empty",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-045",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-046",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-047",
+    "fault": "checkout_accepts_missing_email",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-051",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-052",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-054",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/product.js failed: net::ERR_EMPTY_RESPONSE"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-056",
+    "fault": "outdated_expected_price",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toContainEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-057",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4311/api/cart/items returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-058",
+    "fault": "reads_page_too_early",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-061",
+    "fault": "checkout_returns_server_error",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4313/api/checkout returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-062",
+    "fault": "out_of_stock_can_be_added",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-063",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-064",
+    "fault": "cart_add_fails_sometimes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "POST http://127.0.0.1:4311/api/cart/items returned 500"
+    ],
+    "reason": "The server answered a request with an internal error (500).",
+    "next_step": "Find this request in the server logs and fix the error behind it.",
+    "decided_by": "rule:server_error"
+  },
+  {
+    "case": "case-066",
+    "fault": "dropped_connections",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: socket hang up"
+    ],
+    "reason": "A connection closed before the server answered.",
+    "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
+    "decided_by": "rule:connection_dropped"
+  },
+  {
+    "case": "case-068",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-069",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-071",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-072",
+    "fault": "search_ignores_query",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-074",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-075",
+    "fault": "assumes_first_order",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-076",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-078",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-079",
+    "fault": "browser_not_installed",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: browserType.launch: Executable doesn't exist at /home/user/ai-test-triage/evals/.work/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    ],
+    "reason": "The browser Playwright needs is not installed, so the test never started.",
+    "next_step": "Run `npx playwright install` on the machine that runs the tests.",
+    "decided_by": "rule:browser_missing"
+  },
+  {
+    "case": "case-081",
+    "fault": "unknown_hostname",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-084",
+    "fault": "checkout_script_crashes",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "product_bug",
+    "evidence": [
+      "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')"
+    ],
+    "reason": "The page's own JavaScript threw an error that nothing handled.",
+    "next_step": "Open the page with the browser console visible and trace the error to its script.",
+    "decided_by": "rule:page_script_error"
+  },
+  {
+    "case": "case-085",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-086",
+    "fault": "slow_network",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-087",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:4313"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-088",
+    "fault": "store_not_running",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/"
+    ],
+    "reason": "The test could not connect to the site at all.",
+    "next_step": "Check that the site is running and that the test's base URL is correct.",
+    "decided_by": "rule:site_unreachable"
+  },
+  {
+    "case": "case-089",
+    "fault": "outdated_button_text",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "case": "case-090",
+    "fault": "remove_item_does_nothing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveCount(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  }
+]

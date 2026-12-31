@@ -20,13 +20,20 @@ from pathlib import Path
 from queue import Queue
 
 from faults import FAULTS, PRODUCT_FAULTS, Fault
-from gateway import start_gateway
+from gateway import Answer, start_gateway
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "evals" / ".work"
 RESULTS = WORK / "results"
 FIRST_PORT = 4310
 PARALLEL_RUNS = 3
+
+# What the gateway says when it answers instead of the store.
+GATEWAY_ANSWERS: dict[str, Answer] = {
+    "site_under_maintenance": lambda path, number: (503, "We are doing scheduled maintenance. Please come back soon."),
+    "too_many_requests": lambda path, number: (429, "Too many requests. Slow down.") if number > 60 else None,
+    "firewall_blocks_scripts": lambda path, number: (403, "Blocked by network policy") if path.endswith(".js") else None,
+}
 
 
 def copy_tests(fault: Fault | None, slot: int) -> Path:
@@ -84,6 +91,8 @@ def run(name: str, slot: int = 0) -> dict:
 
     if name == "unknown_hostname":
         env["BASE_URL"] = f"http://demo-store.test:{gateway_port}"
+    if name == "wrong_protocol":
+        env["BASE_URL"] = f"https://127.0.0.1:{gateway_port}"
     if name == "browser_not_installed":
         env["PLAYWRIGHT_BROWSERS_PATH"] = str(WORK / "browsers")
     if name == "admin_token_not_configured":
@@ -99,6 +108,7 @@ def run(name: str, slot: int = 0) -> dict:
                 store_port,
                 delay_seconds=6 if name == "slow_network" else 0,
                 drop_every=8 if name == "dropped_connections" else 0,
+                answer=GATEWAY_ANSWERS.get(name),
             )
         config, output = str(copy / "playwright.config.ts"), str(copy / "test-results")
         command = ["npx", "playwright", "test", "--config", config, "--output", output]

@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 90 real failures, and a local model step with measured results. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, and a local model step with measured results. A second round to improve the diagnosis is in progress. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -63,7 +63,7 @@ triage results.json --model gemma4:e2b
 
 The model sees only the failures the rules leave unsure. It runs on your computer, so there is no API cost and your logs stay there.
 
-Compare rules alone with rules plus the model, and test it against planted instructions:
+Compare rules alone with each way of asking the model, and test it against planted instructions:
 
 ```bash
 python evals/score.py --model gemma4:e2b --runs 3
@@ -72,7 +72,10 @@ python evals/injection_check.py --model gemma4:e2b
 
 ## Results
 
-The final set is 29 failures from 9 kinds of fault that were never used to write rules or
+These are round 1 results. [Round 2](evals/results/README.md) has new evidence, a new way to ask
+the model and new unseen failures, and is not scored yet.
+
+The round 1 final set was 29 failures from 9 kinds of fault that were never used to write rules or
 instructions. It was scored once, and nothing was tuned afterwards.
 
 | Final set | Rules only | Rules + gemma4:e2b |
@@ -91,11 +94,11 @@ kinds of failure:
 - **No product bug was mislabeled**, but that same lean helps explain why.
 
 Use a `product_bug` answer as a reason to look, not as proof. More detail, including what was
-tried and rejected, is in [evals/results](evals/results/README.md).
+tried and rejected, is in [the round 1 notes](evals/results/round-1/README.md).
 
 ## Dataset
 
-90 failures from real test runs, made by 27 deliberate faults. 61 are for development and 29 are held back for the final test.
+129 failures from real test runs, made by 40 deliberate faults. The 90 from round 1 are for development. The 39 from round 2 are held back for its final test.
 
 - [Fault catalog](evals/faults.py) and [how many tests each fault breaks](evals/fault-check.md)
 - [Label review sheet](evals/review.md)

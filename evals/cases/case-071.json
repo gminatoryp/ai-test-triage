@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('status')\nExpected: \"Your cart is empty.\"\nReceived: \"\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <p id=\"message\" role=\"status\"></p>\n       - unexpected value \"\"\n\n\n  31 |     await page.goto('/cart');\n  32 |     await page.getByRole('button', { name: `Remove ${mug.name}` }).click();\n> 33 |     await expect(store.message).toHaveText('Your cart is empty.');\n     |                                 ^\n  34 |     await expect(store.cartTotal).toHaveText('$0.00');\n  35 |   });\n  36 |\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/cart.spec.ts:33:33",
-    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (1)\":\n      - /url: /cart\n- main:\n  - heading \"Your cart\" [level=1]\n  - status\n  - list \"Cart items\":\n    - listitem:\n      - text: \"1 x Trail Mug: $12.50\"\n      - button \"Remove Trail Mug\"\n  - paragraph: \"Total: $12.50\"\n  - link \"Go to checkout\":\n    - /url: /checkout"
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (1)\":\n      - /url: /cart\n- main:\n  - heading \"Your cart\" [level=1]\n  - status\n  - list \"Cart items\":\n    - listitem:\n      - text: \"1 x Trail Mug: $12.50\"\n      - button \"Remove Trail Mug\"\n  - paragraph: \"Total: $12.50\"\n  - link \"Go to checkout\":\n    - /url: /checkout",
+    "run": "31 of 34 tests passed in this run."
   }
 }

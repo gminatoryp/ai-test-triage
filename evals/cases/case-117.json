@@ -1,0 +1,15 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > product page",
+  "file": "a11y/pages.spec.ts",
+  "line": 21,
+  "failed_at": "a11y/pages.spec.ts:22",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug\nCall log:\n  - navigating to \"https://127.0.0.1:4315/product/trail-mug\", waiting until \"load\"\n\n\n  20 |\n  21 |   test('product page', async ({ page }) => {\n> 22 |     await page.goto(`/product/${mug.id}`);\n     |                ^\n  23 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText(mug.name);\n  24 |     await expectNoViolations(page);\n  25 |   });\n    at /home/user/ai-test-triage/evals/.work/run2/tests/a11y/pages.spec.ts:22:16",
+    "network": "GET https://127.0.0.1:4315/product/trail-mug failed: net::ERR_SSL_PROTOCOL_ERROR",
+    "run": "0 of 34 tests passed in this run."
+  }
+}

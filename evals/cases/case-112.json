@@ -1,0 +1,15 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > total adds up different products",
+  "file": "ui/cart.spec.ts",
+  "line": 20,
+  "failed_at": "support/store-page.ts:27",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Add to cart' })\n    - locator resolved to <button id=\"add\" type=\"button\">Add to cart</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p id=\"message\" role=\"status\"></p> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p id=\"message\" role=\"status\"></p> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    7 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <p id=\"message\" role=\"status\"></p> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n\n\n   at support/store-page.ts:27\n\n  25 |   async addToCart(productId: string) {\n  26 |     await this.page.goto(`/product/${productId}`);\n> 27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n     |                                                                  ^\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n  30 |\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run1/tests/support/store-page.ts:27:66)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/cart.spec.ts:22:5",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Trail Mug\" [level=1] [ref=e8]\n    - paragraph [ref=e9]: Enamel mug, 350 ml.\n    - paragraph [ref=e10]: $12.50\n    - button \"Add to cart\" [ref=e11] [cursor=pointer]\n    - status [ref=e12]",
+    "run": "20 of 34 tests passed in this run."
+  }
+}

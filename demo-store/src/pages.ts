@@ -18,6 +18,9 @@ const pageFaults: PageFault[] = [
   { fault: 'form_labels_missing', file: 'index.html', find: '<label for=', replaceWith: '<span data-for=' },
   { fault: 'form_labels_missing', file: 'index.html', find: '</label>', replaceWith: '</span>' },
   { fault: 'button_contrast_too_low', file: 'style.css', find: '--button-text: #ffffff', replaceWith: '--button-text: #6f9c86' },
+  { fault: 'product_links_open_wrong_item', file: 'index.js', find: '/product/${product.id}', replaceWith: '/product/${data[0].id}' },
+  { fault: 'message_box_covers_page', file: 'style.css', find: '* { box-sizing: border-box; }', replaceWith: '* { box-sizing: border-box; } #message { position: fixed; inset: 0; margin: 0; }' },
+  { fault: 'cart_count_never_updates', file: 'common.js', find: '.textContent = data.itemCount;', replaceWith: '.dataset.count = data.itemCount;' },
 ];
 
 export function readPublicFile(file: string): string {

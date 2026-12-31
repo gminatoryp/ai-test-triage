@@ -1,0 +1,17 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > product page",
+  "file": "a11y/pages.spec.ts",
+  "line": 21,
+  "failed_at": "a11y/pages.spec.ts:23",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected: \"Trail Mug\"\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 3000ms\n  - waiting for getByRole('heading', { level: 1 })\n\n\n  21 |   test('product page', async ({ page }) => {\n  22 |     await page.goto(`/product/${mug.id}`);\n> 23 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText(mug.name);\n     |                                                           ^\n  24 |     await expectNoViolations(page);\n  25 |   });\n  26 |\n    at /home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:23:59",
+    "console": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "network": "GET http://127.0.0.1:4313/product/trail-mug returned 503",
+    "page": "- text: We are doing scheduled maintenance. Please come back soon.",
+    "run": "0 of 34 tests passed in this run.\nGET /product/trail-mug returned 503 in this test. The same address did not succeed in any other test."
+  }
+}

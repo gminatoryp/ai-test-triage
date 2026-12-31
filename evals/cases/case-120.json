@@ -1,0 +1,17 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > removing the only item empties the cart",
+  "file": "ui/cart.spec.ts",
+  "line": 28,
+  "failed_at": "support/store-page.ts:27",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Add to cart' })\n\n\n   at support/store-page.ts:27\n\n  25 |   async addToCart(productId: string) {\n  26 |     await this.page.goto(`/product/${productId}`);\n> 27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n     |                                                                  ^\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n  30 |\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:27:66)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:30:5",
+    "console": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "network": "GET http://127.0.0.1:4315/product/trail-mug returned 429",
+    "page": "- generic [active] [ref=e1]: Too many requests. Slow down.",
+    "run": "18 of 34 tests passed in this run.\nGET /product/trail-mug returned 429 in this test. The same address succeeded in 4 other tests."
+  }
+}

@@ -8,7 +8,8 @@
     "failed"
   ],
   "logs": {
-    "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug\nCall log:\n  - navigating to \"http://127.0.0.1:4313/product/trail-mug\", waiting until \"load\"\n\n\n   at support/store-page.ts:26\n\n  24 |\n  25 |   async addToCart(productId: string) {\n> 26 |     await this.page.goto(`/product/${productId}`);\n     |                     ^\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run1/tests/support/store-page.ts:26:21)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/cart.spec.ts:8:17",
-    "network": "GET http://127.0.0.1:4313/product/trail-mug failed: net::ERR_CONNECTION_REFUSED"
+    "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4315/product/trail-mug\nCall log:\n  - navigating to \"http://127.0.0.1:4315/product/trail-mug\", waiting until \"load\"\n\n\n   at support/store-page.ts:26\n\n  24 |\n  25 |   async addToCart(productId: string) {\n> 26 |     await this.page.goto(`/product/${productId}`);\n     |                     ^\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:26:21)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:8:17",
+    "network": "GET http://127.0.0.1:4315/product/trail-mug failed: net::ERR_CONNECTION_REFUSED",
+    "run": "0 of 34 tests passed in this run."
   }
 }

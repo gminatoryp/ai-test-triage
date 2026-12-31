@@ -1,0 +1,17 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > product page",
+  "file": "a11y/pages.spec.ts",
+  "line": 21,
+  "failed_at": "a11y/pages.spec.ts:23",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Trail Mug\"\nReceived: \"Product\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 3000ms\n  - waiting for getByRole('heading', { level: 1 })\n    10 × locator resolved to <h1 id=\"name\">Product</h1>\n       - unexpected value \"Product\"\n\n\n  21 |   test('product page', async ({ page }) => {\n  22 |     await page.goto(`/product/${mug.id}`);\n> 23 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText(mug.name);\n     |                                                           ^\n  24 |     await expectNoViolations(page);\n  25 |   });\n  26 |\n    at /home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:23:59",
+    "console": "Failed to load resource: the server responded with a status of 403 (Forbidden)\nFailed to load resource: the server responded with a status of 403 (Forbidden)",
+    "network": "GET http://127.0.0.1:4313/common.js returned 403\n  (no sign-in header was sent)\nGET http://127.0.0.1:4313/common.js failed: net::ERR_ABORTED\nGET http://127.0.0.1:4313/product.js returned 403\n  (no sign-in header was sent)\nGET http://127.0.0.1:4313/product.js failed: net::ERR_ABORTED",
+    "page": "- heading \"Product\" [level=1]",
+    "run": "15 of 34 tests passed in this run.\nGET /common.js returned 403 in this test. The same address did not succeed in any other test.\nGET /product.js returned 403 in this test. The same address did not succeed in any other test."
+  }
+}

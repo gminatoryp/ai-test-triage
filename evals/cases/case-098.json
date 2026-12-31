@@ -1,0 +1,15 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > creates an order",
+  "file": "api/checkout.spec.ts",
+  "line": 5,
+  "failed_at": "api/checkout.spec.ts:7",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 201\nReceived: 400\n\n   5 |   test('creates an order', async ({ api }) => {\n   6 |     const response = await api.post('/api/checkout', customer);\n>  7 |     expect(response.status()).toBe(201);\n     |                               ^\n   8 |     expect(await response.json()).toMatchObject({ email: customer.email, totalCents: mug.priceCents * 2 });\n   9 |   });\n  10 |\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/checkout.spec.ts:7:31",
+    "api": "POST /api/checkout returned 400: {\"error\":\"Your cart is empty\"}\n  (fields sent: name: 12 characters, email: an email address, zip: 5 digits)",
+    "run": "31 of 34 tests passed in this run.\nPOST /api/checkout returned 400 in this test. The same address succeeded in 4 other tests."
+  }
+}

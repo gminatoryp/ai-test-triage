@@ -1,11 +1,12 @@
 """Score the triage tool against the reviewed labels.
 
-    python evals/score.py                            # rules only, development cases
-    python evals/score.py --model gemma4:e2b         # rules alone against rules plus the model
+    python evals/score.py                                # rules only, development cases
+    python evals/score.py --model gemma4:e2b             # also every way of asking the model
     python evals/score.py --model gemma4:e2b --runs 3    # also check that answers are stable
     python evals/score.py --model gemma4:e2b --final     # final test set, once, when all else is finished
 
-Each run writes a report (.md) and every answer (.json) to evals/results/.
+The final set is refused until a person has reviewed its labels. Each run writes a report
+(.md) and every answer (.json) to evals/results/.
 """
 
 import argparse
@@ -13,7 +14,7 @@ import json
 import re
 import time
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from dataset import Case, load_cases
@@ -21,10 +22,23 @@ from dataset import Case, load_cases
 from triage.classify import AskModel
 from triage.cli import triage
 from triage.llm import OllamaModel
-from triage.models import CATEGORIES, PRODUCT_BUG, UNSURE, Result
+from triage.models import CATEGORIES, PRODUCT_BUG, UNSURE, Failure, Result
 
 CAUSES = [category for category in CATEGORIES if category != UNSURE]
 RESULTS_FOLDER = Path(__file__).with_name("results")
+
+# Each way of asking the model: (method, whether it sees the evidence added in round 2)
+APPROACHES = {
+    "Round 1 method": ("judge", False),
+    "Same prompt, more evidence": ("judge", True),
+    "Small questions, more evidence": ("questions", True),
+}
+
+
+def without_added_evidence(failure: Failure) -> Failure:
+    """What round 1 saw: no facts about the run, and no notes on what a request sent."""
+    logs = {name: re.sub(r"\n  \(.*\)$", "", text, flags=re.MULTILINE) for name, text in failure.logs.items() if name != "run"}
+    return replace(failure, logs=logs)
 
 
 @dataclass
@@ -46,11 +60,14 @@ class Prediction:
         )
 
 
-def predict(cases: list[Case], ask_model: AskModel | None = None) -> list[Prediction]:
+def predict(
+    cases: list[Case], ask_model: AskModel | None = None, method: str = "judge", added_evidence: bool = True
+) -> list[Prediction]:
     predictions = []
     for number, case in enumerate(cases, start=1):
         started = time.perf_counter()
-        result = triage(case.failure, ask_model)
+        failure = case.failure if added_evidence else without_added_evidence(case.failure)
+        result = triage(failure, ask_model, method)
         predictions.append(Prediction(case, result, time.perf_counter() - started))
         if ask_model:
             print(f"\r{number} of {len(cases)} cases", end="", flush=True)
@@ -149,12 +166,13 @@ def stability(runs: list[list[Prediction]]) -> str:
     """How many model answers were the same category in every run."""
     asked = [answers for answers in zip(*runs) if answers[0].asked_model]
     same = sum(len({p.result.category for p in answers}) == 1 for answers in asked)
-    return f"\n## Stability\n\nSame category in all {len(runs)} runs: {share(same, len(asked))}. Scores above use the first run.\n"
+    return share(same, len(asked))
 
 
-def answers_json(predictions: list[Prediction]) -> str:
+def answers_json(systems: dict[str, list[Prediction]]) -> str:
     rows = [
         {
+            "approach": name,
             "case": p.case.id,
             "fault": p.case.fault,
             "label": p.case.label,
@@ -162,6 +180,7 @@ def answers_json(predictions: list[Prediction]) -> str:
             "seconds": round(p.seconds, 2),
             **vars(p.result),
         }
+        for name, predictions in systems.items()
         for p in predictions
     ]
     return json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
@@ -181,21 +200,28 @@ def main() -> None:
         raise SystemExit(f"{report_file.name} already exists. The final set is scored once.")
 
     cases = load_cases(which_set)
+    if args.final and not all(case.reviewed for case in cases):
+        raise SystemExit("Review the labels in evals/review.md before scoring the final set.")
     systems = {"Rules only": predict(cases)}
     extra = ""
     if args.model:
         model = OllamaModel(args.model)
-        runs = [predict(cases, model) for _ in range(args.runs)]
-        if all(p.result.decided_by == "fallback:model_failed" for p in runs[0] if p.asked_model):
-            raise SystemExit(next(p.result.reason for p in runs[0] if p.asked_model))
-        systems["Rules + model"] = runs[0]
-        extra = stability(runs) if args.runs > 1 else ""
+        for approach, (method, added_evidence) in APPROACHES.items():
+            print(approach)
+            runs = [predict(cases, model, method, added_evidence) for _ in range(args.runs)]
+            if all(p.result.decided_by == "fallback:model_failed" for p in runs[0] if p.asked_model):
+                raise SystemExit(next(p.result.reason for p in runs[0] if p.asked_model))
+            systems[approach] = runs[0]
+            if args.runs > 1:
+                extra += f"- {approach}: {stability(runs)}\n"
+        if extra:
+            extra = f"\n## Same category in all {args.runs} runs\n\n{extra}\nScores above use the first run.\n"
 
     title = f"Rules plus {args.model}, {which_set} set" if args.model else f"Rules only, {which_set} set"
     report = score_report(title, systems) + extra
     RESULTS_FOLDER.mkdir(exist_ok=True)
     report_file.write_text(report)
-    report_file.with_suffix(".json").write_text(answers_json(list(systems.values())[-1]))
+    report_file.with_suffix(".json").write_text(answers_json(systems))
     print(report)
 
 

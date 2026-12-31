@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(received).toMatchObject(expected)\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"email\": \"[REMOVED]\",\n-   \"totalCents\": 2500,\n+   \"totalCents\": 1250,\n  }\n\n   7 |     const response = await api.post('/api/checkout', customer);\n   8 |     expect(response.status()).toBe(201);\n>  9 |     expect(await response.json()).toMatchObject({ email: customer.email, totalCents: mug.priceCents * 2 });\n     |                                   ^\n  10 |   });\n  11 |\n  12 |   test('rejects an empty cart', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:9:35",
-    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":2,\"lineTotalCents\":1250}],\"itemCount\":2,\"totalCents\":1250}\nPOST /api/checkout returned 201: {\"orderNumber\":1001,\"email\":\"[REMOVED]\",\"totalCents\":1250}"
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":2,\"lineTotalCents\":1250}],\"itemCount\":2,\"totalCents\":1250}\n  (fields sent: productId: 9 characters, quantity: 2)\nPOST /api/checkout returned 201: {\"orderNumber\":1001,\"email\":\"[REMOVED]\",\"totalCents\":1250}\n  (fields sent: name: 12 characters, email: an email address, zip: 5 digits)",
+    "run": "30 of 34 tests passed in this run."
   }
 }

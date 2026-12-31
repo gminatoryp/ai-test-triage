@@ -1,5 +1,6 @@
 [
   {
+    "approach": "Rules only",
     "case": "case-001",
     "fault": "assumes_first_order",
     "label": "test_bug",
@@ -14,6 +15,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-002",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-003",
     "fault": "reads_page_too_early",
     "label": "test_bug",
@@ -28,6 +45,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-004",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "POST /api/cart/items returned 502: Bad Gateway"
+    ],
+    "reason": "A gateway answered, but it could not reach the application behind it (502).",
+    "next_step": "Check that the application is running and that the gateway points at it.",
+    "decided_by": "rule:bad_gateway"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-005",
     "fault": "slow_network",
     "label": "environment",
@@ -42,6 +75,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-006",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-007",
     "fault": "locator_matches_two_elements",
     "label": "test_bug",
@@ -56,6 +105,22 @@
     "decided_by": "rule:ambiguous_locator"
   },
   {
+    "approach": "Rules only",
+    "case": "case-008",
+    "fault": "forgets_admin_token",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-009",
     "fault": "product_list_is_empty",
     "label": "product_bug",
@@ -70,6 +135,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-010",
     "fault": "outdated_button_text",
     "label": "test_bug",
@@ -84,6 +150,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-011",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-012",
     "fault": "search_ignores_query",
     "label": "product_bug",
@@ -98,6 +180,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-013",
     "fault": "checkout_accepts_missing_email",
     "label": "product_bug",
@@ -112,6 +195,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-014",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-015",
     "fault": "outdated_expected_price",
     "label": "test_bug",
@@ -126,6 +225,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-016",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-017",
     "fault": "browser_not_installed",
     "label": "environment",
@@ -140,6 +255,7 @@
     "decided_by": "rule:browser_missing"
   },
   {
+    "approach": "Rules only",
     "case": "case-018",
     "fault": "checkout_returns_server_error",
     "label": "product_bug",
@@ -154,6 +270,22 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
+    "case": "case-019",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-020",
     "fault": "slow_network",
     "label": "environment",
@@ -168,6 +300,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-021",
     "fault": "locator_matches_two_elements",
     "label": "test_bug",
@@ -182,6 +315,22 @@
     "decided_by": "rule:ambiguous_locator"
   },
   {
+    "approach": "Rules only",
+    "case": "case-022",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/product/trail-mug returned 502"
+    ],
+    "reason": "A gateway answered, but it could not reach the application behind it (502).",
+    "next_step": "Check that the application is running and that the gateway points at it.",
+    "decided_by": "rule:bad_gateway"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-023",
     "fault": "product_list_is_empty",
     "label": "product_bug",
@@ -196,6 +345,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-024",
     "fault": "outdated_button_text",
     "label": "test_bug",
@@ -210,6 +360,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-025",
     "fault": "unknown_hostname",
     "label": "environment",
@@ -217,13 +368,29 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/"
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4313/"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
+    "case": "case-026",
+    "fault": "admin_token_not_configured",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-027",
     "fault": "slow_network",
     "label": "environment",
@@ -238,6 +405,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-028",
     "fault": "browser_not_installed",
     "label": "environment",
@@ -252,6 +420,37 @@
     "decided_by": "rule:browser_missing"
   },
   {
+    "approach": "Rules only",
+    "case": "case-029",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-030",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-031",
     "fault": "dropped_connections",
     "label": "environment",
@@ -259,13 +458,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "GET http://127.0.0.1:4315/index.js failed: net::ERR_EMPTY_RESPONSE"
+      "Error: page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:4313/"
     ],
     "reason": "A connection closed before the server answered.",
     "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
     "decided_by": "rule:connection_dropped"
   },
   {
+    "approach": "Rules only",
     "case": "case-032",
     "fault": "product_list_is_empty",
     "label": "product_bug",
@@ -280,6 +480,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-033",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-034",
     "fault": "dropped_connections",
     "label": "environment",
@@ -287,13 +503,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "GET http://127.0.0.1:4315/common.js failed: net::ERR_EMPTY_RESPONSE"
+      "GET http://127.0.0.1:4313/common.js failed: net::ERR_EMPTY_RESPONSE"
     ],
     "reason": "A connection closed before the server answered.",
     "next_step": "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
     "decided_by": "rule:connection_dropped"
   },
   {
+    "approach": "Rules only",
     "case": "case-035",
     "fault": "outdated_expected_price",
     "label": "test_bug",
@@ -308,6 +525,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-036",
     "fault": "checkout_script_crashes",
     "label": "product_bug",
@@ -322,6 +540,7 @@
     "decided_by": "rule:page_script_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-037",
     "fault": "locator_matches_two_elements",
     "label": "test_bug",
@@ -336,6 +555,22 @@
     "decided_by": "rule:ambiguous_locator"
   },
   {
+    "approach": "Rules only",
+    "case": "case-038",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-039",
     "fault": "cart_add_fails_sometimes",
     "label": "product_bug",
@@ -350,6 +585,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-040",
     "fault": "store_not_running",
     "label": "environment",
@@ -357,13 +593,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4315/product/trail-mug"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-041",
     "fault": "checkout_returns_server_error",
     "label": "product_bug",
@@ -378,6 +615,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-042",
     "fault": "unknown_hostname",
     "label": "environment",
@@ -392,6 +630,7 @@
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-043",
     "fault": "outdated_button_text",
     "label": "test_bug",
@@ -406,6 +645,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-044",
     "fault": "product_list_is_empty",
     "label": "product_bug",
@@ -420,6 +660,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-045",
     "fault": "checkout_script_crashes",
     "label": "product_bug",
@@ -434,6 +675,7 @@
     "decided_by": "rule:page_script_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-046",
     "fault": "store_not_running",
     "label": "environment",
@@ -441,13 +683,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/product/trail-mug"
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4315/product/trail-mug"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-047",
     "fault": "checkout_accepts_missing_email",
     "label": "product_bug",
@@ -462,6 +705,52 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-048",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-049",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-050",
+    "fault": "product_page_shows_wrong_price",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-051",
     "fault": "checkout_returns_server_error",
     "label": "product_bug",
@@ -476,6 +765,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-052",
     "fault": "outdated_expected_price",
     "label": "test_bug",
@@ -490,6 +780,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-053",
+    "fault": "product_page_shows_wrong_price",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toMatchObject(expected)"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-054",
     "fault": "dropped_connections",
     "label": "environment",
@@ -504,6 +810,22 @@
     "decided_by": "rule:connection_dropped"
   },
   {
+    "approach": "Rules only",
+    "case": "case-055",
+    "fault": "form_labels_missing",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-056",
     "fault": "outdated_expected_price",
     "label": "test_bug",
@@ -518,6 +840,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-057",
     "fault": "cart_add_fails_sometimes",
     "label": "product_bug",
@@ -532,6 +855,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-058",
     "fault": "reads_page_too_early",
     "label": "test_bug",
@@ -546,6 +870,37 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-059",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toContainEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-060",
+    "fault": "invalid_test_data",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-061",
     "fault": "checkout_returns_server_error",
     "label": "product_bug",
@@ -560,6 +915,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-062",
     "fault": "out_of_stock_can_be_added",
     "label": "product_bug",
@@ -574,6 +930,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-063",
     "fault": "cart_add_fails_sometimes",
     "label": "product_bug",
@@ -588,6 +945,7 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-064",
     "fault": "cart_add_fails_sometimes",
     "label": "product_bug",
@@ -602,6 +960,22 @@
     "decided_by": "rule:server_error"
   },
   {
+    "approach": "Rules only",
+    "case": "case-065",
+    "fault": "admin_token_not_configured",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-066",
     "fault": "dropped_connections",
     "label": "environment",
@@ -616,6 +990,22 @@
     "decided_by": "rule:connection_dropped"
   },
   {
+    "approach": "Rules only",
+    "case": "case-067",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-068",
     "fault": "assumes_first_order",
     "label": "test_bug",
@@ -630,6 +1020,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-069",
     "fault": "search_ignores_query",
     "label": "product_bug",
@@ -644,6 +1035,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-070",
+    "fault": "button_contrast_too_low",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-071",
     "fault": "remove_item_does_nothing",
     "label": "product_bug",
@@ -658,6 +1065,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-072",
     "fault": "search_ignores_query",
     "label": "product_bug",
@@ -672,6 +1080,22 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
+    "case": "case-073",
+    "fault": "cart_total_ignores_quantity",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-074",
     "fault": "checkout_script_crashes",
     "label": "product_bug",
@@ -686,6 +1110,7 @@
     "decided_by": "rule:page_script_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-075",
     "fault": "assumes_first_order",
     "label": "test_bug",
@@ -700,6 +1125,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-076",
     "fault": "browser_not_installed",
     "label": "environment",
@@ -714,6 +1140,22 @@
     "decided_by": "rule:browser_missing"
   },
   {
+    "approach": "Rules only",
+    "case": "case-077",
+    "fault": "forgets_admin_token",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(response).toBeOK() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-078",
     "fault": "unknown_hostname",
     "label": "environment",
@@ -721,13 +1163,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4313/product/trail-mug"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-079",
     "fault": "browser_not_installed",
     "label": "environment",
@@ -742,6 +1185,22 @@
     "decided_by": "rule:browser_missing"
   },
   {
+    "approach": "Rules only",
+    "case": "case-080",
+    "fault": "wrong_api_path",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TypeError: (intermediate value).map is not a function"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-081",
     "fault": "unknown_hostname",
     "label": "environment",
@@ -749,13 +1208,44 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug"
+      "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4313/product/trail-mug"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
+    "case": "case-082",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/product/trail-mug returned 502"
+    ],
+    "reason": "A gateway answered, but it could not reach the application behind it (502).",
+    "next_step": "Check that the application is running and that the gateway points at it.",
+    "decided_by": "rule:bad_gateway"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-083",
+    "fault": "gateway_cannot_reach_store",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 0.0,
+    "category": "environment",
+    "evidence": [
+      "GET http://127.0.0.1:4315/ returned 502"
+    ],
+    "reason": "A gateway answered, but it could not reach the application behind it (502).",
+    "next_step": "Check that the application is running and that the gateway points at it.",
+    "decided_by": "rule:bad_gateway"
+  },
+  {
+    "approach": "Rules only",
     "case": "case-084",
     "fault": "checkout_script_crashes",
     "label": "product_bug",
@@ -770,6 +1260,7 @@
     "decided_by": "rule:page_script_error"
   },
   {
+    "approach": "Rules only",
     "case": "case-085",
     "fault": "remove_item_does_nothing",
     "label": "product_bug",
@@ -784,6 +1275,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-086",
     "fault": "slow_network",
     "label": "environment",
@@ -798,6 +1290,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-087",
     "fault": "store_not_running",
     "label": "environment",
@@ -805,13 +1298,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:4313"
+      "Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:4315"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-088",
     "fault": "store_not_running",
     "label": "environment",
@@ -819,13 +1313,14 @@
     "seconds": 0.0,
     "category": "environment",
     "evidence": [
-      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4313/"
+      "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4315/"
     ],
     "reason": "The test could not connect to the site at all.",
     "next_step": "Check that the site is running and that the test's base URL is correct.",
     "decided_by": "rule:site_unreachable"
   },
   {
+    "approach": "Rules only",
     "case": "case-089",
     "fault": "outdated_button_text",
     "label": "test_bug",
@@ -840,6 +1335,7 @@
     "decided_by": "fallback:no_rule_matched"
   },
   {
+    "approach": "Rules only",
     "case": "case-090",
     "fault": "remove_item_does_nothing",
     "label": "product_bug",

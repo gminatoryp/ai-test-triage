@@ -1,0 +1,15 @@
+{
+  "test": "api/products.spec.ts > Products API > returns one product",
+  "file": "api/products.spec.ts",
+  "line": 17,
+  "failed_at": "api/products.spec.ts:20",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 0\n+ Received  + 3\n\n  Object {\n+   \"description\": \"Enamel mug, 350 ml.\",\n+   \"id\": \"trail-mug\",\n+   \"inStock\": true,\n    \"name\": \"Trail Mug\",\n    \"priceCents\": 1250,\n  }\n\n  18 |     const response = await api.get(`/api/products/${mug.id}`);\n  19 |     await expect(response).toBeOK();\n> 20 |     expect(await response.json()).toEqual({ name: mug.name, priceCents: mug.priceCents });\n     |                                   ^\n  21 |   });\n  22 |\n  23 |   test('unknown product returns 404', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/products.spec.ts:20:35",
+    "api": "GET /api/products/trail-mug returned 200: {\"id\":\"trail-mug\",\"name\":\"Trail Mug\",\"description\":\"Enamel mug, 350 ml.\",\"priceCents\":1250,\"inStock\":true}",
+    "run": "31 of 34 tests passed in this run."
+  }
+}

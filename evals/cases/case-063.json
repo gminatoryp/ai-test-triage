@@ -5,10 +5,11 @@
   "failed_at": "api/checkout.spec.ts:22",
   "attempts": [
     "failed",
-    "passed"
+    "failed"
   ],
   "logs": {
     "error": "Error: expect(received).toHaveProperty(path)\n\nMatcher error: received value must not be null nor undefined\n\nReceived has value: undefined\n\n  20 |     const response = await api.post('/api/checkout', { ...customer, email: '' });\n  21 |     expect(response.status()).toBe(400);\n> 22 |     expect((await response.json()).errors).toHaveProperty('email');\n     |                                            ^\n  23 |   });\n  24 |\n  25 |   test('new order appears in the order list', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:22:44",
-    "api": "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}\nPOST /api/checkout returned 400: {\"error\":\"Your cart is empty\"}"
+    "api": "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}\n  (fields sent: productId: 9 characters, quantity: 1)\nPOST /api/checkout returned 400: {\"error\":\"Your cart is empty\"}\n  (fields sent: name: 12 characters, email: empty, zip: 5 digits)",
+    "run": "29 of 34 tests passed in this run.\nPOST /api/cart/items returned 500 in this test. The same address succeeded in 16 other tests.\nPOST /api/checkout returned 400 in this test. The same address succeeded in 5 other tests."
   }
 }

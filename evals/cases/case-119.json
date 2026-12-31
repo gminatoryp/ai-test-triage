@@ -1,0 +1,15 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > total adds up different products",
+  "file": "ui/cart.spec.ts",
+  "line": 20,
+  "failed_at": "ui/cart.spec.ts:25",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('cart-total')\nExpected: \"46.50 USD\"\nReceived: \"$46.50\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('cart-total') with timeout 3000ms\n  - waiting for getByTestId('cart-total')\n    10 × locator resolved to <span data-testid=\"cart-total\">$46.50</span>\n       - unexpected value \"$46.50\"\n\n\n  23 |     await store.addToCart(lantern.id);\n  24 |     await page.goto('/cart');\n> 25 |     await expect(store.cartTotal).toHaveText('46.50 USD');\n     |                                   ^\n  26 |   });\n  27 |\n  28 |   test('removing the only item empties the cart', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/cart.spec.ts:25:35",
+    "page": "- text: $46.50",
+    "run": "31 of 34 tests passed in this run."
+  }
+}

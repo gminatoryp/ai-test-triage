@@ -1,0 +1,15 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > order list needs a token",
+  "file": "api/checkout.spec.ts",
+  "line": 33,
+  "failed_at": "api/checkout.spec.ts:35",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 401\nReceived: 200\n\n  33 |   test('order list needs a token', async ({ api }) => {\n  34 |     const response = await api.get('/api/orders');\n> 35 |     expect(response.status()).toBe(401);\n     |                               ^\n  36 |   });\n  37 | });\n  38 |\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/checkout.spec.ts:35:31",
+    "api": "GET /api/orders returned 200: [{\"orderNumber\":1001,\"email\":\"[REMOVED]\",\"totalCents\":2500},{\"orderNumber\":1002,\"email\":\"[REMOVED]\",\"totalCents\":1250}]",
+    "run": "33 of 34 tests passed in this run."
+  }
+}

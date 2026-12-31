@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from faults import FAULTS, PRODUCT_FAULTS, TEST_FAULTS
 from run_fault import failed_tests
-from split import SPLIT_FILE, choose_split
+from dataset import SPLIT_FILE
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -23,8 +23,9 @@ def test_every_edit_still_matches_the_tests(fault):
         assert edit.find in (ROOT / "tests" / edit.file).read_text()
 
 
-def test_split_is_the_one_chosen_by_the_seed():
-    assert json.loads(SPLIT_FILE.read_text()) == choose_split()
+def test_round_one_faults_are_all_development_now():
+    round_one = json.loads((ROOT / "evals/results/round-1/split.json").read_text())
+    assert json.loads(SPLIT_FILE.read_text())["development"] == sorted(round_one["development"] + round_one["final"])
 
 
 def test_split_uses_every_fault_once_and_keeps_families_together():

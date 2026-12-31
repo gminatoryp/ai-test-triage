@@ -1,0 +1,15 @@
+{
+  "test": "ui/products.spec.ts > Products page > opens a product from the list",
+  "file": "ui/products.spec.ts",
+  "line": 25,
+  "failed_at": "ui/products.spec.ts:28",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Camp Lantern\"\nReceived: \"Trail Mug\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 3000ms\n  - waiting for getByRole('heading', { level: 1 })\n    10 × locator resolved to <h1 id=\"name\">Trail Mug</h1>\n       - unexpected value \"Trail Mug\"\n\n\n  26 |     await page.goto('/');\n  27 |     await page.getByRole('link', { name: lantern.name }).click();\n> 28 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText(lantern.name);\n     |                                                           ^\n  29 |   });\n  30 |\n  31 |   test('product page shows the price', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/products.spec.ts:28:59",
+    "page": "- heading \"Trail Mug\" [level=1]",
+    "run": "33 of 34 tests passed in this run."
+  }
+}

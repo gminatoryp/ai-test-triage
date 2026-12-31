@@ -1,0 +1,17 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > total adds up different products",
+  "file": "ui/cart.spec.ts",
+  "line": 20,
+  "failed_at": "support/store-page.ts:28",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('status')\nExpected: \"Added to cart\"\nReceived: \"\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <p id=\"message\" role=\"status\"></p>\n       - unexpected value \"\"\n\n\n   at support/store-page.ts:28\n\n  26 |     await this.page.goto(`/product/${productId}`);\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n> 28 |     await expect(this.message).toHaveText('Added to cart');\n     |                                ^\n  29 |   }\n  30 |\n  31 |   async placeOrder(details = customer) {\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:28:32)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:22:5",
+    "console": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)\nUncaught Uncaught (in promise) SyntaxError: Unexpected token 'T', \"Too many r\"... is not valid JSON\nFailed to load resource: the server responded with a status of 429 (Too Many Requests)\nUncaught Uncaught (in promise) SyntaxError: Unexpected token 'T', \"Too many r\"... is not valid JSON\nFailed to load resource: the server responded with a status of 429 (Too Many Requests)\nUncaught Uncaught (in promise) SyntaxError: Unexpected token 'T', \"Too many r\"... is not valid JSON",
+    "network": "GET http://127.0.0.1:4315/api/cart returned 429\nGET http://127.0.0.1:4315/api/products/trail-mug returned 429\nPOST http://127.0.0.1:4315/api/cart/items returned 429\n  (fields sent: productId: 9 characters, quantity: 1)",
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (0)\":\n      - /url: /cart\n- main:\n  - heading \"Product\" [level=1]\n  - paragraph\n  - paragraph\n  - button \"Add to cart\"\n  - status",
+    "run": "18 of 34 tests passed in this run.\nGET /api/cart returned 429 in this test. The same address succeeded in 6 other tests.\nGET /api/products/trail-mug returned 429 in this test. The same address succeeded in 3 other tests.\nPOST /api/cart/items returned 429 in this test. The same address succeeded in 7 other tests.\nGET /product/trail-mug returned 429 in this test. The same address succeeded in 3 other tests."
+  }
+}

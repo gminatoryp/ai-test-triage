@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 400\nReceived: 201\n\n  19 |     await api.post('/api/cart/items', { productId: mug.id, quantity: 1 });\n  20 |     const response = await api.post('/api/checkout', { ...customer, email: '' });\n> 21 |     expect(response.status()).toBe(400);\n     |                               ^\n  22 |     expect((await response.json()).errors).toHaveProperty('email');\n  23 |   });\n  24 |\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/checkout.spec.ts:21:31",
-    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\nPOST /api/checkout returned 201: {\"orderNumber\":1002,\"email\":\"\",\"totalCents\":1250}"
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\n  (fields sent: productId: 9 characters, quantity: 1)\nPOST /api/checkout returned 201: {\"orderNumber\":1002,\"email\":\"\",\"totalCents\":1250}\n  (fields sent: name: 12 characters, email: empty, zip: 5 digits)",
+    "run": "32 of 34 tests passed in this run."
   }
 }

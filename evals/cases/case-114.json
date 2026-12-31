@@ -1,0 +1,15 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > cart page with an item",
+  "file": "a11y/pages.spec.ts",
+  "line": 27,
+  "failed_at": "a11y/pages.spec.ts:30",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('button', { name: 'Remove Trail Mug' })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('button', { name: 'Remove Trail Mug' }) with timeout 3000ms\n  - waiting for getByRole('button', { name: 'Remove Trail Mug' })\n\n\n  28 |     await new StorePage(page).addToCart(mug.id);\n  29 |     await page.goto('/cart');\n> 30 |     await expect(page.getByRole('button', { name: `Remove ${mug.name}` })).toBeVisible();\n     |                                                                            ^\n  31 |     await expectNoViolations(page);\n  32 |   });\n  33 |\n    at /home/user/ai-test-triage/evals/.work/run0/tests/a11y/pages.spec.ts:30:76",
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (0)\":\n      - /url: /cart\n- main:\n  - heading \"Your cart\" [level=1]\n  - status: Your cart is empty.\n  - list \"Cart items\"\n  - paragraph: \"Total: $0.00\"",
+    "run": "19 of 34 tests passed in this run."
+  }
+}

@@ -8,7 +8,8 @@
     "failed"
   ],
   "logs": {
-    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('price')\nExpected: \"$11.50\"\nReceived: \"$12.50\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('price') with timeout 3000ms\n  - waiting for getByTestId('price')\n    10 × locator resolved to <p class=\"price\" data-testid=\"price\">$12.50</p>\n       - unexpected value \"$12.50\"\n\n\n  31 |   test('product page shows the price', async ({ page }) => {\n  32 |     await page.goto(`/product/${mug.id}`);\n> 33 |     await expect(page.getByTestId('price')).toHaveText(mug.price);\n     |                                             ^\n  34 |   });\n  35 |\n  36 |   test('out-of-stock product cannot be added', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/products.spec.ts:33:45",
-    "page": "- paragraph: $12.50"
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('price')\nExpected: \"$11.50\"\nReceived: \"$12.50\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('price') with timeout 3000ms\n  - waiting for getByTestId('price')\n    10 × locator resolved to <p class=\"price\" data-testid=\"price\">$12.50</p>\n       - unexpected value \"$12.50\"\n\n\n  31 |   test('product page shows the price', async ({ page }) => {\n  32 |     await page.goto(`/product/${mug.id}`);\n> 33 |     await expect(page.getByTestId('price')).toHaveText(mug.price);\n     |                                             ^\n  34 |   });\n  35 |\n  36 |   test('out-of-stock product cannot be added', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/products.spec.ts:33:45",
+    "page": "- paragraph: $12.50",
+    "run": "28 of 34 tests passed in this run."
   }
 }

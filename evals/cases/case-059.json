@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(received).toContainEqual(expected) // deep equality\n\nExpected value: {\"error\": \"Check the form\", \"errors\": {\"zip\": \"Enter a 5-digit ZIP code\"}}\nReceived array: []\n\n  28 |     const response = await api.get('/api/orders', adminHeaders);\n  29 |     await expect(response).toBeOK();\n> 30 |     expect(await response.json()).toContainEqual(order);\n     |                                   ^\n  31 |   });\n  32 |\n  33 |   test('order list needs a token', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:30:35",
-    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\nPOST /api/checkout returned 400: {\"error\":\"Check the form\",\"errors\":{\"zip\":\"Enter a 5-digit ZIP code\"}}\nGET /api/orders returned 200: []"
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\n  (fields sent: productId: 9 characters, quantity: 1)\nPOST /api/checkout returned 400: {\"error\":\"Check the form\",\"errors\":{\"zip\":\"Enter a 5-digit ZIP code\"}}\n  (fields sent: name: 12 characters, email: an email address, zip: 4 digits)\nGET /api/orders returned 200: []",
+    "run": "27 of 34 tests passed in this run.\nPOST /api/checkout returned 400 in this test. The same address did not succeed in any other test."
   }
 }

@@ -10,7 +10,8 @@
   "logs": {
     "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('status')\nExpected substring: \"Total: $68.00\"\nReceived string:    \"Internal server error\"\nTimeout: 3000ms\n\nCall log:\n  - Expect \"toContainText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    - locator resolved to <div id=\"message\" role=\"status\"></div>\n    - unexpected value \"\"\n    9 × locator resolved to <div id=\"message\" role=\"status\">Internal server error</div>\n      - unexpected value \"Internal server error\"\n\n\n  16 |     await store.addToCart(lantern.id);\n  17 |     await store.placeOrder();\n> 18 |     await expect(store.message).toContainText('Total: $68.00');\n     |                                 ^\n  19 |   });\n  20 |\n  21 |   test('cart is empty after an order', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/checkout.spec.ts:18:33",
     "console": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)\nPOST /api/checkout failed with status 500: Internal server error",
-    "network": "POST http://127.0.0.1:4313/api/checkout returned 500",
-    "page": "- status: Internal server error"
+    "network": "POST http://127.0.0.1:4313/api/checkout returned 500\n  (fields sent: name: 12 characters, email: an email address, zip: 5 digits)",
+    "page": "- status: Internal server error",
+    "run": "25 of 34 tests passed in this run.\nPOST /api/checkout returned 500 in this test. The same address did not succeed in any other test."
   }
 }

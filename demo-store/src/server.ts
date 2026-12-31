@@ -21,7 +21,7 @@ app.use(express.json());
 // ---------- Session ----------
 
 app.use((req, res, next) => {
-  const cookie = req.headers.cookie?.match(/(?:^|; )session=([\w-]+)/)?.[1];
+  const cookie = isOn('shopper_session_is_forgotten') ? undefined : req.headers.cookie?.match(/(?:^|; )session=([\w-]+)/)?.[1];
   const sessionId = cookie ?? randomUUID();
   if (!cookie) res.cookie('session', sessionId, { httpOnly: true, sameSite: 'lax' });
   res.locals.sessionId = sessionId;
@@ -118,7 +118,7 @@ app.post('/api/checkout', (req, res) => {
 });
 
 app.get('/api/orders', (req, res) => {
-  if (req.headers.authorization !== `Bearer ${adminToken}`) {
+  if (req.headers.authorization !== `Bearer ${adminToken}` && !isOn('order_list_needs_no_token')) {
     return void res.status(401).json({ error: 'A valid admin token is required' });
   }
   res.json(orders);

@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('cart-total')\nExpected: \"$25.00\"\nReceived: \"$12.50\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('cart-total') with timeout 3000ms\n  - waiting for getByTestId('cart-total')\n    10 × locator resolved to <span data-testid=\"cart-total\">$12.50</span>\n       - unexpected value \"$12.50\"\n\n\n  15 |     await store.addToCart(mug.id);\n  16 |     await page.goto('/cart');\n> 17 |     await expect(store.cartTotal).toHaveText('$25.00');\n     |                                   ^\n  18 |   });\n  19 |\n  20 |   test('total adds up different products', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/cart.spec.ts:17:35",
-    "page": "- text: $12.50"
+    "page": "- text: $12.50",
+    "run": "30 of 34 tests passed in this run."
   }
 }

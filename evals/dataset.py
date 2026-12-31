@@ -12,6 +12,7 @@ from pathlib import Path
 from triage.models import Failure
 
 CASES = Path(__file__).with_name("cases")
+SPLIT_FILE = Path(__file__).with_name("split.json")
 LABELS = Path(__file__).with_name("labels.csv")
 LABEL_FIELDS = ["case", "set", "fault", "proposed_label", "reviewed_label", "note"]
 

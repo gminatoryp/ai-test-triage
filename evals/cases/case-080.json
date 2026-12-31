@@ -8,7 +8,8 @@
     "failed"
   ],
   "logs": {
-    "error": "TypeError: (intermediate value).map is not a function\n\n  11 |   test('filters by search text', async ({ api }) => {\n  12 |     const response = await api.get('/api/v2/products?q=mug');\n> 13 |     const names = (await response.json()).map((product: { name: string }) => product.name);\n     |                                           ^\n  14 |     expect(names).toEqual([mug.name]);\n  15 |   });\n  16 |\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/products.spec.ts:13:43",
-    "api": "GET /api/v2/products?q=mug returned 404: {\"error\":\"Not found\"}"
+    "error": "TypeError: (intermediate value).map is not a function\n\n  11 |   test('filters by search text', async ({ api }) => {\n  12 |     const response = await api.get('/api/v2/products?q=mug');\n> 13 |     const names = (await response.json()).map((product: { name: string }) => product.name);\n     |                                           ^\n  14 |     expect(names).toEqual([mug.name]);\n  15 |   });\n  16 |\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/products.spec.ts:13:43",
+    "api": "GET /api/v2/products?q=mug returned 404: {\"error\":\"Not found\"}",
+    "run": "31 of 34 tests passed in this run.\nGET /api/v2/products returned 404 in this test. The same address did not succeed in any other test.\nAddresses that worked in other tests: GET /api/cart, POST /api/cart/items, GET /product/trail-mug, GET /api/products/trail-mug, GET /checkout, POST /api/checkout, GET /, GET /api/products"
   }
 }

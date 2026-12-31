@@ -1,0 +1,15 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > adding a product updates the cart count",
+  "file": "ui/cart.spec.ts",
+  "line": 6,
+  "failed_at": "ui/cart.spec.ts:9",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('cart-count')\nExpected: \"1\"\nReceived: \"0\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('cart-count') with timeout 3000ms\n  - waiting for getByTestId('cart-count')\n    10 × locator resolved to <span data-testid=\"cart-count\">0</span>\n       - unexpected value \"0\"\n\n\n   7 |     const store = new StorePage(page);\n   8 |     await store.addToCart(mug.id);\n>  9 |     await expect(store.cartCount).toHaveText('1');\n     |                                   ^\n  10 |   });\n  11 |\n  12 |   test('two of the same product doubles the total', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/cart.spec.ts:9:35",
+    "page": "- text: \"0\"",
+    "run": "19 of 34 tests passed in this run."
+  }
+}

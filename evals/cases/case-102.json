@@ -1,0 +1,15 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > removing the only item empties the cart",
+  "file": "ui/cart.spec.ts",
+  "line": 28,
+  "failed_at": "ui/cart.spec.ts:31",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Remove Trail Mug' })\n\n\n  29 |     const store = new StorePage(page);\n  30 |     await page.goto('/cart');\n> 31 |     await page.getByRole('button', { name: `Remove ${mug.name}` }).click();\n     |                                                                    ^\n  32 |     await expect(store.message).toHaveText('Your cart is empty.');\n  33 |     await expect(store.cartTotal).toHaveText('$0.00');\n  34 |   });\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:31:68",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Your cart\" [level=1] [ref=e8]\n    - status [ref=e9]: Your cart is empty.\n    - list \"Cart items\"\n    - paragraph [ref=e10]: \"Total: $0.00\"",
+    "run": "31 of 34 tests passed in this run."
+  }
+}

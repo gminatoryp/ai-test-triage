@@ -9,6 +9,7 @@
   ],
   "logs": {
     "error": "Error: expect(received).toMatchObject(expected)\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"name\": \"Trail Mug\",\n-   \"priceCents\": 1250,\n+   \"priceCents\": 1350,\n  }\n\n  18 |     const response = await api.get(`/api/products/${mug.id}`);\n  19 |     await expect(response).toBeOK();\n> 20 |     expect(await response.json()).toMatchObject({ name: mug.name, priceCents: mug.priceCents });\n     |                                   ^\n  21 |   });\n  22 |\n  23 |   test('unknown product returns 404', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/products.spec.ts:20:35",
-    "api": "GET /api/products/trail-mug returned 200: {\"id\":\"trail-mug\",\"name\":\"Trail Mug\",\"description\":\"Enamel mug, 350 ml.\",\"priceCents\":1350,\"inStock\":true}"
+    "api": "GET /api/products/trail-mug returned 200: {\"id\":\"trail-mug\",\"name\":\"Trail Mug\",\"description\":\"Enamel mug, 350 ml.\",\"priceCents\":1350,\"inStock\":true}",
+    "run": "32 of 34 tests passed in this run."
   }
 }

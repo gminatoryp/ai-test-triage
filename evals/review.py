@@ -1,6 +1,6 @@
 """Help a person review the labels.
 
-    python evals/review.py             # writes evals/review.md to read
+    python evals/review.py             # writes evals/review.md: the labels that still need review, or all of them
     python evals/review.py --approve   # records every unreviewed label as approved
 
 To disagree with a label, first put the right one in the reviewed_label column of evals/labels.csv.
@@ -27,8 +27,10 @@ The logs alone may not prove the cause. That is fine: the label records the trut
 
 def write_review_sheet() -> None:
     cases = sorted(load_cases("development") + load_cases("final"), key=lambda case: case.id)
+    waiting = {case.fault for case in cases if not case.reviewed}
+    faults = {name: fault for name, fault in FAULTS.items() if name in waiting} or FAULTS
     lines = [INTRO]
-    for number, (name, fault) in enumerate(FAULTS.items(), start=1):
+    for number, (name, fault) in enumerate(faults.items(), start=1):
         lines += [f"## {number}. {name}: `{fault.cause}`", "", f"What was broken: {fault.description}.", ""]
         lines += ["| Case | Test | Attempts | What the failure shows |", "|---|---|---|---|"]
         for case in cases:
@@ -46,7 +48,7 @@ def key_lines(failure: Failure) -> list[str]:
     useful = ("Expected", "Received", "- ", "+ ", "Error: ")
     details = [line for line in error[1:] if line.startswith(useful)]
     other = failure.logs.get("network", "").splitlines()[:1] or failure.logs.get("console", "").splitlines()[:1]
-    calls = failure.logs.get("api", "").splitlines()[-1:]
+    calls = [line for line in failure.logs.get("api", "").splitlines() if not line.startswith(" ")][-1:]
     return [line[:140].replace("`", "'").replace("|", "/") for line in error[:1] + details[:6] + other + calls]
 
 

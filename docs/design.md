@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phases 1 to 4 are built. `gemma4:e2b` was chosen on the development cases, then the final set was scored once: 16 of 29 correct (see `evals/results/README.md`). The author reviewed and approved all 90 labels on 2026-12-31.
+Status: approved. Phases 1 to 4 are built. `gemma4:e2b` was chosen on the development cases, then the final set was scored once: 16 of 29 correct. The author reviewed and approved those 90 labels on 2026-12-31. A second round, to improve the diagnosis, is in progress (see `evals/results/README.md`). Its 39 new labels are waiting for review.
 
 ## 1. Purpose
 
@@ -62,7 +62,13 @@ The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py
 
 **Log text is untrusted.** It goes in a marked data section, the LLM has no tools, and its output can only fill the fields above. An injected instruction could still mislead a classification, so we test for that and document the remaining risk. Text in the pull request comment is escaped.
 
+**The model can answer small questions instead of choosing the category.** Round 2 adds this. Five yes-or-no questions are easier for a small model than one judgement, and plain code in `questions.py` turns the answers into a category. Conflicting answers give `unsure`. Both ways are measured, and the better one is kept.
+
+**The rest of the run is evidence too.** `facts.py` works out what one failure cannot show, such as whether the same request worked in other tests. This is plain code, so these facts are never guesses.
+
 ## 4. Evaluation
+
+This section describes round 1. Round 2 uses the same rules with 13 new faults. `evals/results/README.md` lists what differs.
 
 ### Creating real failures
 
@@ -76,7 +82,7 @@ There are 27 faults (12 product, 8 test, 7 environment). Taking at most 4 failur
 
 ### Keeping it fair
 
-1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, are locked in `evals/split.json`. The 20 failures used in phase 2 come only from the other 18.
+1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, were locked in `evals/results/round-1/split.json`. The 20 failures used in phase 2 come only from the other 18.
 2. **The final set is not scored until the end of phase 4.** `score.py` scores development cases unless told otherwise.
 3. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set.
 4. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
