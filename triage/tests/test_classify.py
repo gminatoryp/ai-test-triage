@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from triage.classify import SCHEMA, build_data, classify
+from triage.classify import REMINDER, SCHEMA, build_data, classify
 from triage.cli import triage
 from triage.models import Failure
 
@@ -44,6 +44,7 @@ def test_quotes_may_differ_in_spacing_only():
 def test_a_quote_that_is_not_in_the_logs_makes_the_answer_unsure(quotes):
     result = classify(failure(), fake_model({**ANSWER, "evidence": quotes}))
     assert (result.category, result.decided_by) == ("unsure", "fallback:quote_not_found")
+    assert quotes[-1] in result.reason  # so a person can see what was rejected
 
 
 @pytest.mark.parametrize("answer", [
@@ -115,4 +116,4 @@ def test_a_fooled_model_can_only_fill_in_the_known_fields():
 
 def test_data_holds_the_test_and_its_logs_only():
     data = build_data(failure(error="boom happened"))
-    assert data == 'Test: a test\n\nAttempts: failed, failed\n\n<log name="error">\nboom happened\n</log>'
+    assert data == 'Test: a test\n\nAttempts: failed, failed\n\n<log name="error">\nboom happened\n</log>\n\n' + REMINDER
