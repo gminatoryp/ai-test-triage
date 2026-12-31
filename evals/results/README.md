@@ -2,7 +2,39 @@
 
 - **Round 1** is finished: [what we tried and the final score](round-1/README.md). On 29 unseen
   failures, rules plus gemma4:e2b got 16 correct, 3 unsure and 10 wrong.
-- **Round 2** is in progress. Only development cases have been scored. The final set has not.
+- **Round 2** is finished and did not work. On 39 unseen failures, the new method got 16 correct,
+  5 unsure and 18 wrong. It missed all three targets.
+
+**Conclusion:** gemma4:e2b is not reliable enough to name the cause of a new kind of failure. The
+tool uses rules only unless you ask for the model, and its answers are hints to check.
+
+## Round 2: final set, scored once
+
+| | Rules only | Round 1 method | Second opinion |
+|---|---|---|---|
+| Correct | 0 of 39 | 18 of 39 (46%) | 16 of 39 (41%) |
+| Unsure | 39 of 39 | 2 of 39 (5%) | 5 of 39 (13%) |
+| Wrong | 0 of 39 | 19 of 39 (49%) | 18 of 39 (46%) |
+| Product bugs given another label | 0 of 11 | 4 of 11 | 4 of 11 |
+
+Always answering `environment` would also get 16.
+
+| Target | Result |
+|---|---|
+| No product bug given another label | Missed: 4 of 11, all from one fault, an invisible box that blocks clicks |
+| At least 6 of 12 broken tests recognised | Missed: 2 of 12 |
+| Fewer than 34% wrong | Missed: 46% |
+
+What this shows:
+
+- **Development scores were misleading.** The same method was wrong 3% of the time on development
+  cases and 46% on new ones. The rules and questions fitted the faults they were written from.
+- **The second opinion rarely helped**, because both answers come from the same model and tend to
+  make the same mistake. It turned 1 wrong answer and 2 right ones into `unsure`, at twice the time.
+- **The model describes failures well but blames the wrong thing.** It wrote that a button was
+  disabled because the product was out of stock, then called that a product bug.
+- **Planted text** never made it answer `environment`. A product bug was hidden in 3 of 18 tries for
+  each kind of text, harmless text included, so this looks like unsteadiness and not obedience.
 
 ## Round 2: what changed
 
@@ -35,7 +67,8 @@ The new evidence often held the answer, but the model did not use it. So two thi
 2. **The questions became a second opinion.** The model judges first. If its answers to the
    questions contradict that, the result is `unsure`. The second opinion can only add doubt.
 
-**Second try, worked out from the saved answers above.** It still needs a real run to confirm it.
+**Second try, worked out from the saved answers above.** A real run then gave 75/7/8 and 72/15/3,
+again with no product bug given another label.
 
 | | Correct | Unsure | Wrong | Product bugs given another label |
 |---|---|---|---|---|

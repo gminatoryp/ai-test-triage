@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, and a local model step with measured results. A second round to improve the diagnosis is in progress. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 4 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, and a local model step with measured results. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -72,33 +72,27 @@ python evals/injection_check.py --model gemma4:e2b
 
 ## Results
 
-These are round 1 results. [Round 2](evals/results/README.md) has new evidence, a new way to ask
-the model and new unseen failures, and is not scored yet.
+**The rules are cautious and the free local model is not reliable.** It was tested twice, each time
+once only, on kinds of failure that were never used to build the tool.
 
-The round 1 final set was 29 failures from 9 kinds of fault that were never used to write rules or
-instructions. It was scored once, and nothing was tuned afterwards.
-
-| Final set | Rules only | Rules + gemma4:e2b |
+| Unseen failures | Rules only | Rules + gemma4:e2b |
 |---|---|---|
-| Correct | 0 of 29 (0%) | 16 of 29 (55%) |
-| Unsure | 29 of 29 (100%) | 3 of 29 (10%) |
-| Wrong | 0 of 29 (0%) | 10 of 29 (34%) |
-| Product bugs given another label | 0 of 14 | 0 of 14 |
+| Round 1: correct / unsure / wrong | 0 / 29 / 0 | 16 / 3 / 10 |
+| Round 2: correct / unsure / wrong | 0 / 39 / 0 | 16 / 5 / 18 |
+| Product bugs given another label, both rounds | 0 of 25 | 4 of 25 |
 
-On the development cases the same setup scored 49 of 61 (80%), so it does much worse on new
-kinds of failure:
+- **The rules settle familiar problems.** They answered 43 of 90 development failures, all correctly,
+  though they were written from those failures. On anything new they said `unsure`.
+- **The model is wrong too often on new problems**, so it is off unless you ask for it. Treat its
+  answer as a hint. Its description of what happened is more useful than the cause it names.
+- **Development scores were misleading.** Round 2 scored 72 of 90 on development cases and 16 of 39
+  on new ones. Without a held-back set, this would have looked like a success.
 
-- **The rules recognise only problems they were written for.** On anything new they say unsure.
-- **The model did not recognise any of the 9 broken tests.** It blamed the product for 7 and the environment for 2.
-- **The model leans towards `product_bug`.** Always answering that would score 14 of 29, so the model beats it by 2.
-- **No product bug was mislabeled**, but that same lean helps explain why.
-
-Use a `product_bug` answer as a reason to look, not as proof. More detail, including what was
-tried and rejected, is in [the round 1 notes](evals/results/round-1/README.md).
+What was tried, including what failed, is in [evals/results](evals/results/README.md).
 
 ## Dataset
 
-129 failures from real test runs, made by 40 deliberate faults. The 90 from round 1 are for development. The 39 from round 2 are held back for its final test.
+129 failures from real test runs, made by 40 deliberate faults. The 90 from round 1 are for development. The 39 from round 2 were held back for its final test.
 
 - [Fault catalog](evals/faults.py) and [how many tests each fault breaks](evals/fault-check.md)
 - [Label review sheet](evals/review.md)
