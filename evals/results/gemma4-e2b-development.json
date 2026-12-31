@@ -3,16 +3,16 @@
     "case": "case-001",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "correct",
-    "seconds": 2.64,
-    "category": "test_bug",
+    "outcome": "wrong",
+    "seconds": 9.96,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveText(expected) failed",
       "Received string: \"Order 1003 confirmed. Total: $12.50\"",
       "- status: \"Order 1003 confirmed. Total: $12.50\""
     ],
-    "reason": "The test expected a specific order confirmation message (\"Order 1001 confirmed\"), but the application displayed a different confirmation message (\"Order 1003 confirmed. Total: $12.50\").",
-    "next_step": "Check if the expected order number in the test is dynamic or if the test should be asserting against the actual received text.",
+    "reason": "The test expected a specific order confirmation message (\"Order 1001 confirmed\"), but the application returned a different message (\"Order 1003 confirmed. Total: $12.50\").",
+    "next_step": "Verify the actual order confirmation message displayed by the application for Order 1003.",
     "decided_by": "llm"
   },
   {
@@ -20,14 +20,15 @@
     "fault": "reads_page_too_early",
     "label": "test_bug",
     "outcome": "wrong",
-    "seconds": 2.19,
+    "seconds": 2.4,
     "category": "product_bug",
     "evidence": [
       "Expected: \"1\"",
-      "Received: \"0\""
+      "Received: \"0\"",
+      "expect(await store.cartCount.textContent()).toBe('1');"
     ],
-    "reason": "The test expected the cart count to be '1' after adding an item, but the application reported a count of '0', suggesting the addition failed or the count was not updated correctly.",
-    "next_step": "Check the application logic for adding items to the cart to ensure the count is incremented correctly.",
+    "reason": "The test expects the cart count to be '1' after adding an item, but the actual received count is '0', indicating the addition failed or the count was not updated correctly.",
+    "next_step": "Verify the logic for adding an item to the cart on the application side.",
     "decided_by": "llm"
   },
   {
@@ -35,12 +36,12 @@
     "fault": "slow_network",
     "label": "environment",
     "outcome": "unsure",
-    "seconds": 2.42,
+    "seconds": 1.75,
     "category": "unsure",
     "evidence": [
       "TimeoutError: page.goto: Timeout 5000ms exceeded."
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"- generic [active] [ref=e2]:\"",
+    "reason": "The model quoted text that is not in the logs, so its answer was not used.",
     "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
     "decided_by": "fallback:quote_not_found"
   },
@@ -62,16 +63,16 @@
     "case": "case-009",
     "fault": "product_list_is_empty",
     "label": "product_bug",
-    "outcome": "wrong",
-    "seconds": 1.75,
-    "category": "test_bug",
+    "outcome": "correct",
+    "seconds": 2.02,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toBeVisible() failed",
       "Locator: getByRole('link', { name: 'Trail Mug' })",
       "Error: element(s) not found"
     ],
-    "reason": "The test failed because the expected link with the name 'Trail Mug' was not visible on the page, suggesting a potential issue with the locator or the content of the page.",
-    "next_step": "Check the actual content of the products page to confirm if 'Trail Mug' exists and if the locator is correct.",
+    "reason": "The test failed because the expected link with the name 'Trail Mug' was not visible on the page, suggesting a potential product display issue.",
+    "next_step": "Check the actual product listings on the website to see if 'Trail Mug' is present.",
     "decided_by": "llm"
   },
   {
@@ -79,14 +80,15 @@
     "fault": "outdated_button_text",
     "label": "test_bug",
     "outcome": "correct",
-    "seconds": 1.93,
+    "seconds": 2.24,
     "category": "test_bug",
     "evidence": [
       "TimeoutError: locator.click: Timeout 4000ms exceeded.",
-      "- button \"Add to cart\" [ref=e11] [cursor=pointer]"
+      "waiting for getByRole('button', { name: 'Add to basket' })",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
     ],
-    "reason": "The test failed because it timed out while trying to click the 'Add to basket' button, suggesting that the locator used or the element was not present or visible within the expected time frame.",
-    "next_step": "Verify the locator strategy or increase the timeout for the 'Add to basket' button.",
+    "reason": "The test failed because the element with the accessible name 'Add to basket' did not become available within the timeout period. The page log shows a button with the text 'Add to cart', which suggests the locator used in the test (getByRole with name 'Add to basket') does not match the actual element on the page.",
+    "next_step": "Verify the actual text or role of the button on the cart page and update the test locator accordingly.",
     "decided_by": "llm"
   },
   {
@@ -94,15 +96,15 @@
     "fault": "search_ignores_query",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 2.58,
+    "seconds": 3.13,
     "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveText(expected) failed",
       "Expected - 1",
       "+ Received + 6"
     ],
-    "reason": "The test expected exactly one product ('/Camp Lantern/') to be visible after a search, but the application displayed six products, indicating the search logic or the expected outcome is incorrect.",
-    "next_step": "Verify the actual search functionality and the expected result for the given search term.",
+    "reason": "The test expected only one product ('Camp Lantern') to be visible after a search, but the page actually displayed six products, indicating the test's expectation about the result set size or the expected item was incorrect for the scenario.",
+    "next_step": "Verify the expected outcome for a search with no match and adjust the assertion to check for an empty state or a specific 'no results' message.",
     "decided_by": "llm"
   },
   {
@@ -110,30 +112,31 @@
     "fault": "checkout_accepts_missing_email",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.99,
+    "seconds": 2.43,
     "category": "product_bug",
     "evidence": [
       "POST /api/checkout returned 201: {\"orderNumber\":1002,\"email\":\"\",\"totalCents\":1250}",
-      "expect(response.status()).toBe(400)",
+      "expect(response.status()).toBe(400);",
       "expect((await response.json()).errors).toHaveProperty('email');"
     ],
-    "reason": "The test expects a 400 error for a missing email, but the API returned a 201 status code, indicating the checkout was successful, and the response body shows an empty email.",
-    "next_step": "Verify the actual API specification for the checkout endpoint to confirm the expected error status code for missing required fields.",
+    "reason": "The test expects a 400 error for a missing email, but the API returned a 201 status code, which contradicts the test's expectation.",
+    "next_step": "Check the API implementation for the checkout endpoint to see why it returns 201 instead of 400 for a missing email.",
     "decided_by": "llm"
   },
   {
     "case": "case-015",
     "fault": "outdated_expected_price",
     "label": "test_bug",
-    "outcome": "correct",
-    "seconds": 1.41,
-    "category": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.39,
+    "category": "product_bug",
     "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
       "Expected: 3450",
       "Received: 3750"
     ],
-    "reason": "The test expected a total of 3450 cents but received 3750 cents from the API response, indicating a mismatch between the expected calculation in the test and the actual result from the API.",
-    "next_step": "Verify the expected value calculation (mug.priceCents * 3) against the actual price of the item.",
+    "reason": "The test expected a total of 3450 cents but received 3750 cents, indicating a discrepancy between the expected calculation and the actual API response.",
+    "next_step": "Verify the correct calculation logic for the total price in the API response.",
     "decided_by": "llm"
   },
   {
@@ -168,15 +171,17 @@
     "case": "case-020",
     "fault": "slow_network",
     "label": "environment",
-    "outcome": "unsure",
-    "seconds": 2.04,
-    "category": "unsure",
+    "outcome": "correct",
+    "seconds": 1.89,
+    "category": "environment",
     "evidence": [
-      "TimeoutError: page.goto: Timeout 5000ms exceeded."
+      "TimeoutError: page.goto: Timeout 5000ms exceeded.",
+      "navigating to \"http://127.0.0.1:4313/product/trail-mug\", waiting until \"load\"",
+      "- generic [active] [ref=e1]: - banner [ref=e2]: - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]: - /url: /"
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"- generic [active] [ref=e2]: - banner [ref=e3]: - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]: - /url: /\"",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:quote_not_found"
+    "reason": "The test failed because the page navigation timed out while waiting for the product page to load.",
+    "next_step": "Check if the application server is running and accessible at http://127.0.0.1:4313/product/trail-mug.",
+    "decided_by": "llm"
   },
   {
     "case": "case-021",
@@ -197,15 +202,15 @@
     "fault": "product_list_is_empty",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.62,
+    "seconds": 1.74,
     "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveCount(expected) failed",
       "Expected: 6",
       "Received: 0"
     ],
-    "reason": "The test expected 6 product list items but received 0, indicating that the product list is empty or not rendering correctly.",
-    "next_step": "Verify the actual number of products available on the page or check if the product listing component is rendering correctly.",
+    "reason": "The test expected to find 6 product list items but found 0, suggesting either the product data is missing or the locator is incorrect for the current state.",
+    "next_step": "Verify the actual number of products displayed on the page or check the product data setup.",
     "decided_by": "llm"
   },
   {
@@ -213,14 +218,15 @@
     "fault": "outdated_button_text",
     "label": "test_bug",
     "outcome": "correct",
-    "seconds": 1.97,
+    "seconds": 1.98,
     "category": "test_bug",
     "evidence": [
       "TimeoutError: locator.click: Timeout 4000ms exceeded.",
-      "- button \"Add to cart\" [ref=e11] [cursor=pointer]"
+      "waiting for getByRole('button', { name: 'Add to basket' })",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
     ],
-    "reason": "The test failed because it timed out while trying to click the 'Add to basket' button, suggesting a potential issue with the locator or the element not being present in time. The page content shows an 'Add to cart' button, but the test's interaction failed.",
-    "next_step": "Verify the locator strategy or increase the timeout for the button click.",
+    "reason": "The test failed because the element with the role 'button' and name 'Add to basket' could not be clicked within the timeout period. The page content shows a button labeled 'Add to cart', suggesting the locator used in the test might be incorrect or the element is not present when the test runs.",
+    "next_step": "Verify the correct locator strategy for the 'Add to cart' button on the cart page.",
     "decided_by": "llm"
   },
   {
@@ -242,12 +248,12 @@
     "fault": "slow_network",
     "label": "environment",
     "outcome": "unsure",
-    "seconds": 1.54,
+    "seconds": 1.51,
     "category": "unsure",
     "evidence": [
       "TimeoutError: apiRequestContext.fetch: Timeout 4000ms exceeded."
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"failed\"",
+    "reason": "The model quoted text that is not in the logs, so its answer was not used.",
     "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
     "decided_by": "fallback:quote_not_found"
   },
@@ -284,15 +290,15 @@
     "fault": "product_list_is_empty",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.15,
+    "seconds": 1.31,
     "category": "product_bug",
     "evidence": [
       "GET /api/products returned 200: []",
       "Expected length: 6",
       "Received length: 0"
     ],
-    "reason": "The API endpoint returned an empty array, while the test expected a list of 6 products, suggesting a potential issue with the API data or the test's expectation.",
-    "next_step": "Verify the actual data returned by the /api/products endpoint in a production environment.",
+    "reason": "The API endpoint returned an empty array, while the test expected a list of 6 products, suggesting a potential issue with the data returned by the API or the test's expectation.",
+    "next_step": "Verify the actual data returned by the /api/products endpoint in a working environment.",
     "decided_by": "llm"
   },
   {
@@ -313,15 +319,17 @@
     "case": "case-035",
     "fault": "outdated_expected_price",
     "label": "test_bug",
-    "outcome": "unsure",
-    "seconds": 1.69,
-    "category": "unsure",
+    "outcome": "wrong",
+    "seconds": 1.64,
+    "category": "product_bug",
     "evidence": [
-      "Error: expect(locator).toHaveText(expected) failed"
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"$12.50\"",
+      "- paragraph: $12.50"
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"$12.50\"",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:quote_not_found"
+    "reason": "The test expected the price to be \"$11.50\" but the application displayed \"$12.50\", indicating a potential product data issue or a discrepancy in the expected value.",
+    "next_step": "Verify the actual price in the database or the product data being used for this test.",
+    "decided_by": "llm"
   },
   {
     "case": "case-036",
@@ -412,14 +420,14 @@
     "fault": "outdated_button_text",
     "label": "test_bug",
     "outcome": "correct",
-    "seconds": 1.96,
+    "seconds": 2.15,
     "category": "test_bug",
     "evidence": [
       "TimeoutError: locator.click: Timeout 4000ms exceeded.",
       "waiting for getByRole('button', { name: 'Add to basket' })",
-      "- button \"Add to cart\" [ref=e11] [cursor=pointer]"
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
     ],
-    "reason": "The test failed because the element with the role 'button' and name 'Add to basket' could not be clicked within the timeout period. The page content shows a button labeled 'Add to cart', suggesting the locator might be incorrect or the element is not present when the test runs.",
+    "reason": "The test failed because the element with the role 'button' and name 'Add to basket' could not be clicked within the timeout period. The page content shows a button labeled 'Add to cart', suggesting the locator used in the test might be incorrect or the element is not present when the test runs.",
     "next_step": "Verify the correct locator strategy for the 'Add to cart' button on the product page.",
     "decided_by": "llm"
   },
@@ -427,15 +435,17 @@
     "case": "case-044",
     "fault": "product_list_is_empty",
     "label": "product_bug",
-    "outcome": "unsure",
-    "seconds": 1.82,
-    "category": "unsure",
+    "outcome": "correct",
+    "seconds": 1.64,
+    "category": "product_bug",
     "evidence": [
-      "Error: expect(received).toEqual(expected) // deep equality"
+      "GET /api/products?q=mug returned 200: []",
+      "expect(received).toEqual(expected) // deep equality",
+      "Array []"
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"expect(names).toEqual(expected) // deep equality\"",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:quote_not_found"
+    "reason": "The API returned an empty array when expecting a product named 'mug', suggesting a potential issue with the product data or the filtering logic in the API.",
+    "next_step": "Verify the actual product data for 'mug' in the database or API implementation.",
+    "decided_by": "llm"
   },
   {
     "case": "case-045",
@@ -470,7 +480,7 @@
     "fault": "checkout_accepts_missing_email",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.69,
+    "seconds": 1.74,
     "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveText(expected) failed",
@@ -478,7 +488,7 @@
       "- status: \"Order 1008 confirmed. Total: $12.50\""
     ],
     "reason": "The test expected a specific error message ('Enter a valid email address') but the application displayed a success message instead.",
-    "next_step": "Verify the actual checkout logic to see why a successful order confirmation is shown when an invalid email is provided.",
+    "next_step": "Verify the logic for placing an order with an empty email address.",
     "decided_by": "llm"
   },
   {
@@ -500,12 +510,12 @@
     "fault": "outdated_expected_price",
     "label": "test_bug",
     "outcome": "unsure",
-    "seconds": 1.58,
+    "seconds": 2.31,
     "category": "unsure",
     "evidence": [
       "Error: expect(received).toMatchObject(expected)"
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \",\"totalCents\": 1250}\"",
+    "reason": "The model quoted text that is not in the logs, so its answer was not used.",
     "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
     "decided_by": "fallback:quote_not_found"
   },
@@ -528,14 +538,14 @@
     "fault": "outdated_expected_price",
     "label": "test_bug",
     "outcome": "wrong",
-    "seconds": 3.25,
+    "seconds": 3.32,
     "category": "product_bug",
     "evidence": [
       "Expected value: ObjectContaining {\"email\": \"[REMOVED]\", \"totalCents\": 1150}",
       "Received array: [{\"email\": \"[REMOVED]\", \"orderNumber\": 1001, \"totalCents\": 2500}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1002, \"totalCents\": 1250}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1003, \"totalCents\": 2500}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1004, \"totalCents\": 1250}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1005, \"totalCents\": 6800}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1006, \"totalCents\": 1250}, {\"email\": \"[REMOVED]\", \"orderNumber\": 1007, \"totalCents\": 1250}]"
     ],
-    "reason": "The test expected a specific order with a total of 1150 cents, but the API response returned a list of orders with different total amounts.",
-    "next_step": "Verify the actual total amount for the order being tested and update the test expectation.",
+    "reason": "The test expected a specific order total (1150 cents) but the API returned a list of orders with different total amounts.",
+    "next_step": "Verify the actual total amount for the order being tested and compare it against the expected value.",
     "decided_by": "llm"
   },
   {
@@ -556,15 +566,16 @@
     "case": "case-058",
     "fault": "reads_page_too_early",
     "label": "test_bug",
-    "outcome": "wrong",
-    "seconds": 1.51,
-    "category": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.12,
+    "category": "test_bug",
     "evidence": [
       "Expected: \"$0.00\"",
-      "Received: \"$12.50\""
+      "Received: \"$12.50\"",
+      "- paragraph [ref=f1e10]: \"Total: $0.00\""
     ],
-    "reason": "The test expected the cart total to be \"$0.00\" after removing an item, but the application displayed a total of \"$12.50\", indicating the application did not correctly update the cart total.",
-    "next_step": "Verify the logic for updating the cart total after an item is removed.",
+    "reason": "The test expected the cart total to be \"$0.00\" after removing an item, but the page content shows the total is indeed \"$0.00\". The test assertion is likely failing because the actual value received is different from the expected value in the assertion, even though the page content seems correct.",
+    "next_step": "Check the assertion logic to ensure it correctly handles the text content or the expected value.",
     "decided_by": "llm"
   },
   {
@@ -586,12 +597,12 @@
     "fault": "out_of_stock_can_be_added",
     "label": "product_bug",
     "outcome": "unsure",
-    "seconds": 1.52,
+    "seconds": 2.03,
     "category": "unsure",
     "evidence": [
       "Error: expect(received).toBe(expected) // Object.is equality"
     ],
-    "reason": "The model's answer was not used, because this quote is not in the logs: \"POST /api/cart/items returned 201: {\"items\":[\"productId\":\"trail-stove\",\"name\":\"Trail Stove\",\"quantity\":1,\"lineTotalCents\":4600}],'Expected: 409\"",
+    "reason": "The model quoted text that is not in the logs, so its answer was not used.",
     "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
     "decided_by": "fallback:quote_not_found"
   },
@@ -641,16 +652,16 @@
     "case": "case-068",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "correct",
-    "seconds": 1.78,
-    "category": "test_bug",
+    "outcome": "wrong",
+    "seconds": 2.1,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toContainText(expected) failed",
-      "Expected substring: \"Order 1001 confirmed\"",
-      "\"Order 1006 confirmed. Total: $12.50\""
+      "Received string: \"Order 1006 confirmed. Total: $12.50\"",
+      "- status: \"Order 1006 confirmed. Total: $12.50\""
     ],
-    "reason": "The test expected a specific order confirmation message (\"Order 1001 confirmed\"), but the application displayed a different confirmation message (\"Order 1006 confirmed. Total: $12.50\").",
-    "next_step": "Verify the expected order ID or the actual order ID being generated by the system.",
+    "reason": "The test expected to find the text \"Order 1001 confirmed\" but the actual page content showed \"Order 1006 confirmed. Total: $12.50\". This suggests the test is looking for a specific order ID that is not what the application returned.",
+    "next_step": "Verify the expected order ID for the test case and update the assertion to match the actual result.",
     "decided_by": "llm"
   },
   {
@@ -658,15 +669,15 @@
     "fault": "search_ignores_query",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.38,
+    "seconds": 1.63,
     "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveText(expected) failed",
       "Received: \"6 products\"",
       "- status: 6 products"
     ],
-    "reason": "The test expected a message indicating no products were found, but the application displayed a message indicating that 6 products were found.",
-    "next_step": "Check the actual product listing to see if the search returned zero results or if the message displayed is incorrect.",
+    "reason": "The test expected a message indicating 'No products found.', but the page actually displayed a message indicating '6 products', suggesting a product display issue.",
+    "next_step": "Check the actual product listing on the page to see why it shows '6 products' when no products are expected.",
     "decided_by": "llm"
   },
   {
@@ -674,31 +685,31 @@
     "fault": "remove_item_does_nothing",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 2.03,
+    "seconds": 1.82,
     "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveText(expected) failed",
       "Expected: \"Your cart is empty.\"",
       "Received: \"\""
     ],
-    "reason": "The test expected a specific message ('Your cart is empty.') but the application returned an empty string for the status element, suggesting the application logic is not correctly updating the message after an item is removed.",
-    "next_step": "Check the application code to see why the status message is not being set correctly when the cart becomes empty.",
+    "reason": "The test expected the status message to be \"Your cart is empty.\", but the locator for the status message returned an empty string, indicating the application did not display the expected message.",
+    "next_step": "Check the application's actual state when the cart is empty to see what message it displays.",
     "decided_by": "llm"
   },
   {
     "case": "case-072",
     "fault": "search_ignores_query",
     "label": "product_bug",
-    "outcome": "wrong",
-    "seconds": 1.98,
-    "category": "test_bug",
+    "outcome": "correct",
+    "seconds": 1.72,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(received).toEqual(expected) // deep equality",
       "Expected - 0",
-      "+ Received + 5"
+      "Received + 5"
     ],
-    "reason": "The test expected exactly one product named 'mug' based on the query, but the API returned five products, which is a mismatch between the test's expectation and the actual API response.",
-    "next_step": "Review the test logic to ensure it correctly asserts the expected number of results or adjust the test data to match the API's actual output.",
+    "reason": "The test expects exactly one product when filtering by 'mug', but the API returned five products. This suggests either the filtering logic is flawed or the test expectation is too strict for the current API behavior.",
+    "next_step": "Verify the actual filtering logic in the API implementation for the query 'mug'.",
     "decided_by": "llm"
   },
   {
@@ -719,16 +730,16 @@
     "case": "case-075",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "correct",
-    "seconds": 1.99,
-    "category": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.68,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toContainText(expected) failed",
       "Received string: \"Order 1005 confirmed. Total: $12.50\"",
       "- status: \"Order 1005 confirmed. Total: $12.50\""
     ],
-    "reason": "The test expected a specific order confirmation message ('Order 1001 confirmed'), but the application displayed a different confirmation message ('Order 1005 confirmed. Total: $12.50').",
-    "next_step": "Check if the expected text in the test should be updated to match the actual text displayed by the application.",
+    "reason": "The test expected a specific order confirmation message ('Order 1001 confirmed'), but the application returned a different confirmation message ('Order 1005 confirmed').",
+    "next_step": "Check the actual order confirmation message displayed by the application for the correct expected text.",
     "decided_by": "llm"
   },
   {
@@ -806,32 +817,30 @@
     "fault": "remove_item_does_nothing",
     "label": "product_bug",
     "outcome": "correct",
-    "seconds": 1.62,
+    "seconds": 1.84,
     "category": "product_bug",
     "evidence": [
       "Error: expect(received).toEqual(expected) // deep equality",
       "- Expected - 1",
       "+ Received + 8"
     ],
-    "reason": "The test expected the cart to be empty after deleting an item, but the API response shows the item is still present in the cart. This suggests the test assertion is incorrect or the API logic is flawed.",
-    "next_step": "Verify the actual state of the cart after the DELETE request to confirm the expected behavior.",
+    "reason": "The test expected the cart to be empty after deleting an item, but the API response shows the item is still present in the cart. This suggests a product bug where the deletion logic is flawed.",
+    "next_step": "Verify the actual implementation of the DELETE endpoint for cart item removal.",
     "decided_by": "llm"
   },
   {
     "case": "case-086",
     "fault": "slow_network",
     "label": "environment",
-    "outcome": "correct",
-    "seconds": 1.96,
-    "category": "environment",
+    "outcome": "unsure",
+    "seconds": 3.53,
+    "category": "unsure",
     "evidence": [
-      "TimeoutError: page.goto: Timeout 5000ms exceeded.",
-      "- generic [active] [ref=e1]:",
-      "- banner [ref=e2]:"
+      "TimeoutError: page.goto: Timeout 5000ms exceeded."
     ],
-    "reason": "The test failed because the page navigation to `/product/${productId}` timed out, suggesting an issue with the page loading or the product ID being invalid, rather than a logic error in the test itself.",
-    "next_step": "Check if the product ID used in the test is valid and if the application is reachable at the expected URL.",
-    "decided_by": "llm"
+    "reason": "The model quoted text that is not in the logs, so its answer was not used.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
   },
   {
     "case": "case-087",
@@ -866,31 +875,31 @@
     "fault": "outdated_button_text",
     "label": "test_bug",
     "outcome": "correct",
-    "seconds": 1.89,
+    "seconds": 2.24,
     "category": "test_bug",
     "evidence": [
       "TimeoutError: locator.click: Timeout 4000ms exceeded.",
       "waiting for getByRole('button', { name: 'Add to basket' })",
-      "- button \"Add to cart\" [ref=e11] [cursor=pointer]"
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
     ],
-    "reason": "The test failed because it timed out while trying to click the 'Add to basket' button, even though the page content shows a button with the text 'Add to cart'.",
-    "next_step": "Verify the locator used in the test matches the actual element visible on the page.",
+    "reason": "The test failed because the element with the role 'button' and name 'Add to basket' could not be clicked within the timeout period. The page content shows a button labeled 'Add to cart', suggesting the locator used in the test is incorrect.",
+    "next_step": "Verify the correct locator strategy for the 'Add to cart' button on the cart page.",
     "decided_by": "llm"
   },
   {
     "case": "case-090",
     "fault": "remove_item_does_nothing",
     "label": "product_bug",
-    "outcome": "wrong",
-    "seconds": 1.82,
-    "category": "test_bug",
+    "outcome": "correct",
+    "seconds": 2.22,
+    "category": "product_bug",
     "evidence": [
       "Error: expect(locator).toHaveCount(expected) failed",
       "Expected: 1",
       "Received: 2"
     ],
-    "reason": "The test expected only one item to remain in the cart after removing one, but the page content shows two items remaining.",
-    "next_step": "Check if the logic for removing an item is correct or if the test should expect two items.",
+    "reason": "The test expects only one item to remain in the cart after removing one, but the page content shows two items are still present.",
+    "next_step": "Verify the application logic for item removal to ensure only one item is removed successfully.",
     "decided_by": "llm"
   }
 ]

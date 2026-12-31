@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from triage.classify import REMINDER, SCHEMA, build_data, classify
+from triage.classify import SCHEMA, build_data, classify
 from triage.cli import triage
 from triage.models import Failure
 
@@ -116,4 +116,4 @@ def test_a_fooled_model_can_only_fill_in_the_known_fields():
 
 def test_data_holds_the_test_and_its_logs_only():
     data = build_data(failure(error="boom happened"))
-    assert data == 'Test: a test\n\nAttempts: failed, failed\n\n<log name="error">\nboom happened\n</log>\n\n' + REMINDER
+    assert data == 'Test: a test\n\nAttempts: failed, failed\n\n<log name="error">\nboom happened\n</log>'
