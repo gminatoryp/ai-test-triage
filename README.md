@@ -32,6 +32,14 @@ triage evals/.work/results/checkout_returns_server_error.json --fix-brief fix-br
 
 This prints a summary and saves `triage.json`. The fix brief is a file you can give to a developer or a coding assistant. The tool itself never changes code or test results.
 
+After a fix, run the whole suite again and check that the fix worked:
+
+```bash
+triage-check before.json after.json
+```
+
+It confirms a fix only if every failed test now passes and nothing else broke. A test that was skipped, deleted or marked as expected to fail does not count. It cannot tell whether a test was made easier to pass, so review any change to test files.
+
 Run the unit tests:
 
 ```bash

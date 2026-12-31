@@ -148,4 +148,6 @@ After version one:
 | Use on private apps | Run triage on two of the author's own apps, one at a time. Add the evidence fixture to each. | A real failure in each app gets a useful answer. No private logs or data enter this repo. |
 | 7. Automatic fixing | A separate `triage-fix` command that drafts a small change on a new branch and reruns the tests. Free local model first. | It is measured on bugs written into the code, not on switches. It rejects any change to tests and never merges. |
 
+`triage-check` was added after phase 4. It compares reports from before and after a fix, uses no model, and is the check that phase 7 must pass before it proposes a change.
+
 Out of scope for version one: automatic fixing, agents, vector databases, fine-tuning and a web dashboard.
