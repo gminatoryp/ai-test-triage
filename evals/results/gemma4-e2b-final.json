@@ -1,0 +1,1889 @@
+[
+  {
+    "approach": "Rules only",
+    "case": "case-091",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-092",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-093",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-094",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-095",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-096",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-097",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-098",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-099",
+    "fault": "order_list_needs_no_token",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-100",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-101",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-102",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-103",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-104",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-105",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-106",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-107",
+    "fault": "cart_count_never_updates",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-108",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-109",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-110",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-111",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-112",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-113",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-114",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-115",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-116",
+    "fault": "product_links_open_wrong_item",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-117",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-118",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-119",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-120",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-121",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-122",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-123",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-124",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-125",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-126",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: apiRequestContext.fetch: write EPROTO 802817E1967F0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../deps/openssl/openssl/ssl/record/methods/tlsany_meth.c:78:"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-127",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-128",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Rules only",
+    "case": "case-129",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 0.0,
+    "category": "unsure",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded."
+    ],
+    "reason": "No rule recognised this failure.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:no_rule_matched"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-091",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.54,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 0",
+      "+ Received + 3"
+    ],
+    "reason": "The test expected a specific structure for the response, but the actual received data contained an unexpected number of fields, causing the deep equality check to fail.",
+    "next_step": "Check the API response structure to see if the expected object structure in the test is correct.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-092",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.57,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug",
+      "GET https://127.0.0.1:4315/product/trail-mug failed: net::ERR_SSL_PROTOCOL_ERROR"
+    ],
+    "reason": "The test failed due to an SSL protocol error during navigation, which suggests an issue with the local server setup rather than the application logic itself.",
+    "next_step": "Check the status and configuration of the local server running on port 4315.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-093",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 2.09,
+    "category": "product_bug",
+    "evidence": [
+      "element is not enabled",
+      "element is not enabled",
+      "element is not enabled"
+    ],
+    "reason": "The test failed because the 'Add to cart' button was disabled, which is indicated by the page log showing 'status [ref=e12]: Out of stock'. The test expected a successful addition but the UI prevented the action because the product is out of stock.",
+    "next_step": "Check the product availability status in the application or update the test to handle the 'Out of stock' scenario.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-094",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.52,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "- text: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the expected element was not visible, and the page content indicates a maintenance message is displayed instead of the product listing.",
+    "next_step": "Check the server status or the application's maintenance page to see if the issue is temporary.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-095",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 3.32,
+    "category": "unsure",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/"
+    ],
+    "reason": "The model's answer was not in the required format.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:invalid_answer"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-096",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.53,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received string: \"Your cart is empty\"",
+      "- status: Your cart is empty"
+    ],
+    "reason": "The test expected a confirmation message like \"Order X confirmed\", but the application returned \"Your cart is empty\", indicating a product bug where the checkout process failed to complete correctly.",
+    "next_step": "Verify the actual checkout flow and the API response for an empty cart.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-097",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 2.44,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application renders the success message.",
+    "next_step": "Check the application's code for the logic that sets the status message after adding an item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-098",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.45,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 400"
+    ],
+    "reason": "The test expected a 201 status code for order creation, but the API returned a 400 status code with the error message \"Your cart is empty\". This indicates a product issue where the checkout logic is failing because the cart is empty.",
+    "next_step": "Check the application logic to ensure the cart is populated before attempting to create an order.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-099",
+    "fault": "order_list_needs_no_token",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.32,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 401",
+      "Received: 200"
+    ],
+    "reason": "The test expected a 401 Unauthorized status code, but the API returned a 200 OK status code with order data.",
+    "next_step": "Check the actual API implementation for /api/orders to see why it is returning 200 instead of 401.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-100",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 2.26,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "2 × waiting for element to be visible, enabled and stable",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
+    ],
+    "reason": "The test failed because the 'Add to cart' button timed out while trying to click it, suggesting an issue with element visibility or stability rather than a product logic error.",
+    "next_step": "Check if the element selector or the timing mechanism needs adjustment for the 'Add to cart' button.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-101",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 2.19,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application is updating the cart status message.",
+    "next_step": "Check the application's code for how the cart confirmation message is set.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-102",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 2.23,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Remove Trail Mug' })",
+      "Your cart is empty."
+    ],
+    "reason": "The test failed because the click action timed out, suggesting the element with the text 'Remove Trail Mug' was not present or accessible when the test tried to click it. The page content confirms the cart is empty, which might be an issue with the test logic or the element's visibility.",
+    "next_step": "Verify the locator strategy for removing items, or check if the item was actually present in the cart before attempting removal.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-103",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.56,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 400"
+    ],
+    "reason": "The test expected a 201 status code for the checkout API call, but it received a 400 status code. The API response indicates the error is 'Your cart is empty', suggesting the test setup did not populate the cart correctly.",
+    "next_step": "Check the logic that populates the cart before the checkout API call.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-104",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.53,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByTestId('cart-count')",
+      "- text: \"0\""
+    ],
+    "reason": "The test expected the cart count to be '1', but the actual text received was '0', suggesting a potential issue with how the item was added or how the cart count is updated.",
+    "next_step": "Verify the logic in `store.addToCart(mug.id)` that updates the cart count.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-105",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.5,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"$25.00\"",
+      "- text: $25.00"
+    ],
+    "reason": "The test expected the total to be \"25.00 USD\" but the application returned \"$25.00\", indicating a discrepancy in the expected format of the displayed total.",
+    "next_step": "Check the application's actual display format for the cart total and update the test expectation accordingly.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-106",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 1.95,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was not present or did not contain the expected text, suggesting an issue with how the cart state is being updated or the element is not rendering correctly.",
+    "next_step": "Check the application's actual behavior when adding an item to the cart to see if the status message is being displayed correctly.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-107",
+    "fault": "cart_count_never_updates",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.48,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByTestId('cart-count')",
+      "- text: \"0\""
+    ],
+    "reason": "The test expected the cart count to be '1', but the actual text received was '0', suggesting a potential issue with how the cart state is being updated in the application.",
+    "next_step": "Check the application logic for adding items to the cart to ensure the count increments correctly.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-108",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.52,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 0",
+      "+ Received + 1"
+    ],
+    "reason": "The test expected an 'email' field in the checkout response, but the actual response only contained 'orderNumber' and 'totalCents'. This suggests a product bug where the API is returning incomplete data.",
+    "next_step": "Check the API implementation for the /api/checkout endpoint to see why it is omitting the email field.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-109",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.75,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "- generic [active] [ref=e1]: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the network request to fetch the product failed with a 503 error, and the page content indicates scheduled maintenance, which prevents the expected action from completing.",
+    "next_step": "Check the server status or maintenance schedule to ensure the service is operational.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-110",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.78,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    ],
+    "reason": "The test failed because the element to click was not found within the timeout period, and the network logs indicate a rate-limiting error (HTTP 429).",
+    "next_step": "Check the application's rate limiting configuration or ensure the test is not hammering the API too frequently.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-111",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.93,
+    "category": "product_bug",
+    "evidence": [
+      "- button \"Add to cart\" [disabled] [ref=e11]",
+      "- status [ref=e12]: Out of stock"
+    ],
+    "reason": "The test failed because the 'Add to cart' button was disabled and the product was out of stock, which prevented the click action from succeeding.",
+    "next_step": "Check the product data or the application logic to see why the button is disabled for an out-of-stock item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-112",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 2.55,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
+    ],
+    "reason": "The test failed because it timed out while trying to click the 'Add to cart' button. The logs show that the element was found, but the click action timed out, suggesting a potential issue with element stability or timing.",
+    "next_step": "Verify the element locator or add appropriate waiting conditions to handle potential race conditions.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-113",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 2.46,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"POST /api/cart/items returned 201: {\"items\":[\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":3,\"lineTotalCents\":3750}],\"itemCount\":3,\"totalCents\":3750}\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-114",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.83,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('button', { name: 'Remove Trail Mug' })",
+      "Error: element(s) not found"
+    ],
+    "reason": "The test failed because the expected button to remove the item was not visible on the cart page, suggesting a potential product bug where the element is missing or the locator is incorrect.",
+    "next_step": "Check the actual HTML structure of the cart page to verify the presence and correct role/name of the remove button.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-115",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.94,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Received string: \"Order 1005 confirmed. Total: $68.00\"",
+      "- status: \"Order 1005 confirmed. Total: $68.00\""
+    ],
+    "reason": "The test expected the text \"Total: 68.00 USD\" but the actual text received was \"Total: $68.00\", indicating a mismatch in currency formatting.",
+    "next_step": "Check the actual text displayed on the confirmation page to see if the currency format is consistently displayed as USD or just $.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-116",
+    "fault": "product_links_open_wrong_item",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 1.41,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"Trail Mug\"",
+      "- heading \"Trail Mug\" [level=1]"
+    ],
+    "reason": "The test expected the heading to be \"Camp Lantern\" but the application displayed \"Trail Mug\", indicating a product mismatch.",
+    "next_step": "Verify the actual product data being loaded for the test case.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-117",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.55,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug",
+      "GET https://127.0.0.1:4315/product/trail-mug failed: net::ERR_SSL_PROTOCOL_ERROR"
+    ],
+    "reason": "The test failed due to an SSL protocol error during navigation, which suggests an issue with the local server setup rather than the application's logic.",
+    "next_step": "Check the status and configuration of the local server running at https://127.0.0.1:4315.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-118",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 1.99,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"Product\"",
+      "- heading \"Product\" [level=1]"
+    ],
+    "reason": "The test expected the heading to contain \"Trail Mug\", but the actual text found on the page was \"Product\". This suggests a product data mismatch or a display issue on the product page.",
+    "next_step": "Verify the actual product name displayed on the page matches the expected value for the given product ID.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-119",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 1.43,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByTestId('cart-total')",
+      "- text: $46.50"
+    ],
+    "reason": "The test expected the total to be \"46.50 USD\" but the actual text received was \"$46.50\", indicating a mismatch in the expected format.",
+    "next_step": "Check the actual text displayed on the cart page to confirm the expected format.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-120",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.54,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    ],
+    "reason": "The test failed because the click action timed out, and the network logs indicate a rate-limiting error (HTTP 429) from the server.",
+    "next_step": "Check the server configuration or rate limits to ensure the test environment is not being rate-limited.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-121",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.08,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(received).toBe(expected)",
+      "Expected: 201",
+      "Received: 503"
+    ],
+    "reason": "The test expected a 201 status code for adding an item, but the API returned a 503 error indicating scheduled maintenance.",
+    "next_step": "Check the application's operational status or maintenance schedule.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-122",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.67,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "reason": "The test failed because the expected element was not visible, which might be due to a server issue preventing the page from loading correctly.",
+    "next_step": "Check the server status or network configuration to ensure the application is accessible.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-123",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 1.49,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "element(s) not found",
+      "- text: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the expected heading text was not found, and the page content indicates a maintenance message is displayed instead of the product page.",
+    "next_step": "Check the server status or the application's maintenance page to see if the service is temporarily unavailable.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-124",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.57,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "Expected - 0",
+      "+ Received + 8"
+    ],
+    "reason": "The test expected 'itemCount' to be 1, but the received response showed 'itemCount' as 1, yet the assertion failed because the received object structure did not match the expected structure for 'itemCount' or the comparison logic is flawed.",
+    "next_step": "Check the actual API response structure against the test expectation for 'itemCount'.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-125",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 2.59,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "element is visible, enabled and stable"
+    ],
+    "reason": "The test failed because the element with the role 'button' and name 'Add to cart' could not be clicked within the timeout period, suggesting a potential timing issue or the element was not present when expected.",
+    "next_step": "Check if the 'Add to cart' button is present on the page and if it is visible/enabled at the time the test runs.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-126",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 2.01,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: write EPROTO 802817E1967F0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../deps/openssl/openssl/ssl/record/methods/tlsany_meth.c:78:"
+    ],
+    "reason": "The error indicates an SSL/TLS protocol version mismatch during the HTTP request, which is an environment issue rather than a product or test logic problem.",
+    "next_step": "Check the configuration of the service running at https://127.0.0.1:4315 for SSL/TLS compatibility.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-127",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 2.3,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application displays the success message.",
+    "next_step": "Check the application's code to see why the status message is not being set correctly after adding an item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-128",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 1.78,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 409: {\"error\":\"Product is out of stock\"}",
+      "GET /api/cart returned 200: {\"items\":[],\"itemCount\":0,\"totalCents\":0}",
+      "expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "The API returned an error indicating the product is out of stock, which caused the received total to be 0 instead of the expected value based on the test's assumption.",
+    "next_step": "Check the product availability status in the system or adjust the test to handle out-of-stock scenarios.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Round 1 method",
+    "case": "case-129",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 2.08,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for element to be visible, enabled and stable",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
+    ],
+    "reason": "The test failed because the 'Add to cart' button could not be clicked within the timeout period, suggesting an issue with element visibility or stability.",
+    "next_step": "Verify the locator strategy or add an explicit wait for the button to be clickable.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-091",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 4.52,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 0",
+      "+ Received + 3"
+    ],
+    "reason": "The test expected a specific structure for the response, but the actual received data contained an extra field ('inStock') that was not accounted for in the expected object.",
+    "next_step": "Check the API response structure to see if the expected object definition needs updating.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-092",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 4.71,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug",
+      "GET https://127.0.0.1:4315/product/trail-mug failed: net::ERR_SSL_PROTOCOL_ERROR"
+    ],
+    "reason": "The test failed due to an SSL protocol error during navigation, which suggests an issue with the local server setup rather than the application logic itself.",
+    "next_step": "Check the status of the local server running on port 4315 and ensure it is serving HTTPS correctly.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-093",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 3.66,
+    "category": "product_bug",
+    "evidence": [
+      "element is not enabled",
+      "element is not enabled",
+      "element is not enabled"
+    ],
+    "reason": "The test failed because the 'Add to cart' button was disabled, which is indicated by the page log showing 'status [ref=e12]: Out of stock'. The test expected a successful addition but the UI prevented the action because the product is out of stock.",
+    "next_step": "Check the product availability status in the application or update the test to handle the 'Out of stock' scenario.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-094",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 4.0,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "- text: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the expected element was not visible, and the page content indicates a maintenance message is displayed instead of the product page.",
+    "next_step": "Check the server status or the application's maintenance page to see if the service is temporarily unavailable.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-095",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 3.08,
+    "category": "unsure",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/"
+    ],
+    "reason": "The model's answer was not in the required format.",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:invalid_answer"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-096",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 4.51,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received string: \"Your cart is empty\"",
+      "- status: Your cart is empty"
+    ],
+    "reason": "The test expected a confirmation message like \"Order X confirmed\", but the application returned \"Your cart is empty\", indicating a product bug where the checkout process failed to complete correctly.",
+    "next_step": "Verify the actual checkout flow and the API response for the 'placeOrder' endpoint.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-097",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 6.13,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application renders the success message.",
+    "next_step": "Check the application's code for the logic that sets the status message after adding an item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-098",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 4.1,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 400"
+    ],
+    "reason": "The test expected a 201 status code for order creation, but the API returned a 400 status code with the error message \"Your cart is empty\". This indicates a product issue where the checkout logic is failing because the cart is empty.",
+    "next_step": "Check the application logic to ensure the cart is populated before attempting to create an order.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-099",
+    "fault": "order_list_needs_no_token",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.84,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 401",
+      "Received: 200"
+    ],
+    "reason": "The test expected a 401 Unauthorized status code, but the API returned a 200 OK status code.",
+    "next_step": "Check the actual implementation of the /api/orders endpoint to see why it is returning 200 instead of 401.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-100",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 4.61,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "2 × waiting for element to be visible, enabled and stable",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
+    ],
+    "reason": "The test failed because the 'Add to cart' button timed out while trying to click it, suggesting an issue with element visibility or stability rather than a product logic error.",
+    "next_step": "Check if the element selector or the timing mechanism needs adjustment for the 'Add to cart' button.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-101",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 4.96,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application is updating the cart status message.",
+    "next_step": "Check the application's code for how the cart confirmation message is set.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-102",
+    "fault": "skips_a_setup_step",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 4.14,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Remove Trail Mug' })",
+      "Your cart is empty."
+    ],
+    "reason": "The test failed because the click action timed out, suggesting the element with the text 'Remove Trail Mug' was not present or accessible when the test tried to click it. The page content confirms the cart is empty, which might be an issue with the test logic or the element's visibility.",
+    "next_step": "Verify the locator strategy or add an explicit wait before attempting to click the remove button.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-103",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 3.83,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality",
+      "Expected: 201",
+      "Received: 400"
+    ],
+    "reason": "The test expected a 201 status code for the checkout API call, but it received a 400 status code. The API response indicates the error is 'Your cart is empty', suggesting the test setup did not populate the cart correctly.",
+    "next_step": "Check the logic that populates the cart before the checkout API call.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-104",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 2.96,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Locator: getByTestId('cart-count')",
+      "- text: \"0\""
+    ],
+    "reason": "The test expected the cart count to be '1', but the actual text received was '0', suggesting a potential issue with how the item was added or how the cart count is updated.",
+    "next_step": "Verify the logic in `store.addToCart(mug.id)` that updates the cart count.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-105",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "unsure",
+    "seconds": 3.0,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "The model gave two different answers: product_bug (The test expected the total to be \"25.00 USD\" but the application returned \"$25.00\", indicating a discrepancy in how the total amount is formatted.) and test_bug (The test expected the cart total to be exactly \"25.00 USD\" but the application returned \"$25.00\", which is a slight difference in formatting.)",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:answers_disagree"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-106",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 4.77,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was not present or did not contain the expected text, suggesting the application did not display the expected success message.",
+    "next_step": "Check the application's actual response when adding an item to the cart to see why the success message is missing.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-107",
+    "fault": "cart_count_never_updates",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 3.25,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed"
+    ],
+    "reason": "The model gave two different answers: product_bug (The test expected the cart count to be '1', but the actual text received was '0', suggesting a potential issue with how the cart state is being updated in the application.) and test_bug (The test expected the cart count to be '1', but the actual value received was '0', indicating an issue with how the cart was updated.)",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:answers_disagree"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-108",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 3.77,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "- Expected - 0",
+      "+ Received + 1"
+    ],
+    "reason": "The test expected an 'email' field in the checkout response, but the actual response only contained 'orderNumber' and 'totalCents', suggesting a product bug in the API response structure.",
+    "next_step": "Check the API implementation to ensure it returns the expected fields for a successful checkout response.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-109",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 3.91,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "- generic [active] [ref=e1]: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the network request to fetch the product failed with a 503 error, and the page content indicates scheduled maintenance, which prevents the expected action from completing.",
+    "next_step": "Check the server status or maintenance schedule for the service being tested.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-110",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 3.3,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    ],
+    "reason": "The test failed because the element to click was not found within the timeout period, and the network logs indicate a rate-limiting error (HTTP 429).",
+    "next_step": "Check the application's rate limiting configuration or ensure the test is not hammering the API too frequently.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-111",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 4.15,
+    "category": "product_bug",
+    "evidence": [
+      "- button \"Add to cart\" [disabled] [ref=e11]",
+      "- status [ref=e12]: Out of stock"
+    ],
+    "reason": "The test failed because the 'Add to cart' button was disabled and the product was out of stock, which prevented the click action from succeeding.",
+    "next_step": "Check the product data or the application logic to see why the button is disabled for an out-of-stock item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-112",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 5.34,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "button \"Add to cart\" [ref=e11] [cursor=pointer]"
+    ],
+    "reason": "The test failed because the click action timed out, suggesting the element was not available or visible when the test tried to click it. The page log shows the 'Add to cart' button exists, but the automation failed to interact with it within the timeout period.",
+    "next_step": "Verify the element locator or add appropriate waiting conditions to ensure the button is fully ready before clicking.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-113",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "unsure",
+    "seconds": 2.51,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "The model's answer was not used, because this quote is not in the logs: \"POST /api/cart/items returned 201: {\"items\":[\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":3,\"lineTotalCents\":3750}],\"itemCount\":3,\"totalCents\":3750}\"",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:quote_not_found"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-114",
+    "fault": "shopper_session_is_forgotten",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 3.74,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('button', { name: 'Remove Trail Mug' })",
+      "Error: element(s) not found"
+    ],
+    "reason": "The test failed because the expected button to remove the item was not visible on the cart page, suggesting a potential product bug where the element is missing or the locator is incorrect.",
+    "next_step": "Check the actual rendered HTML of the cart page to verify the presence and correct text of the removal button.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-115",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 3.83,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toContainText(expected) failed",
+      "Received string: \"Order 1005 confirmed. Total: $68.00\"",
+      "- status: \"Order 1005 confirmed. Total: $68.00\""
+    ],
+    "reason": "The test expected the text \"Total: 68.00 USD\" but the actual text received was \"Total: $68.00\", indicating a mismatch in currency formatting.",
+    "next_step": "Check the actual text displayed on the confirmation page to see if the currency format is indeed different from the test expectation.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-116",
+    "fault": "product_links_open_wrong_item",
+    "label": "product_bug",
+    "outcome": "correct",
+    "seconds": 3.57,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"Trail Mug\"",
+      "- heading \"Trail Mug\" [level=1]"
+    ],
+    "reason": "The test expected the heading to be \"Camp Lantern\" but the application displayed \"Trail Mug\", indicating a product data mismatch.",
+    "next_step": "Verify the product data being loaded for the specific test case.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-117",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 3.58,
+    "category": "environment",
+    "evidence": [
+      "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://127.0.0.1:4315/product/trail-mug",
+      "GET https://127.0.0.1:4315/product/trail-mug failed: net::ERR_SSL_PROTOCOL_ERROR"
+    ],
+    "reason": "The test failed due to an SSL protocol error during navigation, which suggests an issue with the local server setup rather than the application's logic.",
+    "next_step": "Check the status and configuration of the local server running at https://127.0.0.1:4315.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-118",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 4.34,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Trail Mug\"",
+      "Received: \"Product\""
+    ],
+    "reason": "The test expected the main heading on the product page to be \"Trail Mug\", but the page actually displayed \"Product\". This suggests a product data mismatch or a display issue on the product page.",
+    "next_step": "Verify the data being passed to the test or check the actual content of the product page.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-119",
+    "fault": "expects_another_money_format",
+    "label": "test_bug",
+    "outcome": "correct",
+    "seconds": 3.43,
+    "category": "test_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Received: \"$46.50\"",
+      "- text: $46.50"
+    ],
+    "reason": "The test expected the total to be \"46.50 USD\" but the actual text received was \"$46.50\", indicating a mismatch in the expected format.",
+    "next_step": "Check the actual text displayed on the cart page to confirm the expected format.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-120",
+    "fault": "too_many_requests",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 3.51,
+    "category": "environment",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    ],
+    "reason": "The test failed because the click action timed out, and the network logs indicate a rate-limiting error (HTTP 429) from the server.",
+    "next_step": "Check the server configuration or rate limits to ensure the test environment is not being rate-limited.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-121",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "unsure",
+    "seconds": 2.57,
+    "category": "unsure",
+    "evidence": [
+      "Error: expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "The model gave two different answers: environment (The test expected a 201 status code for adding an item, but the API returned a 503 error indicating scheduled maintenance.) and product_bug (The test expected a successful creation response (201) but received a 503 error indicating scheduled maintenance.)",
+    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
+    "decided_by": "fallback:answers_disagree"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-122",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 4.0,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Locator: getByRole('link', { name: 'Trail Mug' })",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "reason": "The test failed because the expected element was not visible, which might be due to a server issue preventing the page from loading correctly.",
+    "next_step": "Check the server status or network configuration to ensure the application is accessible.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-123",
+    "fault": "site_under_maintenance",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 3.47,
+    "category": "environment",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "element(s) not found",
+      "- text: We are doing scheduled maintenance. Please come back soon."
+    ],
+    "reason": "The test failed because the expected heading text was not found, and the page content indicates a maintenance message is displayed instead of the product page.",
+    "next_step": "Check the server status or the application's deployment environment for service unavailability.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-124",
+    "fault": "checks_too_strictly",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 3.69,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(received).toEqual(expected) // deep equality",
+      "Expected - 0",
+      "+ Received + 8"
+    ],
+    "reason": "The test expected 'itemCount' to be 1, but the received response showed 'itemCount' as 1, yet the assertion failed because the received object structure did not match the expected structure for 'itemCount' or the comparison logic is flawed.",
+    "next_step": "Check the actual API response structure against the test expectation for 'itemCount'.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-125",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 4.59,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "element is visible, enabled and stable"
+    ],
+    "reason": "The test failed because the 'Add to cart' button could not be clicked within the timeout period, suggesting an issue with element visibility or stability on the page.",
+    "next_step": "Check if the 'Add to cart' button is present, visible, and enabled on the cart page, or increase the timeout.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-126",
+    "fault": "wrong_protocol",
+    "label": "environment",
+    "outcome": "correct",
+    "seconds": 4.43,
+    "category": "environment",
+    "evidence": [
+      "Error: apiRequestContext.fetch: write EPROTO 802817E1967F0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../deps/openssl/openssl/ssl/record/methods/tlsany_meth.c:78:"
+    ],
+    "reason": "The error indicates an SSL/TLS protocol version mismatch during the HTTP request, which is likely an environment issue rather than a product bug or a test logic error.",
+    "next_step": "Check the configuration of the service running at https://127.0.0.1:4315 for SSL/TLS compatibility.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-127",
+    "fault": "firewall_blocks_scripts",
+    "label": "environment",
+    "outcome": "wrong",
+    "seconds": 5.02,
+    "category": "product_bug",
+    "evidence": [
+      "Error: expect(locator).toHaveText(expected) failed",
+      "Expected: \"Added to cart\"",
+      "Received: \"\""
+    ],
+    "reason": "The test failed because the element with the role 'status' was found, but its text content was an empty string instead of the expected 'Added to cart'. This suggests a potential issue with how the application displays the success message.",
+    "next_step": "Check the application's code to see why the status message is not being set correctly after adding an item.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-128",
+    "fault": "uses_an_unsuitable_product",
+    "label": "test_bug",
+    "outcome": "wrong",
+    "seconds": 3.56,
+    "category": "product_bug",
+    "evidence": [
+      "POST /api/cart/items returned 409: {\"error\":\"Product is out of stock\"}",
+      "GET /api/cart returned 200: {\"items\":[],\"itemCount\":0,\"totalCents\":0}",
+      "expect(received).toBe(expected) // Object.is equality"
+    ],
+    "reason": "The API returned an error indicating the product is out of stock, which caused the received total to be 0 instead of the expected value based on the test's assumption.",
+    "next_step": "Check the product availability status in the database or the API logic for the specific product being tested.",
+    "decided_by": "llm"
+  },
+  {
+    "approach": "Second opinion",
+    "case": "case-129",
+    "fault": "message_box_covers_page",
+    "label": "product_bug",
+    "outcome": "wrong",
+    "seconds": 4.94,
+    "category": "test_bug",
+    "evidence": [
+      "TimeoutError: locator.click: Timeout 4000ms exceeded.",
+      "waiting for getByRole('button', { name: 'Add to cart' })",
+      "element is visible, enabled and stable"
+    ],
+    "reason": "The test failed because the 'Add to cart' button could not be clicked within the timeout period, suggesting an issue with the element's visibility or stability.",
+    "next_step": "Verify the element locator or the timing mechanism, perhaps by adding an explicit wait or checking if the button is present on the page.",
+    "decided_by": "llm"
+  }
+]
