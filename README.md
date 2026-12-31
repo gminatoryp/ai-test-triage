@@ -1,58 +1,155 @@
 # ai-test-triage
 
-Reads failed Playwright tests, suggests the likely cause and shows the evidence.
+When a Playwright test fails, this tool shows the evidence and suggests the likely cause: a product bug, a broken test or an environment problem. If the evidence is not clear, it says `unsure`.
 
-**Status:** phases 1 to 5 of 6 are built: the demo store with deliberate faults, the triage command, a dataset of 129 real failures, a local model step with measured results, and a GitHub Actions workflow. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+It is free, needs no API key and never changes code or test results.
 
-## Run it
+## The problem
 
-You need Node.js 22.18 or later and Python 3.11 or later.
+A failed test does not say what is wrong. The product may be broken, the test may be out of date, or a server may be down. Someone has to read the logs and decide, and calling a real bug "just a broken test" can let it ship.
 
-```bash
-npm install
-npx playwright install chromium
-npm test                # all tests should pass
-npm run store           # open http://localhost:4300
+I built this to answer two questions: how much of that sorting can be automated safely, and does an AI model help?
+
+## What I found
+
+- **Simple rules are safe but narrow.** They have not given a wrong answer on this project's data, and they say `unsure` about anything unfamiliar.
+- **A free local AI model did not help enough to trust.** On new kinds of failure it was wrong 34% of the time in round 1 and 46% in round 2, so it is off by default.
+- **The practice score was misleading.** Round 2 was wrong 3% of the time on practice cases and 46% on unseen ones. Without a held-back test set, I would have shipped it.
+
+[Full results](#results) are below.
+
+## See it work
+
+On [this demo pull request](https://github.com/gminatoryp/ai-test-triage/pull/1), a deliberate search bug failed the build and the tool commented with the evidence. A fix then passed, and the same comment was updated.
+
+When a rule recognises the failure, the output looks like this:
+
+```text
+PRODUCT BUG  ui/checkout.spec.ts > Checkout page > order reaches the admin list
+  Evidence:  POST http://127.0.0.1:4313/api/checkout returned 500
+  Reason:    The server answered a request with an internal error (500).
+  Next step: Find this request in the server logs and fix the error behind it.
 ```
 
-Install the triage command:
+## How it works
+
+```mermaid
+flowchart TD
+    A[Playwright report] --> B[Collect logs from failed tests]
+    B --> C[Remove secrets and shorten]
+    C --> D{Does a rule match?}
+    D -- yes --> G[Cause and evidence]
+    D -- no --> E{Model turned on?}
+    E -- no --> U[unsure and evidence]
+    E -- yes --> F[Ask the local model]
+    F --> H{Valid answer with real quotes?}
+    H -- yes --> G
+    H -- no --> U
+    G --> R[Summary, JSON, fix brief or PR comment]
+    U --> R
+```
+
+The code is about 1,000 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
+
+## Try it
+
+You need Node.js 22.18 or later and Python 3.11 or later. On Windows, use WSL.
+
+**1. Install**
 
 ```bash
+git clone https://github.com/gminatoryp/ai-test-triage.git
+cd ai-test-triage
+npm ci
+npx playwright install chromium
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Break the store on purpose, then ask why the tests failed:
+**2. Run the tests.** All of them should pass.
+
+```bash
+npm test
+pytest
+```
+
+**3. Break the store and ask why the tests failed**
 
 ```bash
 python evals/run_fault.py checkout_returns_server_error
 triage evals/.work/results/checkout_returns_server_error.json --fix-brief fix-brief.md
 ```
 
-This prints a summary and saves `triage.json`. The fix brief is a file you can give to a developer or a coding assistant. The tool itself never changes code or test results.
+This prints a summary and saves `triage.json`. The fix brief is a file to give to a developer or a coding assistant.
 
-After a fix, run the whole suite again and check that the fix worked:
-
-```bash
-triage-check before.json after.json
-```
-
-It confirms a fix only if every failed test now passes and nothing else broke. A test that was skipped, deleted or marked as expected to fail does not count. It cannot tell whether a test was made easier to pass, so review any change to test files.
-
-Run the unit tests:
+**4. Check a fix.** This compares the broken run with a healthy one.
 
 ```bash
-pytest
+python evals/run_fault.py none
+triage-check evals/.work/results/checkout_returns_server_error.json evals/.work/results/none.json
 ```
 
-Score the rules on the development cases:
+It confirms a fix only if every failed test now passes and nothing else broke. Skipped or deleted tests do not count.
+
+To see the demo store, run `npm run store` and open http://localhost:4300.
+
+## Results
+
+I made 40 deliberate faults in a small demo store, its tests and its environment, then captured 129 real test failures from them. I reviewed every label. Each round was scored once on kinds of fault that were not used to build that round's version.
+
+| Unseen failures | Rules only | Rules + gemma4:e2b |
+|---|---|---|
+| Round 1: correct / unsure / wrong | 0 / 29 / 0 | 16 / 3 / 10 |
+| Round 2: correct / unsure / wrong | 0 / 39 / 0 | 16 / 5 / 18 |
+| Product bugs given another label | 0 of 25 | 4 of 25 |
+
+On the 90 practice cases, the rules answered 43 and got all of them right. They were written from those cases, so that shows they are careful, not that they generalise.
+
+Round 2 added more evidence and a second opinion from the same model. It missed all three targets I set beforehand. The model often described a failure well and then blamed the wrong thing.
+
+[The results log](evals/results/README.md) covers what was tried, including what failed. The [fault list](evals/faults.py) and [label review sheet](evals/review.md) are also here.
+
+## Decisions and tradeoffs
+
+| Decision | Why | Cost |
+|---|---|---|
+| Rules run first | Free, fast and easy to explain | Each rule covers only a known problem |
+| `unsure` is a normal answer | A wrong answer costs more than no answer | People still read many failures |
+| The model is off by default | It was wrong too often on new failures | No suggested cause for unfamiliar failures |
+| Every model quote must exist in the logs | Stops invented evidence | A real quote can still support a wrong conclusion |
+| Flaky tests are found from retries, not by the model | A retry result is a fact | Rare flakiness can be missed |
+| The tool only advises | A build must not pass because of a guess | A person makes the fix |
+
+## Safety
+
+- **Secrets:** cookies, tokens, sign-in headers and form values are removed before anything is saved or sent to a model. This matches known patterns, so check the output before sharing it.
+- **Untrusted text:** logs can contain planted instructions. The model has no tools and cannot write anything. In tests it never obeyed a planted order, but added text sometimes changed its answer.
+- **Pull requests from forks:** they get no secrets and a read-only token. Results go to the job summary instead of a comment.
+
+## Limits
+
+- The failures are real, but they come from faults I made in a small demo store, not from a production system.
+- I wrote both the faults and the rules, which may flatter the rules.
+- Some causes cannot be told apart from logs. An outdated test and an unwanted product change can look the same.
+- Only one small model was tested on unseen failures. A larger one may do better.
+- The fork path of the workflow has not been tried with a real fork.
+
+## Use it on your own project
+
+Run your Playwright tests with a JSON report, then triage it:
 
 ```bash
-python evals/score.py
+PLAYWRIGHT_JSON_OUTPUT_NAME=results.json npx playwright test --reporter=list,json
+triage results.json --fix-brief fix-brief.md
 ```
 
-## Add a free local model (optional)
+For better evidence, copy the idea in [`tests/support/fixtures.ts`](tests/support/fixtures.ts). It records console errors and failed requests, which Playwright's report leaves out.
+
+For comments on pull requests, start from [the workflow](.github/workflows/tests.yml).
+
+<details>
+<summary><strong>Try the local model</strong></summary>
 
 Install [Ollama](https://ollama.com/download), then:
 
@@ -61,59 +158,18 @@ ollama pull gemma4:e2b
 triage results.json --model gemma4:e2b
 ```
 
-The model sees only the failures the rules leave unsure. It runs on your computer, so there is no API cost and your logs stay there.
+It sees only what the rules leave unsure. It runs on your computer, so it is free and your logs stay there. Treat its answer as a hint.
 
-Compare rules alone with each way of asking the model, and test it against planted instructions:
+To repeat the practice scores and the planted-instruction check:
 
 ```bash
-python evals/score.py --model gemma4:e2b --runs 3
+python evals/score.py --model gemma4:e2b
 python evals/injection_check.py --model gemma4:e2b
 ```
 
-## Results
+</details>
 
-**The rules are cautious and the free local model is not reliable.** It was tested twice, each time
-once only, on kinds of failure that were never used to build the tool.
+## More
 
-| Unseen failures | Rules only | Rules + gemma4:e2b |
-|---|---|---|
-| Round 1: correct / unsure / wrong | 0 / 29 / 0 | 16 / 3 / 10 |
-| Round 2: correct / unsure / wrong | 0 / 39 / 0 | 16 / 5 / 18 |
-| Product bugs given another label, both rounds | 0 of 25 | 4 of 25 |
-
-- **The rules settle familiar problems.** They answered 43 of 90 development failures, all correctly,
-  though they were written from those failures. On anything new they said `unsure`.
-- **The model is wrong too often on new problems**, so it is off unless you ask for it. Treat its
-  answer as a hint. Its description of what happened is more useful than the cause it names.
-- **Development scores were misleading.** Round 2 scored 72 of 90 on development cases and 16 of 39
-  on new ones. Without a held-back set, this would have looked like a success.
-
-What was tried, including what failed, is in [evals/results](evals/results/README.md).
-
-## Dataset
-
-129 failures from real test runs, made by 40 deliberate faults. The 90 from round 1 are for development. The 39 from round 2 were held back for its final test.
-
-- [Fault catalog](evals/faults.py) and [how many tests each fault breaks](evals/fault-check.md)
-- [Label review sheet](evals/review.md)
-- [Rules-only score on the development set](evals/results/rules-development.md)
-
-## On pull requests
-
-[The workflow](.github/workflows/tests.yml) runs the tests, then writes one comment with the
-evidence for each failure and the likely cause if a rule recognises it. New commits update the
-same comment. It uses rules only, so it needs no API key.
-
-- A failing test still fails the build. The triage job only advises.
-- Forks get no secrets and a read-only token. Their results go to the job summary instead.
-
-## Use it on another project
-
-Run that project's Playwright tests with a JSON report, then triage it:
-
-```bash
-PLAYWRIGHT_JSON_OUTPUT_NAME=results.json npx playwright test --reporter=list,json
-triage results.json --fix-brief fix-brief.md
-```
-
-Reports include console and network errors only if the project uses a fixture like [tests/support/fixtures.ts](tests/support/fixtures.ts). Secrets are removed where they can be recognised, but check the output before sharing it.
+- [Design and build plan](docs/design.md)
+- **Next:** run it on two of my own apps, then try drafting fixes that `triage-check` must confirm before a person reviews them.
