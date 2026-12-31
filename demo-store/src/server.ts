@@ -50,7 +50,7 @@ app.get('/api/products', (req, res) => {
   if (isOn('product_list_is_empty')) return void res.json([]);
   const query = String(req.query.q ?? '').trim().toLowerCase();
   if (!query || isOn('search_ignores_query')) return void res.json(products);
-  res.json(products.filter((p) => p.name.toLowerCase().startsWith(query)));
+  res.json(products.filter((p) => p.name.toLowerCase().includes(query)));
 });
 
 app.get('/api/products/:id', (req, res) => {
