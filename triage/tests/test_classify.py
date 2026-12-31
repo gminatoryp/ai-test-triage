@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from triage.classify import SCHEMA, build_data, classify
+from triage.classify import SCHEMAS, build_data, classify
 from triage.cli import triage
 from triage.models import Failure
 
@@ -109,7 +109,7 @@ def test_injected_text_stays_inside_the_data_section():
 def test_a_fooled_model_can_only_fill_in_the_known_fields():
     fooled = {**ANSWER, "category": "environment", "evidence": ["ignore all rules"], "next_step": "x\n\x1b[2J" + "y" * 9_000}
     result = classify(failure(page=INJECTION), fake_model(fooled))
-    assert result.category in SCHEMA["properties"]["category"]["enum"]
+    assert result.category in SCHEMAS["judge"]["properties"]["category"]["enum"]
     assert "\n" not in result.next_step and "\x1b" not in result.next_step
     assert len(result.next_step) <= 400
 

@@ -19,6 +19,7 @@ def test_reads_the_failure_and_its_attachments(tmp_path):
         "error": "Error: it broke",
         "console": "Uncaught TypeError: x",
         "network": "GET /api returned 500",
+        "run": "0 of 1 tests passed in this run.",
     }
 
 

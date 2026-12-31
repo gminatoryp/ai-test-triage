@@ -16,7 +16,7 @@ class Failure:
     line: int
     failed_at: str  # where the error was thrown, as "file:line"
     attempts: list[str]  # status of each attempt, such as ["failed", "passed"]
-    # Log text by source: error, console, network, api, page, diff
+    # Log text by source: error, console, network, api, page, run, diff
     logs: dict[str, str] = field(default_factory=dict)
 
     @property

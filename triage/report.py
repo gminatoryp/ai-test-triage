@@ -80,6 +80,7 @@ LOG_TITLES = {
     "network": "Failed requests",
     "api": "API calls",
     "page": "Page content",
+    "run": "The rest of the test run",
     "diff": "Recent code changes",
 }
 

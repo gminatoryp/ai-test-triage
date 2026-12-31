@@ -41,6 +41,12 @@ RULES = [
         "Check the network, proxy and server logs. If the server itself crashed, treat this as a product bug.",
     ),
     Rule(
+        "bad_gateway", ENVIRONMENT, ("network", "api"),
+        r"returned 502\b",
+        "A gateway answered, but it could not reach the application behind it (502).",
+        "Check that the application is running and that the gateway points at it.",
+    ),
+    Rule(
         "ambiguous_locator", TEST_BUG, ("error",),
         r"strict mode violation",
         "The test's locator matches more than one element, so Playwright does not know which one to use.",

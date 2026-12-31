@@ -9,6 +9,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 
+from .facts import TestRun, parse_requests, run_facts
 from .models import Failure
 
 # Attachments we read, and the log each one becomes. The first three come from tests/support/fixtures.ts.
@@ -29,12 +30,14 @@ def read_report(report_path: Path, diff: str = "") -> list[Failure]:
     try:
         report = json.loads(report_path.read_text(encoding="utf-8"))
         root = report["config"]["rootDir"]
-        failures = [
-            build_failure(names, spec, test, root, report_path)
-            for suite in report["suites"]
-            for names, spec, test in walk(suite, [])
-            if test["status"] in ("unexpected", "flaky")
-        ]
+        tests = [found for suite in report["suites"] for found in walk(suite, []) if found[2]["status"] != "skipped"]
+        runs = [read_run(test, report_path) for _, _, test in tests]
+        failures = []
+        for (names, spec, test), this_run in zip(tests, runs):
+            if test["status"] in ("unexpected", "flaky"):
+                failure = build_failure(names, spec, test, root, report_path)
+                failure.logs["run"] = run_facts(this_run, runs)
+                failures.append(failure)
         # Errors outside any test, such as a broken config or a server that did not start.
         for error in report.get("errors", []):
             failures.append(Failure("Whole test run", "", 0, "", ["failed"], {"error": error.get("message", "")}))
@@ -77,6 +80,17 @@ def build_failure(names: list[str], spec: dict, test: dict, root: str, report_pa
         failed_at=f"{location['file'].removeprefix(root).lstrip('/')}:{location['line']}" if location else "",
         attempts=[result["status"] for result in results],
         logs={name: text for name, text in logs.items() if text},
+    )
+
+
+def read_run(test: dict, report_path: Path) -> TestRun:
+    """What this test requested, and the error from each attempt."""
+    attachments = [a for result in test["results"] for a in result.get("attachments", []) if a["name"] == "requests"]
+    errors = [result["errors"][0].get("message", "") for result in test["results"] if result.get("errors")]
+    return TestRun(
+        passed=test["status"] == "expected",
+        requests=[request for a in attachments for request in parse_requests(attachment_text(a, report_path))],
+        errors=errors,
     )
 
 
