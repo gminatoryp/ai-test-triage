@@ -56,7 +56,7 @@ def to_json(triaged: Triaged) -> str:
 COMMENT_MARKER = "<!-- ai-test-triage -->"  # the workflow finds its own comment by this
 MAX_IN_COMMENT = 20  # GitHub rejects comments over 65,536 characters
 MAX_LINE = 160
-MAX_ERROR_LINES = 10
+MAX_ERROR_LINES = 14
 
 
 def comment(triaged: Triaged) -> str:
@@ -71,19 +71,14 @@ def comment(triaged: Triaged) -> str:
     for failure, result in triaged[:MAX_IN_COMMENT]:
         flaky = ", flaky: passed on a retry" if failure.flaky else ""
         error = [line[:MAX_LINE] for line in failure.logs.get("error", "").strip().splitlines()[:MAX_ERROR_LINES]]
-        lines += [
-            f"### {TITLES[result.category]}{flaky}",
-            f"`{one_line(failure.test)[:MAX_LINE]}`",
-            "",
-            fenced("\n".join(quote[:MAX_LINE] for quote in result.evidence)),
-            f"{result.reason} **Next:** {result.next_step}",
-            "",
-            "<details><summary>Error</summary>",
-            "",
-            fenced("\n".join(error)),
-            "</details>",
-            "",
-        ]
+        error_block = fenced("\n".join(error))
+        advice = f"{result.reason} **Next:** {result.next_step}"
+        lines += [f"### {TITLES[result.category]}{flaky}", f"`{one_line(failure.test)[:MAX_LINE]}`", ""]
+        if result.category == UNSURE:
+            lines += [error_block, advice, ""]  # the error is all we have, so show it in full view
+        else:
+            evidence = fenced("\n".join(quote[:MAX_LINE] for quote in result.evidence))
+            lines += [evidence, advice, "", "<details><summary>Error</summary>", "", error_block, "</details>", ""]
     if len(triaged) > MAX_IN_COMMENT:
         lines += [f"{len(triaged) - MAX_IN_COMMENT} more are in the job's `triage.json`.", ""]
     lines.append("These are suggestions. Check the evidence before acting on them. This does not change the test result.")

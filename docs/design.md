@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phases 1 to 5 are built. The workflow has been rehearsed locally but has not yet run on a real pull request. `gemma4:e2b` was chosen on the development cases, then the final set was scored once: 16 of 29 correct. The author reviewed and approved those 90 labels on 2026-12-31. A second round tried to improve the diagnosis and failed: 16 of 39 correct on new failures (see `evals/results/README.md`). Rules only stays the default. The author approved its 39 new labels on 2026-12-31, before the final set was scored.
+Status: approved. Phases 1 to 5 are built. The workflow was tried on [a demo pull request](https://github.com/gminatoryp/ai-test-triage/pull/1): a bug failed the build and got a comment, then a fix passed and updated the same comment. The fork path has not been tried with a real fork. `gemma4:e2b` was chosen on the development cases, then the final set was scored once: 16 of 29 correct. The author reviewed and approved those 90 labels on 2026-12-31. A second round tried to improve the diagnosis and failed: 16 of 39 correct on new failures (see `evals/results/README.md`). Rules only stays the default. The author approved its 39 new labels on 2026-12-31, before the final set was scored.
 
 ## 1. Purpose
 

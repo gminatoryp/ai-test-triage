@@ -18,6 +18,12 @@ def test_shows_the_cause_and_evidence():
     assert "POST /api returned 500" in text
 
 
+def test_an_unsure_failure_shows_its_error_openly():
+    text = comment(triaged(error="Error: not equal\nExpected: 1\nReceived: 2"))
+    assert "Received: 2" in text
+    assert "<details>" not in text
+
+
 def test_no_failures():
     assert "No failed tests" in comment([])
 
@@ -31,6 +37,8 @@ def test_log_text_cannot_escape_its_code_block():
 
 
 def test_stays_under_the_github_limit():
-    text = comment(triaged(count=200, test="t" * 5000, error="\n".join(["é" * 5000] * 50)))
-    assert len(text) < 65_000
+    error = "\n".join(["é" * 5000] * 50)
+    for logs in ({}, {"network": "POST /" + "a" * 5000 + " returned 500"}):
+        text = comment(triaged(count=200, test="t" * 5000, error=error, **logs))
+        assert len(text) < 65_000
     assert "180 more are in" in text
