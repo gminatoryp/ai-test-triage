@@ -1,0 +1,14 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > product page",
+  "file": "a11y/pages.spec.ts",
+  "line": 21,
+  "failed_at": "a11y/pages.spec.ts:22",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: page.goto: Timeout 5000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:4313/product/trail-mug\", waiting until \"load\"\n\n\n  20 |\n  21 |   test('product page', async ({ page }) => {\n> 22 |     await page.goto(`/product/${mug.id}`);\n     |                ^\n  23 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText(mug.name);\n  24 |     await expectNoViolations(page);\n  25 |   });\n    at /home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:22:16",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Product\" [level=1] [ref=e8]\n    - paragraph\n    - paragraph\n    - button \"Add to cart\" [ref=e9]\n    - status"
+  }
+}

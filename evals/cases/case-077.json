@@ -1,0 +1,14 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > new order appears in the order list",
+  "file": "api/checkout.spec.ts",
+  "line": 25,
+  "failed_at": "api/checkout.spec.ts:29",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(response).toBeOK() failed\n\n\nCall log:\n→ GET http://127.0.0.1:4315/api/orders\n  user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24\n  accept: */*\n  accept-encoding: gzip,deflate,br\n  cookie: [REMOVED]\n← 401 Unauthorized\n  content-type: application/json; charset=utf-8\n  etag: W/\"2b-fYqnvouuKZWbQVlHvepBu8iMKgU\"\n  date: Thu, 31 Dec 2026 17:08:44 GMT\n  content-length: 43\n\nResponse text:\n{\"error\":\"A valid admin token is required\"}\n\n  27 |     const order = await (await api.post('/api/checkout', customer)).json();\n  28 |     const response = await api.get('/api/orders');\n> 29 |     await expect(response).toBeOK();\n     |                            ^\n  30 |     expect(await response.json()).toContainEqual(order);\n  31 |   });\n  32 |\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/checkout.spec.ts:29:28",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\nPOST /api/checkout returned 201: {\"orderNumber\":1002,\"email\":\"[REMOVED]\",\"totalCents\":1250}\nGET /api/orders returned 401: {\"error\":\"A valid admin token is required\"}"
+  }
+}

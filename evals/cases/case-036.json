@@ -1,0 +1,15 @@
+{
+  "test": "ui/checkout.spec.ts > Checkout page > completes an order",
+  "file": "ui/checkout.spec.ts",
+  "line": 6,
+  "failed_at": "ui/checkout.spec.ts:10",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('status')\nExpected pattern: /Order \\d+ confirmed/\nReceived string:  \"\"\nTimeout: 3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <div id=\"message\" role=\"status\"></div>\n       - unexpected value \"\"\n\n\n   8 |     await store.addToCart(mug.id);\n   9 |     await store.placeOrder();\n> 10 |     await expect(store.message).toHaveText(/Order \\d+ confirmed/);\n     |                                 ^\n  11 |   });\n  12 |\n  13 |   test('confirmation shows the total', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/checkout.spec.ts:10:33",
+    "console": "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')\nUncaught TypeError: Cannot read properties of null (reading 'addEventListener')",
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (1)\":\n      - /url: /cart\n- main:\n  - heading \"Checkout\" [level=1]\n  - text: Name\n  - textbox \"Name\"\n  - text: Email\n  - textbox \"Email\"\n  - text: ZIP code\n  - textbox \"ZIP code\"\n  - button \"Place order\"\n  - status"
+  }
+}

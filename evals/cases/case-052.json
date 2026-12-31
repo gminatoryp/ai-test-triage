@@ -1,0 +1,14 @@
+{
+  "test": "api/cart.spec.ts > Cart API > adds an item",
+  "file": "api/cart.spec.ts",
+  "line": 5,
+  "failed_at": "api/cart.spec.ts:8",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toMatchObject(expected)\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"itemCount\": 1,\n-   \"totalCents\": 1150,\n+   \"totalCents\": 1250,\n  }\n\n   6 |     const response = await api.post('/api/cart/items', { productId: mug.id, quantity: 1 });\n   7 |     expect(response.status()).toBe(201);\n>  8 |     expect(await response.json()).toMatchObject({ itemCount: 1, totalCents: mug.priceCents });\n     |                                   ^\n   9 |   });\n  10 |\n  11 |   test('total uses the quantity', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/cart.spec.ts:8:35",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}"
+  }
+}

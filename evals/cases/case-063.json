@@ -1,0 +1,14 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > rejects a missing email",
+  "file": "api/checkout.spec.ts",
+  "line": 18,
+  "failed_at": "api/checkout.spec.ts:22",
+  "attempts": [
+    "failed",
+    "passed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toHaveProperty(path)\n\nMatcher error: received value must not be null nor undefined\n\nReceived has value: undefined\n\n  20 |     const response = await api.post('/api/checkout', { ...customer, email: '' });\n  21 |     expect(response.status()).toBe(400);\n> 22 |     expect((await response.json()).errors).toHaveProperty('email');\n     |                                            ^\n  23 |   });\n  24 |\n  25 |   test('new order appears in the order list', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:22:44",
+    "api": "POST /api/cart/items returned 500: {\"error\":\"Could not update cart\"}\nPOST /api/checkout returned 400: {\"error\":\"Your cart is empty\"}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "ui/checkout.spec.ts > Checkout page > order reaches the admin list",
+  "file": "ui/checkout.spec.ts",
+  "line": 36,
+  "failed_at": "ui/checkout.spec.ts:41",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('status')\nExpected substring: \"Order 1001 confirmed\"\nReceived string:    \"Order 1006 confirmed. Total: $12.50\"\nTimeout: 3000ms\n\nCall log:\n  - Expect \"toContainText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <div id=\"message\" role=\"status\">Order 1006 confirmed. Total: $12.50</div>\n       - unexpected value \"Order 1006 confirmed. Total: $12.50\"\n\n\n  39 |     await store.addToCart(mug.id);\n  40 |     await store.placeOrder({ ...customer, email });\n> 41 |     await expect(store.message).toContainText('Order 1001 confirmed');\n     |                                 ^\n  42 |\n  43 |     const response = await api.get('/api/orders', adminHeaders);\n  44 |     await expect(response).toBeOK();\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/checkout.spec.ts:41:33",
+    "page": "- status: \"Order 1006 confirmed. Total: $12.50\""
+  }
+}

@@ -2,7 +2,7 @@
 
 Reads failed Playwright tests, suggests the likely cause and shows the evidence.
 
-**Status:** phases 1 and 2 of 6 are built: the demo store with deliberate faults, and the triage command using rules only. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
+**Status:** phases 1 to 3 of 6 are built: the demo store with deliberate faults, the triage command using rules only, and a dataset of 90 real failures. It is free to run and needs no API key. See the [design and build plan](docs/design.md).
 
 ## Run it
 
@@ -38,4 +38,27 @@ Run the unit tests:
 pytest
 ```
 
-All faults are listed in [evals/faults.py](evals/faults.py). [evals/fault-check.md](evals/fault-check.md) shows how many tests each one breaks, and [evals/phase2-check.md](evals/phase2-check.md) shows the rules on 20 real failures.
+Score the rules on the development cases:
+
+```bash
+python evals/score.py
+```
+
+## Dataset
+
+90 failures from real test runs, made by 27 deliberate faults. 61 are for development and 29 are held back for the final test.
+
+- [Fault catalog](evals/faults.py) and [how many tests each fault breaks](evals/fault-check.md)
+- [Label review sheet](evals/review.md)
+- [Rules-only score on the development set](evals/results/rules-development.md)
+
+## Use it on another project
+
+Run that project's Playwright tests with a JSON report, then triage it:
+
+```bash
+PLAYWRIGHT_JSON_OUTPUT_NAME=results.json npx playwright test --reporter=list,json
+triage results.json --fix-brief fix-brief.md
+```
+
+Reports include console and network errors only if the project uses a fixture like [tests/support/fixtures.ts](tests/support/fixtures.ts). Secrets are removed where they can be recognised, but check the output before sharing it.

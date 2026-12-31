@@ -1,0 +1,14 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > creates an order",
+  "file": "api/checkout.spec.ts",
+  "line": 5,
+  "failed_at": "api/checkout.spec.ts:8",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 201\nReceived: 400\n\n   6 |     await api.post('/api/cart/items', { productId: mug.id, quantity: 2 });\n   7 |     const response = await api.post('/api/checkout', customer);\n>  8 |     expect(response.status()).toBe(201);\n     |                               ^\n   9 |     expect(await response.json()).toMatchObject({ email: customer.email, totalCents: mug.priceCents * 2 });\n  10 |   });\n  11 |\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:8:31",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":2,\"lineTotalCents\":2500}],\"itemCount\":2,\"totalCents\":2500}\nPOST /api/checkout returned 400: {\"error\":\"Check the form\",\"errors\":{\"zip\":\"Enter a 5-digit ZIP code\"}}"
+  }
+}

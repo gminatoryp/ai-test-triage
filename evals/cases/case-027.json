@@ -1,0 +1,13 @@
+{
+  "test": "api/cart.spec.ts > Cart API > adds an item",
+  "file": "api/cart.spec.ts",
+  "line": 5,
+  "failed_at": "support/fixtures.ts:47",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: apiRequestContext.fetch: Timeout 4000ms exceeded.\nCall log:\n  - → POST http://127.0.0.1:4313/api/cart/items\n    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n    - content-type: application/json\n    - content-length: 38\n\n\n   at support/fixtures.ts:47\n\n  45 |\n  46 |     async function send(method: string, path: string, options: { data?: unknown; headers?: Record<string, string> } = {}) {\n> 47 |       const response = await request.fetch(path, { method, ...options });\n     |                                      ^\n  48 |       calls.push(`${method} ${path} returned ${response.status()}: ${(await response.text()).slice(0, 500)}`);\n  49 |       return response;\n  50 |     }\n    at send (/home/user/ai-test-triage/evals/.work/run1/tests/support/fixtures.ts:47:38)\n    at Object.post (/home/user/ai-test-triage/evals/.work/run1/tests/support/fixtures.ts:54:29)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/cart.spec.ts:6:32"
+  }
+}

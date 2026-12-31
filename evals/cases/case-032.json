@@ -1,0 +1,14 @@
+{
+  "test": "api/products.spec.ts > Products API > returns all products",
+  "file": "api/products.spec.ts",
+  "line": 5,
+  "failed_at": "api/products.spec.ts:8",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 6\nReceived length: 0\nReceived array:  []\n\n   6 |     const response = await api.get('/api/products');\n   7 |     await expect(response).toBeOK();\n>  8 |     expect(await response.json()).toHaveLength(6);\n     |                                   ^\n   9 |   });\n  10 |\n  11 |   test('filters by search text', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/products.spec.ts:8:35",
+    "api": "GET /api/products returned 200: []"
+  }
+}

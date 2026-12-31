@@ -2,7 +2,6 @@
 
     python evals/run_fault.py cart_total_ignores_quantity
     python evals/run_fault.py none          # healthy run
-    python evals/run_fault.py --check-all   # run everything, write evals/fault-check.md
 """
 
 import argparse
@@ -150,49 +149,26 @@ def failed_tests(report: dict) -> dict[str, str]:
     return {name: names[test["status"]] for name, test in all_tests(report) if test["status"] in names}
 
 
-def check_all() -> bool:
-    """Run every fault, a few at a time, and record how many tests each one breaks."""
-    names = ["none", *FAULTS]
+def run_many(names: list[str]) -> Iterator[tuple[str, dict]]:
+    """Run several faults, a few at a time, and yield (name, report) in the order given."""
     free_slots: Queue[int] = Queue()
     for slot in range(PARALLEL_RUNS):
         free_slots.put(slot)
 
-    def run_in_free_slot(name: str) -> dict[str, str]:
+    def run_in_free_slot(name: str) -> dict:
         slot = free_slots.get()
         try:
-            return failed_tests(run(name, slot))
+            return run(name, slot)
         finally:
             free_slots.put(slot)
 
-    rows, ok = [], True
     with ThreadPoolExecutor(PARALLEL_RUNS) as pool:
-        for name, failures in zip(names, pool.map(run_in_free_slot, names)):
-            flaky = sum(status == "flaky" for status in failures.values())
-            good = not failures if name == "none" else bool(failures)
-            ok = ok and good
-            cause = "healthy" if name == "none" else FAULTS[name].cause
-            rows.append(f"| {name} | {cause} | {len(failures) - flaky} | {flaky} | {'yes' if good else 'NO'} |")
-            print(rows[-1], flush=True)
-    header = [
-        "# Fault check",
-        "",
-        "Written by `python evals/run_fault.py --check-all`. Counts come from real runs.",
-        "",
-        "| Fault | True cause | Failed tests | Flaky tests | As expected |",
-        "|---|---|---|---|---|",
-    ]
-    (ROOT / "evals" / "fault-check.md").write_text("\n".join(header + rows) + "\n")
-    return ok
+        yield from zip(names, pool.map(run_in_free_slot, names))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the tests with one fault switched on")
-    parser.add_argument("fault", nargs="?", choices=["none", *FAULTS])
-    parser.add_argument("--check-all", action="store_true")
+    parser.add_argument("fault", choices=["none", *FAULTS])
     args = parser.parse_args()
-    if args.check_all:
-        raise SystemExit(0 if check_all() else 1)
-    if not args.fault:
-        parser.error("give a fault name or --check-all")
     for test_name, status in failed_tests(run(args.fault)).items():
         print(f"{status:7} {test_name}")

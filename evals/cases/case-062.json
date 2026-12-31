@@ -1,0 +1,14 @@
+{
+  "test": "api/cart.spec.ts > Cart API > rejects an out-of-stock product",
+  "file": "api/cart.spec.ts",
+  "line": 24,
+  "failed_at": "api/cart.spec.ts:26",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 409\nReceived: 201\n\n  24 |   test('rejects an out-of-stock product', async ({ api }) => {\n  25 |     const response = await api.post('/api/cart/items', { productId: outOfStock.id, quantity: 1 });\n> 26 |     expect(response.status()).toBe(409);\n     |                               ^\n  27 |   });\n  28 |\n  29 |   test('rejects a quantity of zero', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/cart.spec.ts:26:31",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-stove\",\"name\":\"Trail Stove\",\"quantity\":1,\"lineTotalCents\":4600}],\"itemCount\":1,\"totalCents\":4600}"
+  }
+}

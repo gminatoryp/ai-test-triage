@@ -1,0 +1,14 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > new order appears in the order list",
+  "file": "api/checkout.spec.ts",
+  "line": 25,
+  "failed_at": "api/checkout.spec.ts:30",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toContainEqual(expected) // deep equality\n\nExpected value: {\"error\": \"Check the form\", \"errors\": {\"zip\": \"Enter a 5-digit ZIP code\"}}\nReceived array: []\n\n  28 |     const response = await api.get('/api/orders', adminHeaders);\n  29 |     await expect(response).toBeOK();\n> 30 |     expect(await response.json()).toContainEqual(order);\n     |                                   ^\n  31 |   });\n  32 |\n  33 |   test('order list needs a token', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/checkout.spec.ts:30:35",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":1,\"lineTotalCents\":1250}],\"itemCount\":1,\"totalCents\":1250}\nPOST /api/checkout returned 400: {\"error\":\"Check the form\",\"errors\":{\"zip\":\"Enter a 5-digit ZIP code\"}}\nGET /api/orders returned 200: []"
+  }
+}

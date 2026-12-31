@@ -1,0 +1,16 @@
+{
+  "test": "ui/checkout.spec.ts > Checkout page > completes an order",
+  "file": "ui/checkout.spec.ts",
+  "line": 6,
+  "failed_at": "ui/checkout.spec.ts:10",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('status')\nExpected pattern: /Order \\d+ confirmed/\nReceived string:  \"Enter a 5-digit ZIP code\"\nTimeout: 3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <div id=\"message\" role=\"status\">Enter a 5-digit ZIP code</div>\n       - unexpected value \"Enter a 5-digit ZIP code\"\n\n\n   8 |     await store.addToCart(mug.id);\n   9 |     await store.placeOrder();\n> 10 |     await expect(store.message).toHaveText(/Order \\d+ confirmed/);\n     |                                 ^\n  11 |   });\n  12 |\n  13 |   test('confirmation shows the total', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/checkout.spec.ts:10:33",
+    "console": "Failed to load resource: the server responded with a status of 400 (Bad Request)\nPOST /api/checkout failed with status 400: Check the form",
+    "network": "POST http://127.0.0.1:4311/api/checkout returned 400",
+    "page": "- status: Enter a 5-digit ZIP code"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "api/cart.spec.ts > Cart API > total uses the quantity",
+  "file": "api/cart.spec.ts",
+  "line": 11,
+  "failed_at": "support/fixtures.ts:47",
+  "attempts": [
+    "failed",
+    "passed"
+  ],
+  "logs": {
+    "error": "Error: apiRequestContext.fetch: socket hang up\nCall log:\n  - → GET http://127.0.0.1:4315/api/cart\n    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.24\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n    - cookie: [REMOVED]\n\n\n   at support/fixtures.ts:47\n\n  45 |\n  46 |     async function send(method: string, path: string, options: { data?: unknown; headers?: Record<string, string> } = {}) {\n> 47 |       const response = await request.fetch(path, { method, ...options });\n     |                                      ^\n  48 |       calls.push(`${method} ${path} returned ${response.status()}: ${(await response.text()).slice(0, 500)}`);\n  49 |       return response;\n  50 |     }\n    at send (/home/user/ai-test-triage/evals/.work/run2/tests/support/fixtures.ts:47:38)\n    at Object.get (/home/user/ai-test-triage/evals/.work/run2/tests/support/fixtures.ts:53:31)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/cart.spec.ts:13:35",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":3,\"lineTotalCents\":3750}],\"itemCount\":3,\"totalCents\":3750}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > removing one item keeps the other",
+  "file": "ui/cart.spec.ts",
+  "line": 37,
+  "failed_at": "ui/cart.spec.ts:43",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('list', { name: 'Cart items' }).getByRole('listitem')\nExpected: 1\nReceived: 2\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('list', { name: 'Cart items' }).getByRole('listitem') with timeout 3000ms\n  - waiting for getByRole('list', { name: 'Cart items' }).getByRole('listitem')\n    10 × locator resolved to 2 elements\n       - unexpected value \"2\"\n\n\n  41 |     await page.goto('/cart');\n  42 |     await page.getByRole('button', { name: `Remove ${mug.name}` }).click();\n> 43 |     await expect(page.getByRole('list', { name: 'Cart items' }).getByRole('listitem')).toHaveCount(1);\n     |                                                                                        ^\n  44 |     await expect(store.cartTotal).toHaveText(lantern.price);\n  45 |   });\n  46 | });\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/cart.spec.ts:43:88",
+    "page": "- generic [active] [ref=f2e1]:\n  - banner [ref=f2e2]:\n    - link \"Fieldnote Supply\" [ref=f2e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=f2e4]:\n      - link \"Products\" [ref=f2e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (2)\" [ref=f2e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=f2e7]:\n    - heading \"Your cart\" [level=1] [ref=f2e8]\n    - status\n    - list \"Cart items\" [ref=f2e9]:\n      - listitem [ref=f2e10]:\n        - generic [ref=f2e11]: \"1 x Trail Mug: $12.50\"\n        - button \"Remove Trail Mug\" [ref=f2e12] [cursor=pointer]\n      - listitem [ref=f2e13]:\n        - generic [ref=f2e14]: \"1 x Camp Lantern: $34.00\"\n        - button \"Remove Camp Lantern\" [ref=f2e15] [cursor=pointer]\n    - paragraph [ref=f2e16]: \"Total: $46.50\"\n    - link \"Go to checkout\" [ref=f2e17] [cursor=pointer]:\n      - /url: /checkout"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > total adds up different products",
+  "file": "ui/cart.spec.ts",
+  "line": 20,
+  "failed_at": "support/store-page.ts:27",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Add to basket' })\n\n\n   at support/store-page.ts:27\n\n  25 |   async addToCart(productId: string) {\n  26 |     await this.page.goto(`/product/${productId}`);\n> 27 |     await this.page.getByRole('button', { name: 'Add to basket' }).click();\n     |                                                                    ^\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n  30 |\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:27:68)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:22:5",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Trail Mug\" [level=1] [ref=e8]\n    - paragraph [ref=e9]: Enamel mug, 350 ml.\n    - paragraph [ref=e10]: $12.50\n    - button \"Add to cart\" [ref=e11] [cursor=pointer]\n    - status"
+  }
+}

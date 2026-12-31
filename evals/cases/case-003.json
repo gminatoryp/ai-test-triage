@@ -1,0 +1,14 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > adding a product updates the cart count",
+  "file": "ui/cart.spec.ts",
+  "line": 6,
+  "failed_at": "ui/cart.spec.ts:9",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"1\"\nReceived: \"0\"\n\n   7 |     const store = new StorePage(page);\n   8 |     await store.addToCart(mug.id);\n>  9 |     expect(await store.cartCount.textContent()).toBe('1');\n     |                                                 ^\n  10 |   });\n  11 |\n  12 |   test('two of the same product doubles the total', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/ui/cart.spec.ts:9:49",
+    "page": "- generic [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Trail Mug\" [level=1] [ref=e8]\n    - paragraph [ref=e9]: Enamel mug, 350 ml.\n    - paragraph [ref=e10]: $12.50\n    - button \"Add to cart\" [active] [ref=e11] [cursor=pointer]\n    - status [ref=e12]: Added to cart"
+  }
+}

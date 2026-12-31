@@ -1,0 +1,14 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > total adds up different products",
+  "file": "ui/cart.spec.ts",
+  "line": 20,
+  "failed_at": "ui/cart.spec.ts:25",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByText(/\\$\\d+/)\nExpected: \"$46.50\"\nError: strict mode violation: getByText(/\\$\\d+/) resolved to 3 elements:\n    1) <span>1 x Trail Mug: $12.50</span> aka getByText('1 x Trail Mug: $')\n    2) <span>1 x Camp Lantern: $34.00</span> aka getByText('x Camp Lantern: $34.00')\n    3) <span data-testid=\"cart-total\">$46.50</span> aka getByTestId('cart-total')\n\nCall log:\n  - Expect \"toHaveText\" getByText(/\\$\\d+/) with timeout 3000ms\n  - waiting for getByText(/\\$\\d+/)\n\n\n  23 |     await store.addToCart(lantern.id);\n  24 |     await page.goto('/cart');\n> 25 |     await expect(store.cartTotal).toHaveText('$46.50');\n     |                                   ^\n  26 |   });\n  27 |\n  28 |   test('removing the only item empties the cart', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/cart.spec.ts:25:35",
+    "page": "- generic [active] [ref=f2e1]:\n  - banner [ref=f2e2]:\n    - link \"Fieldnote Supply\" [ref=f2e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=f2e4]:\n      - link \"Products\" [ref=f2e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (2)\" [ref=f2e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=f2e7]:\n    - heading \"Your cart\" [level=1] [ref=f2e8]\n    - status\n    - list \"Cart items\" [ref=f2e9]:\n      - listitem [ref=f2e10]:\n        - generic [ref=f2e11]: \"1 x Trail Mug: $12.50\"\n        - button \"Remove Trail Mug\" [ref=f2e12] [cursor=pointer]\n      - listitem [ref=f2e13]:\n        - generic [ref=f2e14]: \"1 x Camp Lantern: $34.00\"\n        - button \"Remove Camp Lantern\" [ref=f2e15] [cursor=pointer]\n    - paragraph [ref=f2e16]: \"Total: $46.50\"\n    - link \"Go to checkout\" [ref=f2e17] [cursor=pointer]:\n      - /url: /checkout"
+  }
+}

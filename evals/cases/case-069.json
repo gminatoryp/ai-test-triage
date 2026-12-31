@@ -1,0 +1,14 @@
+{
+  "test": "ui/products.spec.ts > Products page > search with no match shows a message",
+  "file": "ui/products.spec.ts",
+  "line": 18,
+  "failed_at": "ui/products.spec.ts:22",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('status')\nExpected: \"No products found.\"\nReceived: \"6 products\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <p id=\"message\" role=\"status\">6 products</p>\n       - unexpected value \"6 products\"\n\n\n  20 |     await page.getByLabel('Search products').fill([REMOVED]);\n  21 |     await page.getByRole('button', { name: 'Search' }).click();\n> 22 |     await expect(new StorePage(page).message).toHaveText('No products found.');\n     |                                               ^\n  23 |   });\n  24 |\n  25 |   test('opens a product from the list', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run1/tests/ui/products.spec.ts:22:47",
+    "page": "- status: 6 products"
+  }
+}

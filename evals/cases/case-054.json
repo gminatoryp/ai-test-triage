@@ -1,0 +1,16 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > cart page with an item",
+  "file": "a11y/pages.spec.ts",
+  "line": 27,
+  "failed_at": "support/store-page.ts:28",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('status')\nExpected: \"Added to cart\"\nReceived: \"\"\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('status') with timeout 3000ms\n  - waiting for getByRole('status')\n    10 × locator resolved to <p id=\"message\" role=\"status\"></p>\n       - unexpected value \"\"\n\n\n   at support/store-page.ts:28\n\n  26 |     await this.page.goto(`/product/${productId}`);\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n> 28 |     await expect(this.message).toHaveText('Added to cart');\n     |                                ^\n  29 |   }\n  30 |\n  31 |   async placeOrder(details = customer) {\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:28:32)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/a11y/pages.spec.ts:28:5",
+    "console": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "network": "GET http://127.0.0.1:4315/product.js failed: net::ERR_EMPTY_RESPONSE",
+    "page": "- banner:\n  - link \"Fieldnote Supply\":\n    - /url: /\n  - navigation \"Main\":\n    - link \"Products\":\n      - /url: /\n    - link \"Cart (0)\":\n      - /url: /cart\n- main:\n  - heading \"Product\" [level=1]\n  - paragraph\n  - paragraph\n  - button \"Add to cart\"\n  - status"
+  }
+}

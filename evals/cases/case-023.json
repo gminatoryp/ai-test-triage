@@ -1,0 +1,14 @@
+{
+  "test": "ui/products.spec.ts > Products page > lists every product",
+  "file": "ui/products.spec.ts",
+  "line": 6,
+  "failed_at": "ui/products.spec.ts:8",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('list', { name: 'Product list' }).getByRole('listitem')\nExpected: 6\nReceived: 0\nTimeout:  3000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('list', { name: 'Product list' }).getByRole('listitem') with timeout 3000ms\n  - waiting for getByRole('list', { name: 'Product list' }).getByRole('listitem')\n    10 × locator resolved to 0 elements\n       - unexpected value \"0\"\n\n\n   6 |   test('lists every product', async ({ page }) => {\n   7 |     await page.goto('/');\n>  8 |     await expect(page.getByRole('list', { name: 'Product list' }).getByRole('listitem')).toHaveCount(6);\n     |                                                                                          ^\n   9 |   });\n  10 |\n  11 |   test('search shows only matching products', async ({ page }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/products.spec.ts:8:90",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Products\" [level=1] [ref=e8]\n    - search [ref=e9]:\n      - generic [ref=e10]: Search products\n      - searchbox \"Search products\" [ref=e11]\n      - button \"Search\" [ref=e12] [cursor=pointer]\n    - status [ref=e13]: No products found.\n    - list \"Product list\""
+  }
+}

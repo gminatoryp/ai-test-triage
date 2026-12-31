@@ -1,0 +1,14 @@
+{
+  "test": "api/products.spec.ts > Products API > filters by search text",
+  "file": "api/products.spec.ts",
+  "line": 11,
+  "failed_at": "api/products.spec.ts:14",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 1\n\n- Array [\n-   \"Trail Mug\",\n- ]\n+ Array []\n\n  12 |     const response = await api.get('/api/products?q=mug');\n  13 |     const names = (await response.json()).map((product: { name: string }) => product.name);\n> 14 |     expect(names).toEqual([mug.name]);\n     |                   ^\n  15 |   });\n  16 |\n  17 |   test('returns one product', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run2/tests/api/products.spec.ts:14:19",
+    "api": "GET /api/products?q=mug returned 200: []"
+  }
+}

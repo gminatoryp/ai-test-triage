@@ -1,0 +1,14 @@
+{
+  "test": "api/checkout.spec.ts > Checkout API > rejects an empty cart",
+  "file": "api/checkout.spec.ts",
+  "line": 12,
+  "failed_at": "api/checkout.spec.ts:14",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 400\nReceived: 500\n\n  12 |   test('rejects an empty cart', async ({ api }) => {\n  13 |     const response = await api.post('/api/checkout', customer);\n> 14 |     expect(response.status()).toBe(400);\n     |                               ^\n  15 |     expect((await response.json()).error).toBe('Your cart is empty');\n  16 |   });\n  17 |\n    at /home/user/ai-test-triage/evals/.work/run1/tests/api/checkout.spec.ts:14:31",
+    "api": "POST /api/checkout returned 500: {\"error\":\"Internal server error\"}"
+  }
+}

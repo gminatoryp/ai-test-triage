@@ -1,6 +1,6 @@
 # ai-test-triage: design and build plan
 
-Status: approved. Phases 1 and 2 are built.
+Status: approved. Phases 1 to 3 are built. The labels are waiting for review.
 
 ## 1. Purpose
 
@@ -77,11 +77,12 @@ There are 27 faults (12 product, 8 test, 7 environment). Taking at most 4 failur
 ### Keeping it fair
 
 1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, are locked in `evals/split.json`. The 20 failures used in phase 2 come only from the other 18.
-2. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set.
-3. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
-4. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
-5. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
-6. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
+2. **The final set is not scored until the end of phase 4.** `score.py` scores development cases unless told otherwise.
+3. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set.
+4. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
+5. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
+6. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
+7. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
 
 ### What gets reported
 
@@ -89,7 +90,7 @@ Rules alone against rules plus LLM: accuracy per category, confusion matrix, uns
 
 ### Limits to state openly
 
-- The final set is small: about 25 to 30 failures from 9 faults. Counts are shown beside percentages.
+- The final set is small: 29 failures from 9 faults. Counts are shown beside percentages.
 - The same author wrote the faults and the rules, which may flatter the rules even with a locked split.
 - Code diffs are supported but not scored. The faults are switches, so a diff would give away the answer.
 - An intended product change and an outdated test can look identical in the logs. `unsure` is often the right answer there.
@@ -127,6 +128,8 @@ Only `llm.py` knows how the model is called, so a paid provider could be added l
 
 ## 8. Build plan
 
+The main use is a public demo. The tool must also work on the author's own apps, so nothing in `triage/` may depend on the demo store.
+
 Each phase ends with test results, a plain-English explanation and a stop for approval.
 
 | Phase | Build | Done when |
@@ -138,4 +141,11 @@ Each phase ends with test results, a plain-English explanation and a stop for ap
 | 5. GitHub Actions | Workflow and updating comment | A test pull request shows one comment that updates. A failing test still fails the build. The fork path has no secrets. |
 | 6. README | Problem, demo, diagram, results, tradeoffs, limits, setup | A new clone works by following only the README. |
 
-Out of scope: agents, vector databases, fine-tuning and a web dashboard.
+After version one:
+
+| Step | Build | Done when |
+|---|---|---|
+| Use on private apps | Run triage on two of the author's own apps, one at a time. Add the evidence fixture to each. | A real failure in each app gets a useful answer. No private logs or data enter this repo. |
+| 7. Automatic fixing | A separate `triage-fix` command that drafts a small change on a new branch and reruns the tests. Free local model first. | It is measured on bugs written into the code, not on switches. It rejects any change to tests and never merges. |
+
+Out of scope for version one: automatic fixing, agents, vector databases, fine-tuning and a web dashboard.

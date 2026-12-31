@@ -1,0 +1,14 @@
+{
+  "test": "api/cart.spec.ts > Cart API > total uses the quantity",
+  "file": "api/cart.spec.ts",
+  "line": 11,
+  "failed_at": "api/cart.spec.ts:14",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3750\nReceived: 1250\n\n  12 |     await api.post('/api/cart/items', { productId: mug.id, quantity: 3 });\n  13 |     const cart = await (await api.get('/api/cart')).json();\n> 14 |     expect(cart.totalCents).toBe(mug.priceCents * 3);\n     |                             ^\n  15 |   });\n  16 |\n  17 |   test('removes an item', async ({ api }) => {\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/cart.spec.ts:14:29",
+    "api": "POST /api/cart/items returned 201: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":3,\"lineTotalCents\":1250}],\"itemCount\":3,\"totalCents\":1250}\nGET /api/cart returned 200: {\"items\":[{\"productId\":\"trail-mug\",\"name\":\"Trail Mug\",\"quantity\":3,\"lineTotalCents\":1250}],\"itemCount\":3,\"totalCents\":1250}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "ui/cart.spec.ts > Cart page > adding a product updates the cart count",
+  "file": "ui/cart.spec.ts",
+  "line": 6,
+  "failed_at": "support/store-page.ts:26",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://demo-store.test:4315/product/trail-mug\nCall log:\n  - navigating to \"http://demo-store.test:4315/product/trail-mug\", waiting until \"load\"\n\n\n   at support/store-page.ts:26\n\n  24 |\n  25 |   async addToCart(productId: string) {\n> 26 |     await this.page.goto(`/product/${productId}`);\n     |                     ^\n  27 |     await this.page.getByRole('button', { name: 'Add to cart' }).click();\n  28 |     await expect(this.message).toHaveText('Added to cart');\n  29 |   }\n    at StorePage.addToCart (/home/user/ai-test-triage/evals/.work/run2/tests/support/store-page.ts:26:21)\n    at /home/user/ai-test-triage/evals/.work/run2/tests/ui/cart.spec.ts:8:17",
+    "network": "GET http://demo-store.test:4315/product/trail-mug failed: net::ERR_NAME_NOT_RESOLVED"
+  }
+}

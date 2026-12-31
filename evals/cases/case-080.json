@@ -1,0 +1,14 @@
+{
+  "test": "api/products.spec.ts > Products API > filters by search text",
+  "file": "api/products.spec.ts",
+  "line": 11,
+  "failed_at": "api/products.spec.ts:13",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "TypeError: (intermediate value).map is not a function\n\n  11 |   test('filters by search text', async ({ api }) => {\n  12 |     const response = await api.get('/api/v2/products?q=mug');\n> 13 |     const names = (await response.json()).map((product: { name: string }) => product.name);\n     |                                           ^\n  14 |     expect(names).toEqual([mug.name]);\n  15 |   });\n  16 |\n    at /home/user/ai-test-triage/evals/.work/run0/tests/api/products.spec.ts:13:43",
+    "api": "GET /api/v2/products?q=mug returned 404: {\"error\":\"Not found\"}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "test": "a11y/pages.spec.ts > Accessibility > products page",
+  "file": "a11y/pages.spec.ts",
+  "line": 15,
+  "failed_at": "a11y/pages.spec.ts:11",
+  "attempts": [
+    "failed",
+    "failed"
+  ],
+  "logs": {
+    "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 9\n\n- Array []\n+ Array [\n+   Object {\n+     \"elements\": Array [\n+       \"<button type=\\\"submit\\\">Search</button>\",\n+     ],\n+     \"help\": \"Elements must meet minimum color contrast ratio thresholds\",\n+     \"id\": \"color-contrast\",\n+   },\n+ ]\n\n   9 |   // Keep only the useful fields so a failure is easy to read.\n  10 |   const problems = violations.map(({ id, help, nodes }) => ({ id, help, elements: nodes.map((node) => node.html) }));\n> 11 |   expect(problems).toEqual([]);\n     |                    ^\n  12 | }\n  13 |\n  14 | test.describe('Accessibility', () => {\n    at expectNoViolations (/home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:11:20)\n    at /home/user/ai-test-triage/evals/.work/run1/tests/a11y/pages.spec.ts:18:5",
+    "page": "- generic [active] [ref=e1]:\n  - banner [ref=e2]:\n    - link \"Fieldnote Supply\" [ref=e3] [cursor=pointer]:\n      - /url: /\n    - navigation \"Main\" [ref=e4]:\n      - link \"Products\" [ref=e5] [cursor=pointer]:\n        - /url: /\n      - link \"Cart (0)\" [ref=e6] [cursor=pointer]:\n        - /url: /cart\n  - main [ref=e7]:\n    - heading \"Products\" [level=1] [ref=e8]\n    - search [ref=e9]:\n      - generic [ref=e10]: Search products\n      - searchbox \"Search products\" [ref=e11]\n      - button \"Search\" [ref=e12] [cursor=pointer]\n    - status [ref=e13]: 6 products\n    - list \"Product list\" [ref=e14]:\n      - listitem [ref=e15]:\n        - link \"Trail Mug\" [ref=e16] [cursor=pointer]:\n          - /url: /product/trail-mug\n        - paragraph [ref=e17]: $12.50\n      - listitem [ref=e18]:\n        - link \"Camp Lantern\" [ref=e19] [cursor=pointer]:\n          - /url: /product/camp-lantern\n        - paragraph [ref=e20]: $34.00\n      - listitem [ref=e21]:\n        - link \"Wool Blanket\" [ref=e22] [cursor=pointer]:\n          - /url: /product/wool-blanket\n        - paragraph [ref=e23]: $59.00\n      - listitem [ref=e24]:\n        - link \"Pocket Knife\" [ref=e25] [cursor=pointer]:\n          - /url: /product/pocket-knife\n        - paragraph [ref=e26]: $28.00\n      - listitem [ref=e27]:\n        - link \"Water Bottle\" [ref=e28] [cursor=pointer]:\n          - /url: /product/water-bottle\n        - paragraph [ref=e29]: $22.50\n      - listitem [ref=e30]:\n        - link \"Trail Stove\" [ref=e31] [cursor=pointer]:\n          - /url: /product/trail-stove\n        - paragraph [ref=e32]: $46.00 (out of stock)"
+  }
+}
