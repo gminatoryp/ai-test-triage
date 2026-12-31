@@ -1,0 +1,129 @@
+# ai-test-triage: design and build plan
+
+Status: waiting for approval. Nothing is built yet.
+
+## 1. Purpose
+
+When a Playwright test fails, someone has to work out whether the product, the test or the environment is broken. This tool reads the failure, suggests a cause and shows the log lines behind it. It only advises.
+
+The project should also answer a harder question honestly: **how much does an LLM add over simple rules?** "Not much" is an acceptable answer.
+
+## 2. How it fits together
+
+```mermaid
+flowchart LR
+  A[Playwright run] --> B[results.json + attachments]
+  B --> C[Collect evidence]
+  C --> D[Remove secrets, trim]
+  D --> E{Does a rule match?}
+  E -- yes --> H[Result]
+  E -- no --> F[LLM: one call, no tools]
+  F --> G{Valid JSON and quotes found?}
+  G -- yes --> H
+  G -- no --> U[unsure] --> H
+  H --> I[Summary + triage.json]
+```
+
+| Folder | Contents |
+|---|---|
+| `demo-store/` | Express + TypeScript, plain HTML pages, in-memory data. Products, cart (session cookie), checkout. |
+| `tests/` | Playwright UI, API and accessibility (axe) tests. |
+| `triage/` | Python package and command. `pydantic` checks the schema; the only other runtime dependency is the LLM provider's SDK. |
+| `evals/` | Fault catalog, captured failures, labels, scoring script, results. |
+
+The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py`, `llm.py`, `verify.py`, `report.py`, `cli.py`.
+
+### Result for each failure
+
+| Field | Meaning |
+|---|---|
+| `category` | `product_bug`, `test_bug`, `environment` or `unsure` |
+| `flaky` | True if an attempt failed and a later retry passed. Calculated from the report, never by the LLM. |
+| `retries_run` | Makes `flaky: false` readable: with 0 retries it means "not known to be flaky". |
+| `evidence` | Exact quotes from the logs |
+| `reason`, `next_step` | Short text |
+| `decided_by` | `rule:<name>`, `llm` or `fallback:<why>` |
+
+## 3. Key decisions
+
+**Console and network errors need a small test fixture.** Playwright's JSON report does not include them. A shared fixture in `tests/` records them and attaches them to each failed test. Reports without the fixture still work, with less evidence.
+
+**The evidence sent to the LLM is built from an allow-list.** We copy named fields into it, rather than sending the report and deleting what looks dangerous. Traces, screenshots and videos are never sent. Redaction then removes cookies, tokens, auth headers and form values, including values Playwright prints in lines such as `fill("...")`.
+
+**Quotes are checked against the redacted text the LLM saw.** The match is exact apart from collapsed whitespace, and very short quotes are rejected because they would match anything. This proves a quote is real. It does not prove the quote supports the conclusion.
+
+**Rules come first and may decline.** Each rule is a small named function. For example, "connection refused" on the store's address means `environment`. If no rule matches, rules-only mode reports `unsure`.
+
+**Every LLM problem ends in `unsure`.** That covers timeouts, refusals, invalid JSON, a missing key and unverified quotes. The triage command does not change the test job's pass or fail status.
+
+**Log text is untrusted.** It goes in a marked data section, the LLM has no tools, and its output can only fill the fields above. An injected instruction could still mislead a classification, so we test for that and document the remaining risk. Text in the pull request comment is escaped.
+
+## 4. Evaluation
+
+### Creating real failures
+
+| True cause | How it is produced |
+|---|---|
+| `product_bug` | Switch on a named store fault, such as a wrong cart total |
+| `test_bug` | Apply a small patch to a temporary copy of the tests, such as an outdated selector. A store switch cannot create a test bug. |
+| `environment` | Break the setup, such as stopping the server or slowing the network |
+
+The target is about 24 faults (roughly 10 product, 8 test, 6 environment), each breaking about 3 or 4 tests, for 60 to 100 failures. Every failure comes from a real run. These are real failures from deliberate faults, not failures found in a production system, and the README will say so.
+
+### Keeping it fair
+
+1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. About 8 faults, spread across the three causes, are locked at the end of phase 1. The 20 failures used in phase 2 come only from the other 16.
+2. **All failures from one fault stay on the same side** of the split.
+3. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
+4. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
+5. **`unsure` is an answer, not a true cause.** Each case has one of three true causes. An `unsure` answer counts as not correct and is also reported separately.
+
+### What gets reported
+
+Rules alone against rules plus LLM: accuracy per category, confusion matrix, unsure rate, cost and time per failure. **Product bugs given another label appear first**, with `unsure` counted separately from a confidently wrong label.
+
+### Limits to state openly
+
+- The final set is small: about 25 to 30 failures from about 8 faults. Counts are shown beside percentages.
+- The same author wrote the faults and the rules, which may flatter the rules even with a locked split.
+- Code diffs are supported but not scored. The faults are switches, so a diff would give away the answer.
+- An intended product change and an outdated test can look identical in the logs. `unsure` is often the right answer there.
+- LLM answers vary between runs. We repeat development runs to measure how much.
+
+## 5. GitHub Actions
+
+One `pull_request` workflow with two jobs:
+
+1. **test**: runs the tests and uploads the report. No secrets.
+2. **triage**: runs even if tests fail, then creates or updates one comment, found by a hidden marker.
+
+For forks, GitHub withholds secrets and gives a read-only token. Those runs use rules only and write to the job summary instead of a comment. We never use `pull_request_target`, which can expose secrets to fork code.
+
+The alternative, a second `workflow_run` workflow, could comment on fork pull requests. It is harder to explain and secure, so it is left out of version one.
+
+## 6. Approaches considered
+
+| Approach | Verdict |
+|---|---|
+| Rules, then LLM | **Chosen.** Cheap, explainable, and shows what the LLM adds. |
+| LLM for everything | Simpler, but costs more and hides whether the LLM was needed. |
+| Rules only | Free and predictable, but weak on ambiguous failures. Kept as the baseline. |
+
+## 7. LLM provider
+
+Only `llm.py` knows the provider, so changing it later affects one file. **Decision needed.** Options and cost estimates are in the approval message.
+
+## 8. Build plan
+
+Each phase ends with test results, a plain-English explanation and a stop for approval.
+
+| Phase | Build | Done when |
+|---|---|---|
+| 1. Store and tests | Store, faults, Playwright tests, evidence fixture, fault catalog, locked split | All tests pass with no faults. Each fault makes at least one test fail. |
+| 2. Rules-only triage | Collect, redact, rules, report, command, unit tests | 20 real failures from development faults are processed without a crash. Planted secrets do not appear in the output. |
+| 3. Dataset and baseline | Capture script, 60 to 100 cases, label review, scoring script | You have approved the labels. The rules-only score can be reproduced with one command. |
+| 4. LLM and comparison | LLM step, quote check, fake LLM tests, injection test, comparison | Cost approved before each run. All prompt changes use development cases, then the final set is scored. |
+| 5. GitHub Actions | Workflow and updating comment | A test pull request shows one comment that updates. A failing test still fails the build. The fork path has no secrets. |
+| 6. README | Problem, demo, diagram, results, tradeoffs, limits, setup | A new clone works by following only the README. |
+
+Out of scope: agents, vector databases, fine-tuning and a web dashboard.
