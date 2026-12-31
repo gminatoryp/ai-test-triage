@@ -108,6 +108,9 @@ GOALS = {
     UNSURE: "Find the cause first. Decide whether the application, the test or the setup is wrong.",
 }
 
+# The report does not say which site the tests ran against, so we cannot tell if this is safe.
+CHECK_THE_SITE = "First check which site your Playwright config tests by default, in case it is a live one."
+
 LOG_TITLES = {
     "error": "Error",
     "console": "Browser console",
@@ -119,14 +122,14 @@ LOG_TITLES = {
 }
 
 
-def fix_brief(triaged: Triaged) -> str:
+def fix_brief(triaged: Triaged, reproduce: str | None = None) -> str:
     sections = [BRIEF_INTRO]
     for number, (failure, result) in enumerate(triaged, start=1):
-        sections.append(brief_section(number, failure, result))
+        sections.append(brief_section(number, failure, result, reproduce))
     return "\n".join(sections)
 
 
-def brief_section(number: int, failure: Failure, result: Result) -> str:
+def brief_section(number: int, failure: Failure, result: Result, reproduce: str | None) -> str:
     lines = [
         f"## {number}. {one_line(failure.test)}",
         "",
@@ -140,7 +143,10 @@ def brief_section(number: int, failure: Failure, result: Result) -> str:
     lines += [f"- **Look at:** {one_line(place)}" for place in places_to_look(failure)]
     if failure.file:
         target = shlex.quote(one_line(f"{failure.file}:{failure.line}"))
-        lines += ["", "Reproduce it:", "", fenced(f"npx playwright test {target}", "bash")]
+        if reproduce:
+            lines += ["", "Reproduce it:", "", fenced(reproduce.replace("{test}", target), "bash")]
+        else:
+            lines += ["", f"Reproduce it. {CHECK_THE_SITE}", "", fenced(f"npx playwright test {target}", "bash")]
     for name, title in LOG_TITLES.items():
         if name in failure.logs:
             lines += ["", f"{title}:", "", fenced(failure.logs[name])]

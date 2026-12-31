@@ -77,7 +77,7 @@ def summary(groups: dict[str, list[str]]) -> str:
     if groups[NOT_RUN]:
         lines.append("Run the whole suite after a fix, not only the test that failed.")
     if groups[UNPROVEN]:
-        lines.append(f"Repeat flaky tests: npx playwright test --repeat-each {PASSES_TO_TRUST_FLAKY}")
+        lines.append(f"Repeat flaky tests: npx playwright test --repeat-each {PASSES_TO_TRUST_FLAKY} (not against a live site)")
     if is_proven(groups):
         lines += [
             "FIX CONFIRMED: every test that failed now passes, and nothing else broke.",

@@ -4,30 +4,30 @@
     "case": "case-001",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(locator).toHaveText(expected) failed"
+      "The test expected the fixed text \"Order 1001 confirmed\", but its number changes on every attempt."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test expects one exact number, such as an order number, but the application gives a new one each time.",
+    "next_step": "Check the pattern of the text instead of one exact number.",
+    "decided_by": "rule:expects_fixed_number"
   },
   {
     "approach": "Rules only",
     "case": "case-002",
     "fault": "wrong_api_path",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(response).toBeOK() failed"
+      "GET /api/v2/products was not found, but the similar address GET /api/products worked in other tests."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test used an address that does not exist, while a nearly identical address worked in other tests.",
+    "next_step": "Correct the address in the test. If the address was meant to exist, treat this as a product bug.",
+    "decided_by": "rule:wrong_address"
   },
   {
     "approach": "Rules only",
@@ -109,15 +109,15 @@
     "case": "case-008",
     "fault": "forgets_admin_token",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(response).toBeOK() failed"
+      "(no sign-in header was sent)"
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test called a protected address without sending a sign-in header.",
+    "next_step": "Add the sign-in header to this request in the test.",
+    "decided_by": "rule:missing_sign_in"
   },
   {
     "approach": "Rules only",
@@ -229,15 +229,15 @@
     "case": "case-016",
     "fault": "wrong_api_path",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(response).toBeOK() failed"
+      "GET /api/v2/products/trail-mug was not found, but the similar address GET /api/products/trail-mug worked in other tests."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test used an address that does not exist, while a nearly identical address worked in other tests.",
+    "next_step": "Correct the address in the test. If the address was meant to exist, treat this as a product bug.",
+    "decided_by": "rule:wrong_address"
   },
   {
     "approach": "Rules only",
@@ -1009,15 +1009,15 @@
     "case": "case-068",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(locator).toContainText(expected) failed"
+      "The test expected the fixed text \"Order 1001 confirmed\", but its number changes on every attempt."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test expects one exact number, such as an order number, but the application gives a new one each time.",
+    "next_step": "Check the pattern of the text instead of one exact number.",
+    "decided_by": "rule:expects_fixed_number"
   },
   {
     "approach": "Rules only",
@@ -1114,15 +1114,15 @@
     "case": "case-075",
     "fault": "assumes_first_order",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(locator).toContainText(expected) failed"
+      "The test expected the fixed text \"Order 1001 confirmed\", but its number changes on every attempt."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test expects one exact number, such as an order number, but the application gives a new one each time.",
+    "next_step": "Check the pattern of the text instead of one exact number.",
+    "decided_by": "rule:expects_fixed_number"
   },
   {
     "approach": "Rules only",
@@ -1144,15 +1144,15 @@
     "case": "case-077",
     "fault": "forgets_admin_token",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "Error: expect(response).toBeOK() failed"
+      "(no sign-in header was sent)"
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test called a protected address without sending a sign-in header.",
+    "next_step": "Add the sign-in header to this request in the test.",
+    "decided_by": "rule:missing_sign_in"
   },
   {
     "approach": "Rules only",
@@ -1189,15 +1189,15 @@
     "case": "case-080",
     "fault": "wrong_api_path",
     "label": "test_bug",
-    "outcome": "unsure",
+    "outcome": "correct",
     "seconds": 0.0,
-    "category": "unsure",
+    "category": "test_bug",
     "evidence": [
-      "TypeError: (intermediate value).map is not a function"
+      "GET /api/v2/products was not found, but the similar address GET /api/products worked in other tests."
     ],
-    "reason": "No rule recognised this failure.",
-    "next_step": "Read the evidence and decide whether the test's expectation is still correct.",
-    "decided_by": "fallback:no_rule_matched"
+    "reason": "The test used an address that does not exist, while a nearly identical address worked in other tests.",
+    "next_step": "Correct the address in the test. If the address was meant to exist, treat this as a product bug.",
+    "decided_by": "rule:wrong_address"
   },
   {
     "approach": "Rules only",

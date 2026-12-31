@@ -144,6 +144,14 @@ PLAYWRIGHT_JSON_OUTPUT_NAME=results.json npx playwright test --reporter=list,jso
 triage results.json --fix-brief fix-brief.md
 ```
 
+Run it from the project's folder, so it can open the page content Playwright saved.
+
+The brief includes a command to rerun each test. If your tests use a live site by default, give the tool a safe command instead. `{test}` becomes the test's file and line:
+
+```bash
+triage results.json --fix-brief fix-brief.md --reproduce "BASE_URL=http://localhost:3000 npx playwright test {test}"
+```
+
 For better evidence, copy the idea in [`tests/support/fixtures.ts`](tests/support/fixtures.ts). It records console errors and failed requests, which Playwright's report leaves out.
 
 For comments on pull requests, start from [the workflow](.github/workflows/tests.yml).
