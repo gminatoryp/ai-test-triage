@@ -84,7 +84,7 @@ There are 27 faults (12 product, 8 test, 7 environment). Taking at most 4 failur
 
 1. **The split is fixed before any rule is written.** Phase 2 rules could otherwise be tuned on the final test set by accident. 9 of the 27 faults, spread across the three causes, were locked in `evals/results/round-1/split.json`. The 20 failures used in phase 2 come only from the other 18.
 2. **The final set is not scored until the end of phase 4.** `score.py` scores development cases unless told otherwise.
-3. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set.
+3. **Rules need a development example.** A rule is added only if a development failure shows the need for it. For example, there is no accessibility rule yet, because both accessibility faults are in the final set. One later exception: `files_unreachable` came from using the tool on another project, not from a development failure, so the scores say nothing about it.
 4. **All failures from one fault stay on the same side** of the split. So do faults that look alike, such as the two accessibility faults.
 5. **No answers in the input.** Faults are set when the server starts, so names never appear in URLs or requests. Cases have neutral IDs and labels live in a separate file. An automated test searches every prompt for fault names and labels.
 6. **You review every label.** A fault can break a test for an unexpected reason, so the recorded fault is a proposed label.
