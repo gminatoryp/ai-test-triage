@@ -6,7 +6,7 @@ import subprocess
 import pytest
 
 from triage import fix
-from triage.fix import FixError, edit_problem, files_to_share, main
+from triage.fix import FixError, apply_edit, describe, edit_problem, files_to_share, main, read_edit
 
 CART = "export const total = (price, quantity) => price;\n"
 FIXED_LINE = "price * quantity;"
@@ -189,11 +189,46 @@ def test_too_much_code_is_an_error(project):
     ({"new": "=> process.env.HOME;"}, "not allowed to add"),
 ])
 def test_edits_are_checked_before_they_run(change, problem):
-    found = edit_problem({**GOOD, **change}, {"src/cart.js": CART})
+    found = edit_problem({**GOOD, "start": None, **change}, {"src/cart.js": CART})
     assert found is None if problem is None else problem in found
 
 
 def test_keeping_a_line_that_already_reads_a_setting_is_fine():
     code = "const port = process.env.PORT ?? 1;"
-    edit = {"explanation": "", "file": "a.js", "old": code, "new": code.replace("1", "2")}
+    edit = {"explanation": "", "file": "a.js", "old": code, "new": code.replace("1", "2"), "start": None}
     assert edit_problem(edit, {"a.js": code}) is None
+
+
+TWICE = {"a.js": "one();\ntwo();\none();\n"}
+
+
+def lines_edit(**change):
+    answer = {"explanation": "", "file": "a.js", "first_line": 3, "last_line": 3, "new": "three();", **change}
+    return read_edit(json.dumps(answer), TWICE, numbered=True)
+
+
+def test_line_numbers_choose_between_equal_lines():
+    edit = lines_edit()
+    assert edit_problem(edit, TWICE) is None
+    assert apply_edit(TWICE["a.js"], edit) == "one();\ntwo();\nthree();\n"
+
+
+def test_copied_line_numbers_are_taken_off():
+    edit = lines_edit(first_line=1, last_line=2, new="1: uno();\n2: dos();\n")
+    assert apply_edit(TWICE["a.js"], edit) == "uno();\ndos();\none();\n"
+
+
+@pytest.mark.parametrize("change", [{"first_line": 0}, {"last_line": 9}, {"first_line": 3, "last_line": 2}, {"first_line": "x"}])
+def test_impossible_line_numbers_are_refused(change):
+    assert lines_edit(**change) is None
+
+
+def test_a_line_with_a_hidden_secret_cannot_be_replaced():
+    files = {"a.js": 'const apiKey = "abc-very-secret";'}
+    edit = read_edit(json.dumps({"explanation": "", "file": "a.js", "first_line": 1, "last_line": 1, "new": "x"}), files, numbered=True)
+    assert "privacy" in edit_problem(edit, files)
+
+
+def test_the_model_sees_line_numbers_only_when_asked_for_them():
+    assert "2: two();" in describe([], TWICE, numbered=True)
+    assert "2: " not in describe([], TWICE)

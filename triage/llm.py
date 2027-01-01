@@ -15,10 +15,12 @@ class ModelError(Exception):
 
 
 class OllamaModel:
-    def __init__(self, name: str, context: int = CONTEXT_TOKENS, answer: int = MAX_ANSWER_TOKENS, timeout: int = TIMEOUT_SECONDS):
+    def __init__(self, name: str, context: int = CONTEXT_TOKENS, answer: int = MAX_ANSWER_TOKENS, timeout: int = TIMEOUT_SECONDS,
+                 think: bool = False, temperature: float = 0):
         if name.endswith("cloud"):
             raise ModelError("Cloud models are not supported. Logs must stay on this computer.")
         self.name, self.context, self.answer, self.timeout = name, context, answer, timeout
+        self.think, self.temperature = think, temperature
         self.url = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/") + "/api/chat"
 
     def __call__(self, instructions: str, data: str, schema: dict) -> str:
@@ -28,9 +30,10 @@ class OllamaModel:
             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": data}],
             "format": schema,
             "stream": False,
-            "think": False,
+            "think": self.think,
             "options": {
-                "temperature": 0,  # the same question should get the same answer
+                "temperature": self.temperature,  # 0: the same question should get the same answer
+                "seed": 1,  # above 0, this still makes a run repeatable
                 "num_ctx": self.context,
                 "num_predict": self.answer,
             },

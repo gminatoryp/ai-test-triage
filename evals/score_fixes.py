@@ -1,8 +1,8 @@
 """Measure `triage-fix` on bugs written into the store's code.
 
     python evals/score_fixes.py --answer-key           # no model: check the bugs and the tool
-    python evals/score_fixes.py --model gemma4:e2b     # the 8 practice bugs
-    python evals/score_fixes.py --model gemma4:e2b --final   # the 4 held-back bugs, once
+    python evals/score_fixes.py --model gemma4:e2b     # the 8 practice bugs, asked in every way
+    python evals/score_fixes.py --model gemma4:e2b --final   # the 4 held-back bugs, once, with the default way
 
 Port 4300 must be free. Results go to evals/results/. Passing the tests is not the same as being
 right, so every fix that differs from the original code is printed there for a person to judge.
@@ -13,65 +13,63 @@ import json
 import subprocess
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 
 from bugs import BUGS, STORE, Bug, answer_key, build_project
 
 from triage.classify import AskModel
 from triage.collect import ReportError
-from triage.fix import MODEL_OPTIONS, FixError, find_fix
-from triage.llm import ModelError, OllamaModel
+from triage.fix import DEFAULT_METHOD, METHODS, FixError, Method, find_fix, models
+from triage.llm import ModelError
 
 RESULTS = Path(__file__).with_name("results")
 
 
-def measure(bug: Bug, ask_model: AskModel, name: str) -> dict:
-    tries = 0
+SAME, PASSES, NONE, STOPPED = "same as the original code", "passes the tests, needs a person", "no fix", "stopped"
 
-    def counted(*question) -> str:
-        nonlocal tries
-        tries += 1
-        return ask_model(*question)
 
+def measure(bug: Bug, ask: tuple[AskModel, AskModel], name: str, method: Method) -> dict:
+    answers: list[dict] = []
+    outcome, diff = NONE, ""
     started = time.monotonic()
     with tempfile.TemporaryDirectory() as temporary:
         project = Path(temporary) / "store"
         project.mkdir()
         build_project(project, bug)
         try:
-            branch = find_fix(project, STORE, counted, name)
-        except (FixError, ReportError) as error:
+            branch = find_fix(project, STORE, *ask, name, method, answers)
+        except (FixError, ReportError, ModelError) as error:
             print(f"  stopped: {error}")
-            return {"bug": bug.number, "outcome": "stopped", "tries": tries, "seconds": 0, "diff": str(error)}
-        diff = ""
-        outcome = "no fix"
+            branch, outcome, diff = None, STOPPED, str(error)
         if branch:
-            show = subprocess.run(["git", "show", "--format=", branch], cwd=project, check=True, capture_output=True, text=True)
-            fixed = subprocess.run(["git", "show", f"{branch}:{STORE}/{bug.file}"], cwd=project, check=True, capture_output=True, text=True)
-            diff = show.stdout
+            show = lambda *what: subprocess.run(["git", "show", *what], cwd=project, check=True, capture_output=True, text=True).stdout  # noqa: E731
             broken = (project / STORE / bug.file).read_text()
-            same = fixed.stdout == broken.replace(bug.wrong, bug.right)
-            outcome = "same as the original code" if same else "passes the tests, needs a person"
-    return {"bug": bug.number, "outcome": outcome, "tries": tries, "seconds": round(time.monotonic() - started), "diff": diff}
+            same = show(f"{branch}:{STORE}/{bug.file}") == broken.replace(bug.wrong, bug.right)
+            outcome, diff = (SAME if same else PASSES), show("--format=", branch)
+    return {"bug": bug.number, "outcome": outcome, "seconds": round(time.monotonic() - started), "diff": diff, "answers": answers}
 
 
-def write_report(rows: list[dict], name: str, which: str) -> Path:
-    count = lambda outcome: sum(row["outcome"] == outcome for row in rows)  # noqa: E731
-    lines = [
-        f"# triage-fix with {name}, {which} bugs", "",
-        f"- Same as the original code: {count('same as the original code')} of {len(rows)}",
-        f"- Passes the tests, needs a person to judge: {count('passes the tests, needs a person')} of {len(rows)}",
-        f"- No fix found: {count('no fix')} of {len(rows)}",
-        f"- Stopped by a problem: {count('stopped')} of {len(rows)}", "",
-        "| Bug | Result | Tries | Seconds |", "|---|---|---|---|",
-        *[f"| {row['bug']} | {row['outcome']} | {row['tries']} | {row['seconds']} |" for row in rows], "",
-    ]
-    for row in rows:
-        if row["outcome"] == "passes the tests, needs a person":
-            lines += [f"## Bug {row['bug']}: judge this change", "", "````diff", row["diff"].strip(), "````", ""]
+def write_report(scores: dict[str, list[dict]], name: str, which: str) -> Path:
+    """scores: way of asking -> one row for each bug"""
+    row = lambda *cells: "| " + " | ".join(map(str, cells)) + " |"  # noqa: E731
+    lines = [f"# triage-fix with {name}, {which} bugs", "", row("", *scores), row(*["---"] * (len(scores) + 1))]
+    for outcome in (SAME, PASSES, NONE, STOPPED):
+        lines.append(row(outcome.capitalize(), *[f"{sum(r['outcome'] == outcome for r in rows)} of {len(rows)}" for rows in scores.values()]))
+    lines += ["", row("Bug", *scores), row(*["---"] * (len(scores) + 1))]
+    for same_bug in zip(*scores.values()):
+        lines.append(row(same_bug[0]["bug"], *[f"{r['outcome']} ({len(r['answers'])} tries, {r['seconds']} s)" for r in same_bug]))
+    lines += ["", "## Why tries failed", "", row("Problem", *scores), row(*["---"] * (len(scores) + 1))]
+    reasons = {way: Counter(a["problem"].splitlines()[0].split(":")[0] for r in rows for a in r["answers"] if a["problem"]) for way, rows in scores.items()}
+    for reason in sorted(set().union(*reasons.values())):
+        lines.append(row(reason, *[reasons[way][reason] for way in scores]))
+    for way, rows in scores.items():
+        for r in rows:
+            if r["outcome"] == PASSES:
+                lines += ["", f"## Judge this change: bug {r['bug']}, {way}", "", "````diff", r["diff"].strip(), "````"]
     path = RESULTS / f"fixes-{name.replace(':', '-').replace('/', '-')}-{which}.md"
-    path.write_text("\n".join(lines))
-    path.with_suffix(".json").write_text(json.dumps(rows, indent=2) + "\n")
+    path.write_text("\n".join(lines) + "\n")
+    path.with_suffix(".json").write_text(json.dumps(scores, indent=2) + "\n")
     return path
 
 
@@ -83,20 +81,22 @@ def main() -> None:
     parser.add_argument("--final", action="store_true", help="the held-back bugs")
     args = parser.parse_args()
 
-    model = OllamaModel(args.model, **MODEL_OPTIONS) if args.model else None
     bugs = [bug for bug in BUGS if args.answer_key or bug.final == args.final]
-    rows = []
-    try:
-        for bug in bugs:
-            print(f"\n=== Bug {bug.number} ===", flush=True)
-            rows.append(measure(bug, model or answer_key(bug), args.model or "answer key"))
-    except ModelError as error:
-        raise SystemExit(f"Stopped, and no score was saved: {error}") from error
+    ways = {DEFAULT_METHOD: METHODS[DEFAULT_METHOD]} if args.final else METHODS
     if args.answer_key:
-        good = sum(row["outcome"] == "same as the original code" for row in rows)
-        raise SystemExit(0 if good == len(rows) else f"Only {good} of {len(rows)} worked")
-    path = write_report(rows, args.model, "final" if args.final else "practice")
-    print("\n" + path.read_text().split("\n## ")[0] + f"\nSaved {path}")
+        ways = {way: method for way, method in METHODS.items() if not method.think}
+    scores = {}
+    for way, method in ways.items():
+        ask = models(args.model, method) if args.model else None
+        scores[way] = []
+        for bug in bugs:
+            print(f"\n=== {way}: bug {bug.number} ===", flush=True)
+            scores[way].append(measure(bug, ask or (answer_key(bug),) * 2, args.model or "answer key", method))
+    if args.answer_key:
+        wrong = [(way, row["bug"]) for way, rows in scores.items() for row in rows if row["outcome"] != SAME]
+        raise SystemExit(f"These did not work: {wrong}" if wrong else 0)
+    path = write_report(scores, args.model, "final" if args.final else "practice")
+    print("\n" + path.read_text().split("\n## Judge")[0] + f"\nSaved {path}")
 
 
 if __name__ == "__main__":

@@ -97,3 +97,18 @@ These choices were fixed before any round 2 model score existed:
   tests recognised, and fewer than 34% wrong answers.
 - **The round 1 method is scored on the same new cases**, with the same rules, so the comparison
   shows what the second opinion adds.
+
+## Fixing bugs: first practice run
+
+On 2026-12-31, `triage-fix` with gemma4:e2b fixed 2 of the 8 practice bugs, both on the first try and
+both the same as the original code. No wrong fix was saved.
+
+| Why a try was refused | Tries |
+|---|---|
+| The new text was the same as the old text | 9 of 18 |
+| The old text was not copied exactly, or appeared more than once | 9 of 18 |
+
+All 18 failed tries were refused before any test ran. Each retry hit the same problem as the one
+before. This run did not save the model's answers, so it cannot show whether the model had found the
+right line. The next run saves them and compares three ways of asking: copying the text, pointing at
+line numbers, and line numbers with thinking switched on. Retries are now less predictable.

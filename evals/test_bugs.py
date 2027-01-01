@@ -26,7 +26,7 @@ def test_each_bug_can_be_put_in_and_taken_out(healthy, bug):
     name = f"{STORE}/{bug.file}"
     assert healthy[name].count(bug.right) == 1
     broken = {name: healthy[name].replace(bug.right, bug.wrong)}
-    assert edit_problem({"explanation": "", "file": name, "old": bug.wrong, "new": bug.right}, broken) is None
+    assert edit_problem({"explanation": "", "file": name, "old": bug.wrong, "new": bug.right, "start": None}, broken) is None
 
 
 def test_a_third_of_the_bugs_is_held_back():

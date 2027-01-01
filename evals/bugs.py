@@ -89,5 +89,13 @@ def build_project(folder: Path, bug: Bug | None) -> None:
 def answer_key(bug: Bug):
     """A stand-in for the model that always knows the answer. It proves the rest of the tool works."""
     def ask(instructions: str, data: str, schema: dict) -> str:
-        return json.dumps({"explanation": "From the answer key.", "file": f"{STORE}/{bug.file}", "old": bug.wrong, "new": bug.right})
+        name = f"{STORE}/{bug.file}"
+        answer = {"explanation": "From the answer key.", "file": name}
+        if "old" in schema["properties"]:
+            return json.dumps({**answer, "old": bug.wrong, "new": bug.right})
+        code = re.sub(r"(?m)^\d+: ", "", data.split(f"## File: {name}\n")[1].split("\n\n## File: ")[0])
+        start = code.index(bug.wrong)
+        first, last = code[:start].count("\n"), code[: start + len(bug.wrong)].count("\n")
+        new = "\n".join(code.split("\n")[first : last + 1]).replace(bug.wrong, bug.right)
+        return json.dumps({**answer, "first_line": first + 1, "last_line": last + 1, "new": new})
     return ask

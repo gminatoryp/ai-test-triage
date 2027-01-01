@@ -179,7 +179,7 @@ python evals/injection_check.py --model gemma4:e2b
 
 ## Try a fix (experimental)
 
-`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **Its success rate has not been measured yet.** Use it only on the demo store for now.
+`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **In its first practice run it fixed 2 of 8 bugs.** Use it only on the demo store for now.
 
 ```bash
 triage-fix --allow demo-store --model gemma4:e2b
@@ -197,10 +197,10 @@ To measure it on [12 bugs written into the store's code](evals/bugs.py), 4 of th
 
 ```bash
 python evals/score_fixes.py --answer-key         # no model: checks the bugs and the tool
-python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs
+python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs, asked in three ways
 ```
 
 ## More
 
 - [Design and build plan](docs/design.md)
-- **Next:** measure `triage-fix` with a local model.
+- **Next:** find out why `triage-fix` misses most practice bugs, then score the held-back ones once.
