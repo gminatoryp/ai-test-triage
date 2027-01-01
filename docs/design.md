@@ -54,7 +54,7 @@ The Python code is one small file per step: `collect.py`, `redact.py`, `rules.py
 
 **A report cannot make the tool read other files.** Reports can name attachment files by path. Only known text attachments are read, and only from inside the project or the report's own folder.
 
-**Triage advises. Fixing is a separate step.** `--fix-brief` writes the likely cause, evidence, reproduce command and places to look, plus rules such as "do not skip or loosen a test". A person or a coding assistant makes the fix. An automatic fixer is left for a later version, after triage accuracy is known.
+**Triage advises. Fixing is a separate step.** `--fix-brief` writes the likely cause, evidence, reproduce command and places to look, plus rules such as "do not skip or loosen a test". A person or a coding assistant makes the fix. `triage-fix` can try one too, and is described below.
 
 **Rules come first and may decline.** Each rule is a small named function. For example, "connection refused" on the store's address means `environment`. If no rule matches, rules-only mode reports `unsure`.
 
@@ -155,5 +155,21 @@ After version one:
 | 7. Automatic fixing | A separate `triage-fix` command that drafts a small change on a new branch and reruns the tests. Free local model first. | It is measured on bugs written into the code, not on switches. It rejects any change to tests and never merges. |
 
 `triage-check` was added after phase 4. It compares reports from before and after a fix, uses no model, and is the check that phase 7 must pass before it proposes a change.
+
+### Phase 7: automatic fixing
+
+Status: built, not yet measured with a model. The author approved the design on 2026-12-31.
+
+**Approaches.** A local model was chosen because it is free and the code stays on the computer. A paid model would probably fix more, but costs money and receives the code. A coding assistant using the fix brief works today, but is not automatic.
+
+**The tests run first, in the copy.** The first design started from a saved report. That report could come from different code, and a fix would then look proven when nothing had changed. So the command makes its own "before" run.
+
+**The model can only change files it was shown.** Tests, settings and links are left out, so an edit to them fails the same check as any unknown file. The edit must match exactly one place in the code.
+
+**A fix counts only if** every failing test passes, nothing else breaks or disappears, and the run changed no other file.
+
+**What remains risky.** The tests run the model's code before a person reads it. Edits that add imports, network requests or commands are refused, but a word list is not a sandbox. If a test is wrong, the model may change good code to match it. Two bugs at once are never fixed, because each try makes one edit.
+
+**Measurement.** 12 bugs are written into a copy of the store without its fault switches. 4 are held back. With the right answers in place of a model, all 12 are confirmed, so a low score would come from the model and not from the tool.
 
 Out of scope for version one: automatic fixing, agents, vector databases, fine-tuning and a web dashboard.

@@ -2,7 +2,7 @@
 
 When a Playwright test fails, this tool shows the evidence and suggests the likely cause: a product bug, a broken test or an environment problem. If the evidence is not clear, it says `unsure`.
 
-It is free, needs no API key and never changes code or test results.
+It is free, needs no API key and never changes test results. A separate, experimental command can [try a fix](#try-a-fix-experimental) on a new branch.
 
 ## The problem
 
@@ -49,7 +49,7 @@ flowchart TD
     U --> R
 ```
 
-The code is about 1,000 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
+The code is about 1,300 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
 
 ## Try it
 
@@ -119,7 +119,7 @@ Round 2 added more evidence and a second opinion from the same model. It missed 
 | The model is off by default | It was wrong too often on new failures | No suggested cause for unfamiliar failures |
 | Every model quote must exist in the logs | Stops invented evidence | A real quote can still support a wrong conclusion |
 | Flaky tests are found from retries, not by the model | A retry result is a fact | Rare flakiness can be missed |
-| The tool only advises | A build must not pass because of a guess | A person makes the fix |
+| `triage` only advises | A build must not pass because of a guess | A person makes the fix |
 
 ## Safety
 
@@ -177,7 +177,30 @@ python evals/injection_check.py --model gemma4:e2b
 
 </details>
 
+## Try a fix (experimental)
+
+`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **Its success rate has not been measured yet.** Use it only on the demo store for now.
+
+```bash
+triage-fix --allow demo-store --model gemma4:e2b
+```
+
+1. It copies your last commit to a temporary folder and runs the whole test suite there.
+2. It sends the cleaned errors and the code in the folder you named to the model on your computer.
+3. The model proposes one edit. Edits to tests, settings or other files are refused.
+4. The whole suite runs again, and `triage-check` compares the two runs. It tries up to three times.
+5. A confirmed fix goes on a new branch. Nothing is pushed or merged. **Review it: passing tests do not prove a change is right.**
+
+The tests run code the model wrote before anyone has read it. Edits that add imports, network requests or commands are refused, but that check is not a sandbox. It fixes one bug at a time, in one place.
+
+To measure it on [12 bugs written into the store's code](evals/bugs.py), 4 of them held back:
+
+```bash
+python evals/score_fixes.py --answer-key         # no model: checks the bugs and the tool
+python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs
+```
+
 ## More
 
 - [Design and build plan](docs/design.md)
-- **Next:** run it on two of my own apps, then try drafting fixes that `triage-check` must confirm before a person reviews them.
+- **Next:** measure `triage-fix` with a local model.
