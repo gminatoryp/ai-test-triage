@@ -1,6 +1,7 @@
 {
   "name": "ai-test-triage",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18"

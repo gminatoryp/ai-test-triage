@@ -213,3 +213,4 @@ python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs, asked in
 
 - [Design and build plan](docs/design.md)
 - **Next:** try `triage-fix` with a larger model. That would need new held-back bugs, because these have now been used.
+- [MIT license](LICENSE): you can use, change and share this code.
