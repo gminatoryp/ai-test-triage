@@ -91,3 +91,24 @@ def test_log_text_cannot_escape_its_block_in_the_brief():
 
 def test_a_hostile_file_name_cannot_add_a_shell_command():
     assert "npx playwright test 'a.ts; rm -rf ~:3'" in brief_for(file="a.ts; rm -rf ~")
+
+
+def test_the_brief_uses_the_projects_own_reproduce_command(tmp_path):
+    report = write_report(tmp_path, [attempt()])
+    brief = tmp_path / "brief.md"
+    run(tmp_path, report, "--fix-brief", str(brief), "--reproduce", "npm run test:local -- {test}")
+    assert "npm run test:local -- ui/cart.spec.ts:10" in brief.read_text()
+    assert "npx playwright test" not in brief.read_text()
+
+    run(tmp_path, report, "--fix-brief", str(brief))
+    assert "First check which site" in brief.read_text()
+
+
+def test_warns_when_saved_evidence_cannot_be_opened(tmp_path, capsys):
+    lost = {"name": "error-context", "contentType": "text/markdown", "path": "/somewhere/else/error-context.md"}
+    code, _ = run(tmp_path, write_report(tmp_path, [attempt(attachments=[lost])]))
+    assert code == 0
+    assert "could not be opened (page content)" in capsys.readouterr().err
+
+    run(tmp_path, write_report(tmp_path, [attempt()]))
+    assert "warning" not in capsys.readouterr().err

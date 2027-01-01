@@ -56,6 +56,7 @@ def test_reads_attachment_files_next_to_the_report_but_nowhere_else(tmp_path):
     [failure] = read_report(write_report(folder, [attempt(attachments=files)]))
     assert failure.logs["console"] == "inside"
     assert "network" not in failure.logs
+    assert failure.missing == ["network"]
 
 
 def test_errors_outside_any_test_are_reported(tmp_path):

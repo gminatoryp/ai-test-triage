@@ -67,10 +67,14 @@ def build_failure(names: list[str], spec: dict, test: dict, root: str, report_pa
     first = next((result for result in results if result["status"] not in ("passed", "skipped")), results[0])
 
     logs = {"error": "\n\n".join(error.get("message", "") for error in first.get("errors", []))}
+    missing = []
     for attachment in first.get("attachments", []):
         log_name = TEXT_ATTACHMENTS.get(attachment["name"])
         if log_name:
             text = attachment_text(attachment, report_path)
+            if text is None:
+                missing.append(log_name)
+                continue
             logs[log_name] = page_snapshot(text) if log_name == "page" else text
 
     location = first.get("errorLocation")
@@ -81,6 +85,7 @@ def build_failure(names: list[str], spec: dict, test: dict, root: str, report_pa
         failed_at=f"{location['file'].removeprefix(root).lstrip('/')}:{location['line']}" if location else "",
         attempts=[result["status"] for result in results],
         logs={name: text for name, text in logs.items() if text},
+        missing=missing,
     )
 
 
@@ -90,12 +95,13 @@ def read_run(test: dict, report_path: Path) -> TestRun:
     messages = [result["errors"][0].get("message", "") for result in test["results"] if result.get("errors")]
     return TestRun(
         passed=test["status"] == "expected",
-        requests=[request for a in attachments for request in parse_requests(attachment_text(a, report_path))],
+        requests=[request for a in attachments for request in parse_requests(attachment_text(a, report_path) or "")],
         errors=[CONTROL_CHARACTERS.sub("", message) for message in messages],  # removes color codes
     )
 
 
-def attachment_text(attachment: dict, report_path: Path) -> str:
+def attachment_text(attachment: dict, report_path: Path) -> str | None:
+    """The attachment's text, or None if its file is gone or is somewhere we may not read."""
     if "body" in attachment:
         return base64.b64decode(attachment["body"])[:MAX_ATTACHMENT_BYTES].decode("utf-8", "replace")
 
@@ -103,7 +109,7 @@ def attachment_text(attachment: dict, report_path: Path) -> str:
     path = Path(attachment.get("path", "")).resolve()
     allowed = (Path.cwd().resolve(), report_path.resolve().parent)
     if not path.is_file() or not any(path.is_relative_to(folder) for folder in allowed):
-        return ""
+        return None
     with path.open("rb") as file:
         return file.read(MAX_ATTACHMENT_BYTES).decode("utf-8", "replace")
 

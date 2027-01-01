@@ -18,6 +18,7 @@ class Failure:
     attempts: list[str]  # status of each attempt, such as ["failed", "passed"]
     # Log text by source: error, console, network, api, page, run, diff
     logs: dict[str, str] = field(default_factory=dict)
+    missing: list[str] = field(default_factory=list)  # logs the report names but we could not open
 
     @property
     def flaky(self) -> bool:
