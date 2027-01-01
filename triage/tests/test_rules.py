@@ -47,3 +47,40 @@ def test_a_dropped_connection_wins_over_the_script_error_it_causes():
 ])
 def test_unclear_failures_stay_unsure(logs):
     assert apply_rules(failure(**logs)).category == "unsure"
+
+
+def page_errors(*received, expected="- Array []"):
+    """What Playwright prints when a test collects the page's errors and expects none."""
+    items = "\n".join(f'+   "{item}",' for item in received)
+    return (
+        "Error: expect(received).toEqual(expected) // deep equality\n\n"
+        f"- Expected  - 1\n+ Received  + 5\n\n{expected}\n+ Array [\n{items}\n+ ]"
+    )
+
+
+BLOCKED = "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+
+
+@pytest.mark.parametrize("code", ["CERT_AUTHORITY_INVALID", "NAME_NOT_RESOLVED", "INTERNET_DISCONNECTED", "TUNNEL_CONNECTION_FAILED"])
+def test_only_unreachable_files_is_an_environment_problem(code):
+    line = f"Failed to load resource: net::ERR_{code}"
+    result = apply_rules(failure(error=page_errors(line, line)))
+    assert (result.category, result.decided_by) == ("environment", "rule:files_unreachable")
+    assert line in result.evidence[0]
+
+
+@pytest.mark.parametrize("error", [
+    page_errors(BLOCKED, "TypeError: cart is undefined"),
+    page_errors("Failed to load resource: net::ERR_NAME_NOT_RESOLVED", "TypeError: cart is undefined"),
+    page_errors("Failed to load resource: net::ERR_CONNECTION_RESET", "TypeError: cart is undefined"),
+    page_errors(BLOCKED, "Failed to load resource: the server responded with a status of 404 (Not Found)"),
+    page_errors("Failed to load resource: net::ERR_BLOCKED_BY_CSP"),  # the site's own security setting
+    page_errors(BLOCKED, expected='- Array [\n-   "Card declined",\n- ]'),  # an expected message is missing
+    page_errors(BLOCKED) + "\n[... 900 characters left out ...]\n",  # another error may be hidden
+])
+def test_unreachable_files_do_not_hide_another_problem(error):
+    assert apply_rules(failure(error=error)).category == "unsure"
+
+
+def test_an_unreachable_file_in_the_console_does_not_explain_a_wrong_price():
+    assert apply_rules(failure(error='Expected: "$25.00"\nReceived: "$12.50"', console=BLOCKED)).category == "unsure"
