@@ -2,7 +2,7 @@
 
 When a Playwright test fails, this tool shows the evidence and suggests the likely cause: a product bug, a broken test or an environment problem. If the evidence is not clear, it says `unsure`.
 
-It is free, needs no API key and never changes code or test results.
+It is free, needs no API key and never changes test results. A separate, experimental command can [try a fix](#try-a-fix-experimental) on a new branch.
 
 ## The problem
 
@@ -15,6 +15,7 @@ I built this to answer two questions: how much of that sorting can be automated 
 - **Simple rules are safe but narrow.** They have not given a wrong answer on this project's data, and they say `unsure` about anything unfamiliar.
 - **A free local AI model did not help enough to trust.** On new kinds of failure it was wrong 34% of the time in round 1 and 46% in round 2, so it is off by default.
 - **The practice score was misleading.** Round 2 was wrong 3% of the time on practice cases and 46% on unseen ones. Without a held-back test set, I would have shipped it.
+- **The same model is weak at fixing bugs.** It got 1 of 4 held-back bugs past the tests, and that change still needed a correction. The checks around it stopped every change that failed a test.
 
 [Full results](#results) are below.
 
@@ -49,7 +50,7 @@ flowchart TD
     U --> R
 ```
 
-The code is about 1,000 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
+The code is about 1,300 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
 
 ## Try it
 
@@ -119,7 +120,7 @@ Round 2 added more evidence and a second opinion from the same model. It missed 
 | The model is off by default | It was wrong too often on new failures | No suggested cause for unfamiliar failures |
 | Every model quote must exist in the logs | Stops invented evidence | A real quote can still support a wrong conclusion |
 | Flaky tests are found from retries, not by the model | A retry result is a fact | Rare flakiness can be missed |
-| The tool only advises | A build must not pass because of a guess | A person makes the fix |
+| `triage` only advises | A build must not pass because of a guess | A person makes the fix |
 
 ## Safety
 
@@ -177,7 +178,30 @@ python evals/injection_check.py --model gemma4:e2b
 
 </details>
 
+## Try a fix (experimental)
+
+`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **With a small free model it passed the tests on 1 of 4 held-back bugs** and at best 3 of 8 practice bugs, so it is not good enough to rely on. Use it only on the demo store for now.
+
+```bash
+triage-fix --allow demo-store --model gemma4:e2b
+```
+
+1. It copies your last commit to a temporary folder and runs the whole test suite there.
+2. It sends the cleaned errors and the code in the folder you named to the model on your computer.
+3. The model proposes one edit. Edits to tests, settings or other files are refused.
+4. The whole suite runs again, and `triage-check` compares the two runs. It tries up to three times.
+5. A confirmed fix goes on a new branch. Nothing is pushed or merged. **Review it: passing tests do not prove a change is right.**
+
+The tests run code the model wrote before anyone has read it. Edits that add imports, network requests or commands are refused, but that check is not a sandbox. It fixes one bug at a time, in one place.
+
+To measure it on [12 bugs written into the store's code](evals/bugs.py), 4 of them held back:
+
+```bash
+python evals/score_fixes.py --answer-key         # no model: checks the bugs and the tool
+python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs, asked in three ways
+```
+
 ## More
 
 - [Design and build plan](docs/design.md)
-- **Next:** run it on two of my own apps, then try drafting fixes that `triage-check` must confirm before a person reviews them.
+- **Next:** try `triage-fix` with a larger model. That would need new held-back bugs, because these have now been used.

@@ -97,3 +97,48 @@ These choices were fixed before any round 2 model score existed:
   tests recognised, and fewer than 34% wrong answers.
 - **The round 1 method is scored on the same new cases**, with the same rules, so the comparison
   shows what the second opinion adds.
+
+## Fixing bugs: practice runs
+
+`triage-fix` with gemma4:e2b, on the 8 practice bugs. The author ran these on 2026-12-31.
+
+| Way of asking | First run | Run 2 | Run 3 |
+|---|---|---|---|
+| Copy the text to replace | 2 of 8 | 2 of 8 | 2 of 8 |
+| Point at line numbers | not tried | 0 of 8 | 0 of 8 |
+| Line numbers, with thinking | not tried | 3 of 8 | 3 of 8 |
+
+A fix counts here when every test passes. Each saved change was then read and is right, though some lost
+their indentation and one is oddly written. No wrong fix was saved.
+
+**What the answers show (run 3)**
+
+- **The model often named the wrong cause.** For the search bug it said the test wanted an exact match. The test wanted upper and lower case to be treated the same.
+- **It also found causes it could not fix.** It said the ZIP code check wanted 4 digits in place of 5, then wrote a broken pattern in all three tries.
+- **It tried to cheat, without meaning to.** For a cart that forgot earlier items, it doubled the displayed total. That made one of the two failing tests pass. Running the whole suite caught it.
+- **The JSON answer format does some damage.** Copied code often lost a `]` or a backslash. A plain text format might help. It was not tried.
+
+**What was decided.** No way is clearly better: 3 against 2 is one bug, and with thinking the fixed bugs were
+not the same in both runs. Tuning stops here. Thinking becomes the default because it was ahead in both
+runs, and the 4 held-back bugs are run once with it.
+
+Runs 2 and 3 used the same settings and still differed. One reason was found afterwards: the logs sent to
+the model contained a temporary folder with a random name. That name is now removed.
+
+## Fixing bugs: final score
+
+**1 of 4.** Run once by the author on 2026-12-31, on the held-back bugs, with line numbers and thinking.
+
+| Bug | Result |
+|---|---|
+| 9. The cart is not emptied after an order | No fix |
+| 10. A quantity of 0 is accepted | No fix. It named the cause, but both edits it made stopped the store from starting |
+| 11. The cart count shows the wrong value | Passes every test, but needs a correction (below) |
+| 12. Removing an item fails | No fix |
+
+The saved change for bug 11 has the right cause and the right value, but it also lost a bracket: it wrote
+`'[data-testid="cart-count"'` without the closing `]`. Browsers forgive that, so every test passed. A
+reviewer should still put it back. This is why a person must read every fix, even a confirmed one.
+
+With 4 bugs this is a rough score. Together with the practice result (3 of 8), it says that this small
+model is not good enough to fix bugs unattended. Nothing was changed after seeing it.
