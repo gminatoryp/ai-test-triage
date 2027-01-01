@@ -15,7 +15,6 @@ I built this to answer two questions: how much of that sorting can be automated 
 - **Simple rules are safe but narrow.** They have not given a wrong answer on this project's data, and they say `unsure` about anything unfamiliar.
 - **A free local AI model did not help enough to trust.** On new kinds of failure it was wrong 34% of the time in round 1 and 46% in round 2, so it is off by default.
 - **The practice score was misleading.** Round 2 was wrong 3% of the time on practice cases and 46% on unseen ones. Without a held-back test set, I would have shipped it.
-
 - **The same model is weak at fixing bugs.** It got 1 of 4 held-back bugs past the tests, and that change still needed a correction. The checks around it stopped every change that failed a test.
 
 [Full results](#results) are below.
