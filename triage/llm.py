@@ -32,8 +32,8 @@ class OllamaModel:
             "stream": False,
             "think": self.think,
             "options": {
-                "temperature": self.temperature,  # 0: the same question should get the same answer
-                "seed": 1,  # above 0, this still makes a run repeatable
+                "temperature": self.temperature,  # 0: the most likely answer
+                "seed": 1,  # fewer differences between runs, but no promise of none
                 "num_ctx": self.context,
                 "num_predict": self.answer,
             },

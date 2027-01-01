@@ -158,7 +158,7 @@ After version one:
 
 ### Phase 7: automatic fixing
 
-Status: built. The first practice run fixed 2 of 8 bugs (see `evals/results/README.md`). The author approved the design on 2026-12-31.
+Status: built. At best it fixed 3 of 8 practice bugs (see `evals/results/README.md`). The author approved the design on 2026-12-31.
 
 **Approaches.** A local model was chosen because it is free and the code stays on the computer. A paid model would probably fix more, but costs money and receives the code. A coding assistant using the fix brief works today, but is not automatic.
 
@@ -170,6 +170,6 @@ Status: built. The first practice run fixed 2 of 8 bugs (see `evals/results/READ
 
 **What remains risky.** The tests run the model's code before a person reads it. Edits that add imports, network requests or commands are refused, but a word list is not a sandbox. If a test is wrong, the model may change good code to match it. Two bugs at once are never fixed, because each try makes one edit.
 
-**Measurement.** 12 bugs are written into a copy of the store without its fault switches. 4 are held back. With the right answers in place of a model, all 12 are confirmed, so the steps around the model work. How the model is asked can still hold it back, so three ways are compared on the practice bugs.
+**Measurement.** 12 bugs are written into a copy of the store without its fault switches. 4 are held back. With the right answers in place of a model, all 12 are confirmed, so the steps around the model work. Three ways of asking were compared on the practice bugs, and the best one is used for the held-back bugs.
 
 Out of scope for version one: automatic fixing, agents, vector databases, fine-tuning and a web dashboard.

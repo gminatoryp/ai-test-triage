@@ -43,7 +43,7 @@ class Method:
 
 
 METHODS = {"copy the text": Method(), "line numbers": Method(numbered=True), "line numbers and thinking": Method(numbered=True, think=True)}
-DEFAULT_METHOD = "copy the text"
+DEFAULT_METHOD = "line numbers and thinking"  # best on the practice bugs, by one
 
 CODE_FILES = {".js", ".jsx", ".mjs", ".ts", ".tsx", ".css", ".html", ".py"}
 # The model never sees these files, so it cannot change them.
@@ -127,6 +127,8 @@ def try_fixes(copy: Path, folder: str, ask_model: AskModel, ask_again: AskModel,
 
     print(f"{len(failures)} failing.")
     question, history = describe(failures, files, method.numbered), ""
+    for folder in (copy.resolve(), copy):  # its random name would make every run a different question
+        question = question.replace(f"{folder}/", "")
     instructions = INSTRUCTIONS.format(format=ASK_FOR_LINES if method.numbered else ASK_FOR_TEXT)
     for number in range(1, MAX_TRIES + 1):
         print(f"Try {number} of {MAX_TRIES}: asking {model_name}...", flush=True)

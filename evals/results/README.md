@@ -98,17 +98,29 @@ These choices were fixed before any round 2 model score existed:
 - **The round 1 method is scored on the same new cases**, with the same rules, so the comparison
   shows what the second opinion adds.
 
-## Fixing bugs: first practice run
+## Fixing bugs: practice runs
 
-On 2026-12-31, `triage-fix` with gemma4:e2b fixed 2 of the 8 practice bugs, both on the first try and
-both the same as the original code. No wrong fix was saved.
+`triage-fix` with gemma4:e2b, on the 8 practice bugs. The author ran these on 2026-12-31.
 
-| Why a try was refused | Tries |
-|---|---|
-| The new text was the same as the old text | 9 of 18 |
-| The old text was not copied exactly, or appeared more than once | 9 of 18 |
+| Way of asking | First run | Run 2 | Run 3 |
+|---|---|---|---|
+| Copy the text to replace | 2 of 8 | 2 of 8 | 2 of 8 |
+| Point at line numbers | not tried | 0 of 8 | 0 of 8 |
+| Line numbers, with thinking | not tried | 3 of 8 | 3 of 8 |
 
-All 18 failed tries were refused before any test ran. Each retry hit the same problem as the one
-before. This run did not save the model's answers, so it cannot show whether the model had found the
-right line. The next run saves them and compares three ways of asking: copying the text, pointing at
-line numbers, and line numbers with thinking switched on. Retries are now less predictable.
+A fix counts here when every test passes. Each saved change was then read and is right, though some lost
+their indentation and one is oddly written. No wrong fix was saved.
+
+**What the answers show (run 3)**
+
+- **The model often named the wrong cause.** For the search bug it said the test wanted an exact match. The test wanted upper and lower case to be treated the same.
+- **It also found causes it could not fix.** It said the ZIP code check wanted 4 digits in place of 5, then wrote a broken pattern in all three tries.
+- **It tried to cheat, without meaning to.** For a cart that forgot earlier items, it doubled the displayed total. That made one of the two failing tests pass. Running the whole suite caught it.
+- **The JSON answer format does some damage.** Copied code often lost a `]` or a backslash. A plain text format might help. It was not tried.
+
+**What was decided.** No way is clearly better: 3 against 2 is one bug, and with thinking the fixed bugs were
+not the same in both runs. Tuning stops here. Thinking becomes the default because it was ahead in both
+runs, and the 4 held-back bugs are run once with it.
+
+Runs 2 and 3 used the same settings and still differed. One reason was found afterwards: the logs sent to
+the model contained a temporary folder with a random name. That name is now removed.

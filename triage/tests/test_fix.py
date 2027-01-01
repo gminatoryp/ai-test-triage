@@ -49,7 +49,7 @@ def report(status, error="Expected: 25 Received: 12.5"):
 @pytest.fixture
 def run(project, monkeypatch):
     """Run the command. The fake test passes only when the code in the copy is right."""
-    def start(*answers, error="Expected: 25 Received: 12.5", during_tests=lambda copy: None):
+    def start(*answers, error="Expected: 25 Received: 12.5", during_tests=lambda copy: None, method="copy the text"):
         asked = []
         waiting = list(answers)
 
@@ -60,11 +60,12 @@ def run(project, monkeypatch):
         def run_tests(copy, report_path):
             during_tests(copy)
             code = (copy / "src/cart.js").read_text()
-            result = report("expected" if FIXED_LINE in code else "unexpected", error)
+            result = report("expected" if FIXED_LINE in code else "unexpected", error.replace("COPY", str(copy)))
             if "CRASH" in code:
                 result = {**result, "suites": [], "errors": [{"message": "The server did not start"}]}
             report_path.write_text(json.dumps(result))
 
+        monkeypatch.setattr(fix, "DEFAULT_METHOD", method)
         monkeypatch.setattr(fix, "OllamaModel", lambda name, **options: ask)
         monkeypatch.setattr(fix, "run_tests", run_tests)
         return main(["--allow", "src", "--model", "small"]), asked
@@ -232,3 +233,15 @@ def test_a_line_with_a_hidden_secret_cannot_be_replaced():
 def test_the_model_sees_line_numbers_only_when_asked_for_them():
     assert "2: two();" in describe([], TWICE, numbered=True)
     assert "2: " not in describe([], TWICE)
+
+
+def test_the_temporary_folder_is_not_named_in_the_question(project, run):
+    _, asked = run(GOOD, error="Expected 25 at COPY/tests/cart.spec.js:8:35")
+    assert "at tests/cart.spec.js:8:35" in asked[0]
+
+
+def test_the_default_way_of_asking_works(project, run):
+    lines = {"explanation": "", "file": "src/cart.js", "first_line": 1, "last_line": 1, "new": CART.replace("=> price;", "=> price * quantity;")}
+    code, asked = run(lines, method=fix.DEFAULT_METHOD)
+    assert code == 0
+    assert "1: export const total" in asked[0]
