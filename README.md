@@ -1,8 +1,14 @@
-# ai-test-triage
+# AI Test Triage
+
+**[Try the interactive demo](https://gypark.vercel.app/projects/ai-test-triage)**. It runs in your browser, with nothing to install.
 
 When a Playwright test fails, this tool shows the evidence and suggests the likely cause: a product bug, a broken test or an environment problem. If the evidence is not clear, it says `unsure`.
 
 It is free, needs no API key and never changes test results. A separate, experimental command can [try a fix](#try-a-fix-experimental) on a new branch.
+
+[![The demo: a failed checkout test on the left, with the line that explains it highlighted. On the right, the answer: product bug.](docs/images/demo.png)](https://gypark.vercel.app/projects/ai-test-triage)
+
+**Jump to:** [What I found](#what-i-found) | [Run it yourself](#run-it-yourself) | [Results](#results) | [Use it on your own project](#use-it-on-your-own-project)
 
 ## The problem
 
@@ -20,6 +26,8 @@ I built this to answer two questions: how much of that sorting can be automated 
 [Full results](#results) are below.
 
 ## See it work
+
+[The interactive demo](https://gypark.vercel.app/projects/ai-test-triage) replays four saved results: a correct answer, an `unsure`, a wrong answer from the AI, and an AI fix that passed every test but still had a mistake.
 
 On [this demo pull request](https://github.com/gminatoryp/ai-test-triage/pull/1), a deliberate search bug failed the build and the tool commented with the evidence. A fix then passed, and the same comment was updated.
 
@@ -52,7 +60,7 @@ flowchart TD
 
 The code is about 1,300 lines of Python with no dependencies. Each step is one file in [`triage/`](triage): `collect.py`, `redact.py`, `rules.py`, `classify.py` and `report.py`.
 
-## Try it
+## Run it yourself
 
 You need Node.js 22.18 or later and Python 3.11 or later. On Windows, use WSL.
 
