@@ -16,6 +16,8 @@ I built this to answer two questions: how much of that sorting can be automated 
 - **A free local AI model did not help enough to trust.** On new kinds of failure it was wrong 34% of the time in round 1 and 46% in round 2, so it is off by default.
 - **The practice score was misleading.** Round 2 was wrong 3% of the time on practice cases and 46% on unseen ones. Without a held-back test set, I would have shipped it.
 
+- **The same model is weak at fixing bugs.** It got 1 of 4 held-back bugs past the tests, and that change still needed a correction. The checks around it stopped every change that failed a test.
+
 [Full results](#results) are below.
 
 ## See it work
@@ -179,7 +181,7 @@ python evals/injection_check.py --model gemma4:e2b
 
 ## Try a fix (experimental)
 
-`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **At best it fixed 3 of 8 practice bugs.** It saved no wrong fix in those runs. Use it only on the demo store for now.
+`triage-fix` asks a local model for one small change and keeps it only if the tests prove it. **With a small free model it passed the tests on 1 of 4 held-back bugs** and at best 3 of 8 practice bugs, so it is not good enough to rely on. Use it only on the demo store for now.
 
 ```bash
 triage-fix --allow demo-store --model gemma4:e2b
@@ -203,4 +205,4 @@ python evals/score_fixes.py --model gemma4:e2b   # the 8 practice bugs, asked in
 ## More
 
 - [Design and build plan](docs/design.md)
-- **Next:** score `triage-fix` once on the held-back bugs.
+- **Next:** try `triage-fix` with a larger model. That would need new held-back bugs, because these have now been used.

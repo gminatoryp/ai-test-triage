@@ -124,3 +124,21 @@ runs, and the 4 held-back bugs are run once with it.
 
 Runs 2 and 3 used the same settings and still differed. One reason was found afterwards: the logs sent to
 the model contained a temporary folder with a random name. That name is now removed.
+
+## Fixing bugs: final score
+
+**1 of 4.** Run once by the author on 2026-12-31, on the held-back bugs, with line numbers and thinking.
+
+| Bug | Result |
+|---|---|
+| 9. The cart is not emptied after an order | No fix |
+| 10. A quantity of 0 is accepted | No fix. It named the cause, but both edits it made stopped the store from starting |
+| 11. The cart count shows the wrong value | Passes every test, but needs a correction (below) |
+| 12. Removing an item fails | No fix |
+
+The saved change for bug 11 has the right cause and the right value, but it also lost a bracket: it wrote
+`'[data-testid="cart-count"'` without the closing `]`. Browsers forgive that, so every test passed. A
+reviewer should still put it back. This is why a person must read every fix, even a confirmed one.
+
+With 4 bugs this is a rough score. Together with the practice result (3 of 8), it says that this small
+model is not good enough to fix bugs unattended. Nothing was changed after seeing it.

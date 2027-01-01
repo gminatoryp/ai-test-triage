@@ -158,7 +158,7 @@ After version one:
 
 ### Phase 7: automatic fixing
 
-Status: built. At best it fixed 3 of 8 practice bugs (see `evals/results/README.md`). The author approved the design on 2026-12-31.
+Status: built. It fixed 1 of 4 held-back bugs, and at best 3 of 8 practice bugs (see `evals/results/README.md`). The author approved the design on 2026-12-31.
 
 **Approaches.** A local model was chosen because it is free and the code stays on the computer. A paid model would probably fix more, but costs money and receives the code. A coding assistant using the fix brief works today, but is not automatic.
 
