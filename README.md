@@ -6,7 +6,7 @@ When a Playwright test fails, this tool shows the evidence and suggests the like
 
 It is free, needs no API key and never changes test results. A separate, experimental command can [try a fix](#try-a-fix-experimental) on a new branch.
 
-[![The demo: a failed checkout test on the left, with the line that explains it highlighted. On the right, the answer: product bug.](docs/images/demo.png)](https://gypark.vercel.app/projects/ai-test-triage)
+[![The demo. A practice store shows "Internal server error" after an order. The tool is run with one line, and answers: the store is broken.](docs/images/demo.png)](https://gypark.vercel.app/projects/ai-test-triage)
 
 **Jump to:** [What I found](#what-i-found) | [Run it yourself](#run-it-yourself) | [Results](#results) | [Use it on your own project](#use-it-on-your-own-project)
 
